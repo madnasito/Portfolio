@@ -2,16 +2,16 @@
   <div class="container">
     <div class="d-flex flex-wrap align-items-start justify-content-between gap-6 pb-6 border-bottom">
       <div class="d-flex flex-column gap-2" style="max-inline-size: 30rem;">
-        <a class="fw-bolder text-decoration-none fg-body" routerLink="/">{{ contact.fullName }}</a>
+        <a class="fw-bolder text-decoration-none fg-body" routerLink="/">{{ contact.brandName }}</a>
         <p class="fg-2 mb-0 fs-sm">{{ footer().tagline }}</p>
       </div>
 
       <div class="d-flex flex-wrap gap-6">
         <ul class="nav gap-4">
           @for (item of navItems(); track item.path) {
-            <li>
-              <a class="nav-link px-0 fs-sm fw-semibold" [routerLink]="item.path">{{ item.label }}</a>
-            </li>
+          <li>
+            <a class="nav-link px-0 fs-sm fw-semibold" [routerLink]="item.path">{{ item.label }}</a>
+          </li>
           }
           <li>
             <a class="nav-link px-0 fs-sm fw-semibold" routerLink="/contact">{{ contactCtaLabel() }}</a>
@@ -20,10 +20,12 @@
 
         <ul class="nav gap-4">
           <li>
-            <a class="nav-link px-0 fs-sm fw-semibold" [href]="contact.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="nav-link px-0 fs-sm fw-semibold" [href]="contact.linkedInUrl" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a>
           </li>
           <li>
-            <a class="nav-link px-0 fs-sm fw-semibold" [href]="contact.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="nav-link px-0 fs-sm fw-semibold" [href]="contact.githubUrl" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
           </li>
           <li>
             <a class="nav-link px-0 fs-sm fw-semibold" [href]="'mailto:' + contact.email">Email</a>
@@ -34,7 +36,7 @@
 
     <div class="d-flex flex-wrap justify-content-between gap-3 pt-5 fg-2 font-monospace fs-xs">
       <span>{{ footer().builtWith }}</span>
-      <span>© {{ currentYear }} {{ contact.fullName }} — {{ footer().copyrightNote }}</span>
+      <span>© {{ currentYear }} {{ contact.brandName }} — {{ footer().copyrightNote }}</span>
     </div>
   </div>
 </footer>

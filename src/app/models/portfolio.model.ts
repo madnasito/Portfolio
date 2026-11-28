@@ -18,6 +18,7 @@ export type GameDevFilterId = 'all' | 'godot3' | 'godot4';
 export type PageRouteKey = 'home' | 'projects' | 'experience' | 'lab' | 'stack' | 'contact';
 
 export interface PersonalContactConfig {
+  readonly brandName: string;
   readonly fullName: string;
   readonly email: string;
   readonly linkedInUrl: string;

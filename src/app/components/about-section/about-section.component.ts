@@ -11,5 +11,6 @@ import { LanguageService } from '../../services/language.service';
 export class AboutSectionComponent {
   private readonly languageService = inject(LanguageService);
 
+  readonly contact = this.languageService.contact;
   readonly about = computed(() => this.languageService.content().about);
 }

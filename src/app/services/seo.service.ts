@@ -26,7 +26,10 @@ export class SeoService {
       content:
         'Senior Software Architect, Full-Stack Architect, Angular SSR, NestJS, .NET, SQL Server Tuning, Anthropic MCP, Claude AI, Flutter Offline-First, P2P Networking, Madnolia, Godot',
     });
-    this.meta.updateTag({ name: 'author', content: PERSONAL_CONTACT.fullName });
+    this.meta.updateTag({
+      name: 'author',
+      content: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName}`,
+    });
 
     // Open Graph
     this.meta.updateTag({ property: 'og:type', content: 'website' });
@@ -34,7 +37,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: routeSeo.description });
     this.meta.updateTag({ property: 'og:locale', content: seo.ogLocale });
     this.meta.updateTag({ property: 'og:url', content: 'https://madnolia.app' });
-    this.meta.updateTag({ property: 'og:site_name', content: PERSONAL_CONTACT.fullName });
+    this.meta.updateTag({ property: 'og:site_name', content: PERSONAL_CONTACT.brandName });
 
     // Twitter Cards
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
@@ -53,6 +56,7 @@ export class SeoService {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: PERSONAL_CONTACT.fullName,
+      alternateName: PERSONAL_CONTACT.brandName,
       jobTitle: content.seo.jobTitle,
       description: content.seo.personDescription,
       email: PERSONAL_CONTACT.email,

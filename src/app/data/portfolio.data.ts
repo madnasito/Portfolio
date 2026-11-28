@@ -6,12 +6,13 @@ import {
 
 /**
  * ============================================================================
- * PERSONAL CONTACT & ASSET PLACEHOLDERS
- * Replace ONLY these 5 values with your real information before deployment.
+ * PERSONAL IDENTITY, CONTACT & ASSET PLACEHOLDERS
+ * Replace the 4 remaining placeholders with your real contact info & PDF path.
  * ============================================================================
  */
 export const PERSONAL_CONTACT: PersonalContactConfig = {
-  fullName: '[TU_NOMBRE_COMPLETO]',
+  brandName: 'Madna',
+  fullName: 'Manuel Del Nogal',
   email: '[TU_EMAIL]',
   linkedInUrl: '[TU_LINKEDIN_URL]',
   githubUrl: '[TU_GITHUB_URL]',
@@ -23,7 +24,7 @@ export const PORTFOLIO_DATA: Readonly<Record<LanguageCode, PortfolioContent>> = 
     language: 'es',
     skipToContentLabel: 'Saltar al contenido principal',
     seo: {
-      title: `${PERSONAL_CONTACT.fullName} — Senior Full-Stack, Mobile & AI Systems Architect`,
+      title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Full-Stack, Mobile & AI Systems Architect`,
       description:
         'Portafolio de arquitectura de software: IA agéntica (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First (-80% datos), redes P2P, NestJS, .NET y Angular SSR.',
       jobTitle: 'Senior Full-Stack, Mobile & AI Systems Architect',
@@ -32,32 +33,32 @@ export const PORTFOLIO_DATA: Readonly<Record<LanguageCode, PortfolioContent>> = 
       ogLocale: 'es_ES',
       routes: {
         home: {
-          title: `${PERSONAL_CONTACT.fullName} — Senior Software Architect`,
+          title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Software Architect`,
           description:
             'Arquitecturas de alto rendimiento, sistemas de IA agéntica (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First y redes P2P.',
         },
         projects: {
-          title: `Madnolia · Caso de Estudio — ${PERSONAL_CONTACT.fullName}`,
+          title: `Madnolia · Caso de Estudio — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Ecosistema multiplataforma en producción: NestJS, MongoDB, WebSockets, Flutter Offline-First (-80% datos) y red LAN virtual P2P.',
         },
         experience: {
-          title: `Experiencia & Perfil — ${PERSONAL_CONTACT.fullName}`,
+          title: `Experiencia & Perfil — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             '4+ años liderando producción en .NET, SQL Server (+7,000%), Anthropic MCP, Vue.js, Flutter y fundamentos en C++ desde los 16 años.',
         },
         lab: {
-          title: `Lab 2D/3D — ${PERSONAL_CONTACT.fullName}`,
+          title: `Lab 2D/3D — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Motores gráficos en Godot 3 y 4: colisiones por pistas de animación, netcode multiplayer y arquitectura 3D.',
         },
         stack: {
-          title: `Stack Tecnológico — ${PERSONAL_CONTACT.fullName}`,
+          title: `Stack Tecnológico — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Capacidades técnicas en producción: Anthropic MCP, TypeScript, .NET, NestJS, Angular, Flutter, SQL Server, MongoDB, Docker y Godot.',
         },
         contact: {
-          title: `Contacto — ${PERSONAL_CONTACT.fullName}`,
+          title: `Contacto — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Contacto directo para roles Senior/Lead Architect, auditoría de rendimiento SQL/.NET y sistemas de IA con Anthropic MCP.',
         },
@@ -642,7 +643,7 @@ export const PORTFOLIO_DATA: Readonly<Record<LanguageCode, PortfolioContent>> = 
     language: 'en',
     skipToContentLabel: 'Skip to main content',
     seo: {
-      title: `${PERSONAL_CONTACT.fullName} — Senior Full-Stack, Mobile & AI Systems Architect`,
+      title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Full-Stack, Mobile & AI Systems Architect`,
       description:
         'Senior Software Architect portfolio: Agentic AI (Anthropic MCP), SQL Server tuning (+7,000%), Flutter Offline-First (-80% data), P2P virtual LANs, NestJS, .NET, and Angular SSR.',
       jobTitle: 'Senior Full-Stack, Mobile & AI Systems Architect',
@@ -651,32 +652,32 @@ export const PORTFOLIO_DATA: Readonly<Record<LanguageCode, PortfolioContent>> = 
       ogLocale: 'en_US',
       routes: {
         home: {
-          title: `${PERSONAL_CONTACT.fullName} — Senior Software Architect`,
+          title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Software Architect`,
           description:
             'High-performance systems, agentic AI workflows (Anthropic MCP), SQL Server tuning (+7,000%), Flutter Offline-First, and P2P software.',
         },
         projects: {
-          title: `Madnolia Case Study — ${PERSONAL_CONTACT.fullName}`,
+          title: `Madnolia Case Study — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Cross-platform production ecosystem: NestJS, MongoDB, WebSockets, Flutter Offline-First (-80% cellular data), and P2P virtual LAN.',
         },
         experience: {
-          title: `Experience & Profile — ${PERSONAL_CONTACT.fullName}`,
+          title: `Experience & Profile — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             '4+ years shipping production systems in .NET, SQL Server (+7,000%), Anthropic MCP, Vue.js, Flutter, rooted in C++ since age 16.',
         },
         lab: {
-          title: `2D/3D Lab — ${PERSONAL_CONTACT.fullName}`,
+          title: `2D/3D Lab — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Graphics engines in Godot 3 & 4: animation-track hitboxes, multiplayer netcode, and modular 3D scene architecture.',
         },
         stack: {
-          title: `Tech Stack — ${PERSONAL_CONTACT.fullName}`,
+          title: `Tech Stack — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Production capabilities across Anthropic MCP, TypeScript, .NET, NestJS, Angular, Flutter, SQL Server, MongoDB, Docker, and Godot.',
         },
         contact: {
-          title: `Contact — ${PERSONAL_CONTACT.fullName}`,
+          title: `Contact — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
             'Direct contact for Senior / Lead Architect roles, SQL/.NET performance tuning, and Anthropic MCP agentic AI systems.',
         },

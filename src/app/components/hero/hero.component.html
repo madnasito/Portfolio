@@ -6,7 +6,12 @@
         <span>{{ hero().availabilityBadge }}</span>
       </span>
 
-      <p class="font-monospace fs-sm fw-semibold fg-emphasis-accent mb-0">{{ hero().roleTitle }}</p>
+      <p class="font-monospace fs-sm mb-0">
+        <strong class="fg-body fw-bold">{{ contact.brandName }}</strong>
+        <span class="fg-2"> ({{ contact.fullName }})</span>
+        <span class="fg-primary mx-2" aria-hidden="true">·</span>
+        <span class="fw-semibold fg-emphasis-accent">{{ hero().roleTitle }}</span>
+      </p>
 
       <h1 id="main-heading" class="hero-headline fw-bolder mb-0" tabindex="-1">
         {{ hero().headline }}

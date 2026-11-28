@@ -31,6 +31,11 @@ describe('Senior Portfolio Multi-Page Application', () => {
     const parsed = JSON.parse(jsonLdEl?.textContent || '{}') as Record<string, unknown>;
     expect(parsed['@type']).toBe('Person');
     expect(parsed['name']).toBe(PERSONAL_CONTACT.fullName);
+    expect(parsed['alternateName']).toBe(PERSONAL_CONTACT.brandName);
+
+    const navbarText = (fixture.nativeElement as HTMLElement).querySelector('header .navbar-brand')?.textContent;
+    expect(navbarText).toContain(PERSONAL_CONTACT.brandName);
+    expect(navbarText).toContain(PERSONAL_CONTACT.fullName);
   });
 
   it('should navigate across dedicated pages, update SEO titles, and mark active link with aria-current="page"', async () => {
