@@ -1,0 +1,55 @@
+.experience-ledger {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.role-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-block: 1.75rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.role-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+
+.role-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.period-label {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.company-heading {
+  font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.4rem);
+  font-weight: 700;
+}
+
+.role-title {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.impact-label {
+  color: var(--tone-color, var(--accent-cyan-text));
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.role-summary {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

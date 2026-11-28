@@ -1,0 +1,195 @@
+<section class="page-shell" aria-labelledby="madnolia-heading">
+  <div class="container-shell">
+    <header class="page-header">
+      <div class="header-top-row">
+        <span class="page-index">{{ project().pageIndex }}</span>
+        <span class="status-meta mono-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ project().statusLabel }}</span>
+        </span>
+      </div>
+
+      <h1 id="madnolia-heading" class="page-title" tabindex="-1">
+        {{ project().pageTitle }}
+      </h1>
+
+      <p class="page-subtitle">{{ project().pageSubtitle }}</p>
+
+      <div class="meta-bar">
+        <span class="meta-item">
+          <strong class="meta-key mono-label">{{ project().roleLabel }}:</strong>
+          <span>{{ project().role }}</span>
+        </span>
+        <span class="meta-item inline-stack">{{ project().stackSummary }}</span>
+      </div>
+
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          [href]="project().liveUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{{ project().liveLinkLabel }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button type="button" class="btn btn-secondary" (click)="openCaseStudy()">
+          {{ project().openCaseStudyLabel }}
+        </button>
+      </div>
+    </header>
+
+    <div class="overview-strip">
+      <p class="project-tagline">{{ project().tagline }}</p>
+      <p class="project-summary">{{ project().summary }}</p>
+    </div>
+
+    <div class="surface-panel architecture-workspace">
+      <div
+        class="workspace-rail"
+        role="tablist"
+        [attr.aria-label]="project().tablistLabel"
+      >
+        @for (tab of project().tabs; track tab.id; let idx = $index) {
+          <button
+            #layerTabBtn
+            type="button"
+            role="tab"
+            class="rail-tab"
+            [id]="'madnolia-tab-' + tab.id"
+            [attr.aria-selected]="selectedTabId() === tab.id"
+            [attr.tabindex]="selectedTabId() === tab.id ? 0 : -1"
+            [attr.data-accent]="tab.accent"
+            (click)="selectTab(tab.id)"
+            (keydown)="onTabKeydown($event, idx)"
+          >
+            <span class="rail-tab-label">{{ tab.label }}</span>
+            <span class="rail-tab-sub mono-label">{{ tab.shortBadge }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="workspace-stage">
+        @for (tab of project().tabs; track tab.id) {
+          <div
+            class="tab-panel"
+            role="tabpanel"
+            [attr.aria-labelledby]="'madnolia-tab-' + tab.id"
+            [hidden]="selectedTabId() !== tab.id"
+            [attr.tabindex]="selectedTabId() === tab.id ? 0 : null"
+          >
+            <div class="panel-body" [attr.data-accent]="tab.accent">
+              <div class="panel-head">
+                <h2 class="panel-headline">{{ tab.headline }}</h2>
+                <span class="panel-metric mono-label">{{ tab.architecturalMetric }}</span>
+              </div>
+
+              <ul class="clean-list">
+                @for (achievement of tab.achievements; track achievement) {
+                  <li>{{ achievement }}</li>
+                }
+              </ul>
+
+              <p class="inline-stack panel-stack-line">{{ tab.stackSummary }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Top-Layer Case Study Modal -->
+  <dialog
+    #caseStudyDialog
+    class="case-study-dialog"
+    closedby="any"
+    aria-labelledby="case-study-modal-title"
+    (cancel)="onDialogCancel($event)"
+    (close)="onDialogClose()"
+    (pointerdown)="onDialogPointerDown($event)"
+    (pointerup)="onDialogPointerUp($event)"
+  >
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <span class="page-index">MADNOLIA</span>
+          <h2 id="case-study-modal-title" class="modal-title">
+            {{ project().modalTitle }}
+          </h2>
+          <p class="modal-subtitle">{{ project().modalSubtitle }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          autofocus
+          [attr.aria-label]="project().closeCaseStudyLabel"
+          (click)="closeCaseStudy()"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        @defer (when isModalOpen()) {
+          <div class="topology-line">
+            <span class="mono-label topology-label">{{ project().modalTopologyLabel }}</span>
+            <p class="mono-label topology-chain">
+              Flutter Mobile (MVVM/BLoC) ↔ Angular SSR ↔ NestJS + WebSockets ↔ MongoDB + Docker ↔ Flutter Desktop P2P LAN
+            </p>
+          </div>
+
+          <section aria-labelledby="decisions-heading" class="modal-section">
+            <h3 id="decisions-heading" class="modal-section-title">
+              {{ project().modalDecisionsTitle }}
+            </h3>
+            <div class="decisions-grid">
+              @for (item of project().modalDecisions; track item.challenge) {
+                <article class="decision-cell">
+                  <p class="decision-challenge">{{ item.challenge }}</p>
+                  <p class="decision-solution">{{ item.decision }}</p>
+                  <p class="decision-outcome mono-label">{{ item.outcome }}</p>
+                </article>
+              }
+            </div>
+          </section>
+
+          <section aria-labelledby="highlights-heading" class="modal-section">
+            <h3 id="highlights-heading" class="modal-section-title">
+              {{ project().modalHighlightsTitle }}
+            </h3>
+            <ul class="clean-list">
+              @for (highlight of project().modalHighlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          </section>
+        } @placeholder {
+          <p class="mono-label">Loading architectural breakdown...</p>
+        }
+      </div>
+
+      <footer class="modal-footer">
+        <a
+          class="btn btn-primary"
+          [href]="project().liveUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ project().liveLinkLabel }}
+        </a>
+        <button type="button" class="btn btn-secondary" (click)="closeCaseStudy()">
+          {{ project().closeCaseStudyLabel }}
+        </button>
+      </footer>
+    </div>
+  </dialog>
+</section>

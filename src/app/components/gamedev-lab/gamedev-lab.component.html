@@ -1,0 +1,66 @@
+<section class="page-shell" aria-labelledby="gamedev-heading">
+  <div class="container-shell">
+    <header class="page-header">
+      <span class="page-index">{{ gameDev().pageIndex }}</span>
+      <h1 id="gamedev-heading" class="page-title" tabindex="-1">
+        {{ gameDev().pageTitle }}
+      </h1>
+      <p class="page-subtitle">{{ gameDev().pageSubtitle }}</p>
+
+      <div
+        class="filter-bar lab-filters"
+        role="group"
+        [attr.aria-label]="gameDev().filterAriaLabel"
+      >
+        @for (filter of gameDev().filters; track filter.id) {
+          <button
+            type="button"
+            class="filter-btn"
+            [attr.aria-pressed]="selectedFilter() === filter.id"
+            (click)="setFilter(filter.id)"
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+    </header>
+
+    <div class="lab-rows">
+      @for (project of visibleProjects(); track project.id) {
+        <article class="lab-row">
+          <div class="lab-details">
+            <div class="lab-meta mono-label">
+              <span>{{ project.year }}</span>
+              <span aria-hidden="true">·</span>
+              <span class="status-tag">{{ project.statusBadge }}</span>
+            </div>
+
+            <h2 class="lab-title">{{ project.title }}</h2>
+            <p class="lab-summary">{{ project.summary }}</p>
+
+            <ul class="clean-list">
+              @for (achievement of project.achievements; track achievement) {
+                <li>{{ achievement }}</li>
+              }
+            </ul>
+
+            <p class="inline-stack">{{ project.stackSummary }}</p>
+          </div>
+
+          <figure class="surface-panel code-spec">
+            <figcaption class="spec-header mono-label" [id]="'caption-' + project.id">
+              {{ project.telemetryPreviewTitle }}
+            </figcaption>
+            <pre
+              class="spec-code"
+              role="region"
+              [attr.aria-labelledby]="'caption-' + project.id"
+              tabindex="0"
+            ><code>@for (line of project.telemetryPreviewLines; track line) {{{ line }}
+}</code></pre>
+          </figure>
+        </article>
+      }
+    </div>
+  </div>
+</section>

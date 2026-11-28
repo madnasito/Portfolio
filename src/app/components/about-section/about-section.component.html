@@ -1,0 +1,27 @@
+<aside class="about-sidebar" aria-labelledby="about-heading">
+  <h2 id="about-heading" class="about-title">{{ about().sectionTitle }}</h2>
+
+  <div class="about-prose">
+    @for (paragraph of about().paragraphs; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+  </div>
+
+  <div class="about-block">
+    <h3 class="block-label mono-label">{{ about().principlesTitle }}</h3>
+    <ul class="clean-list">
+      @for (principle of about().principles; track principle) {
+        <li>{{ principle }}</li>
+      }
+    </ul>
+  </div>
+
+  <ol class="milestones-ledger">
+    @for (milestone of about().milestones; track milestone.badge) {
+      <li class="milestone-row">
+        <span class="milestone-badge mono-label">{{ milestone.badge }}</span>
+        <span class="milestone-text">{{ milestone.title }}</span>
+      </li>
+    }
+  </ol>
+</aside>

@@ -1,0 +1,28 @@
+<ol class="experience-ledger">
+  @for (item of experience().items; track item.id; let idx = $index) {
+    <li class="role-entry" [attr.data-accent]="item.highlightAccent">
+      <div class="role-header">
+        <div class="role-meta">
+          <span class="period-label mono-label">{{ item.period }}</span>
+          <h2 class="company-heading">{{ item.company }}</h2>
+          <p class="role-title">{{ item.role }}</p>
+        </div>
+
+        <span class="impact-label mono-label">{{ item.impactHighlight }}</span>
+      </div>
+
+      <p class="role-summary">{{ item.summary }}</p>
+
+      <p class="inline-stack">{{ item.stackSummary }}</p>
+
+      <details class="tech-disclosure" [open]="idx === 0">
+        <summary>{{ experience().detailsLabel }}</summary>
+        <ul class="clean-list">
+          @for (achievement of item.achievements; track achievement) {
+            <li>{{ achievement }}</li>
+          }
+        </ul>
+      </details>
+    </li>
+  }
+</ol>

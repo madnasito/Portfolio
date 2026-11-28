@@ -1,0 +1,38 @@
+<app-hero />
+<app-metrics-strip />
+
+<section class="directory-section" aria-labelledby="directory-heading">
+  <div class="container-shell">
+    <header class="directory-head">
+      <h2 id="directory-heading" class="directory-title">{{ home().directoryTitle }}</h2>
+      <p class="directory-subtitle">{{ home().directorySubtitle }}</p>
+    </header>
+
+    <div class="directory-grid">
+      @for (card of home().pageCards; track card.path) {
+        <a class="surface-panel surface-panel--interactive directory-card" [routerLink]="card.path">
+          <div class="card-meta mono-label">
+            <span class="card-index">{{ card.index }}</span>
+            <span>{{ card.category }}</span>
+          </div>
+
+          <h3 class="card-title">{{ card.title }}</h3>
+          <p class="card-description">{{ card.description }}</p>
+
+          <span class="card-action">
+            <span>{{ home().exploreLabel }}</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      }
+    </div>
+
+    <div class="closing-bar">
+      <p class="closing-title">{{ home().closingTitle }}</p>
+      <a class="btn btn-primary" routerLink="/contact">
+        <span>{{ home().closingCtaLabel }}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

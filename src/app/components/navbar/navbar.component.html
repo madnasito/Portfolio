@@ -1,0 +1,112 @@
+<header
+  class="site-header"
+  [class.is-scrolled]="isScrolled()"
+  [class.is-compact]="isCompactLayout()"
+>
+  <a class="skip-link visually-hidden" href="#main-content">
+    {{ content().skipToContentLabel }}
+  </a>
+
+  <div #headerInner class="container-shell header-inner">
+    <a class="brand-link" routerLink="/" (click)="closeMobileMenu()">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.75" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="brand-name">{{ contact.fullName }}</span>
+    </a>
+
+    <nav class="site-nav" [attr.aria-label]="nav().primaryNavAriaLabel">
+      <button
+        type="button"
+        class="icon-btn menu-button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        [attr.aria-label]="isMobileMenuOpen() ? nav().closeMenuLabel : nav().openMenuLabel"
+        (click)="onMenuButtonClick()"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <ul
+        #siteMenu
+        id="site-menu"
+        class="site-menu"
+        [class.is-fallback-open]="isMobileMenuOpen()"
+        (toggle)="onMenuToggle($event)"
+      >
+        @for (item of nav().items; track item.path) {
+          <li>
+            <a
+              class="nav-link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              ariaCurrentWhenActive="page"
+              (click)="closeMobileMenu()"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+        <li class="mobile-only-cta">
+          <a
+            class="nav-link"
+            routerLink="/contact"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu()"
+          >
+            {{ nav().ctaLabel }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div
+        class="lang-switch"
+        role="group"
+        [attr.aria-label]="nav().languageSwitcherLabel"
+      >
+        <button
+          type="button"
+          class="lang-btn"
+          [attr.aria-pressed]="language() === 'es'"
+          (click)="selectLanguage('es')"
+        >
+          ES
+        </button>
+        <span class="lang-divider" aria-hidden="true">/</span>
+        <button
+          type="button"
+          class="lang-btn"
+          [attr.aria-pressed]="language() === 'en'"
+          (click)="selectLanguage('en')"
+        >
+          EN
+        </button>
+      </div>
+
+      <a
+        class="btn btn-primary nav-cta"
+        routerLink="/contact"
+        routerLinkActive="is-current-cta"
+        ariaCurrentWhenActive="page"
+      >
+        {{ nav().ctaLabel }}
+      </a>
+    </div>
+  </div>
+</header>
