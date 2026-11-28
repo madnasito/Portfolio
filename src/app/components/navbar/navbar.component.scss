@@ -1,14 +1,25 @@
 .navbar {
-  --navbar-bg: rgba(23, 23, 56, 0.88);
+  --navbar-bg: transparent;
   --navbar-min-height: 4.25rem;
   --navbar-color: var(--fg-1);
   --navbar-hover-color: #ffffff;
   --navbar-active-color: #ffffff;
-  transition: transform 0.22s ease, background-color 0.2s ease;
+  border-block-end: 1px solid transparent;
+  transition: transform 0.22s ease, border-color 0.2s ease;
+}
+
+.navbar::before {
+  transition: background-color 0.2s ease;
+}
+
+.navbar:not(.is-scrolled)::before {
+  background-color: transparent;
+  backdrop-filter: none;
 }
 
 .navbar.is-scrolled {
-  --navbar-bg: rgba(17, 17, 43, 0.95);
+  --navbar-bg: rgba(17, 17, 43, 0.94);
+  border-block-end-color: var(--border-subtle);
 }
 
 @container scroll-state((scrolled: bottom) and (scrollable: top)) {

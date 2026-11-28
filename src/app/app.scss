@@ -1,3 +1,16 @@
 .app-main {
-  padding-block-start: 4.25rem;
+  background-image:
+    radial-gradient(
+      ellipse 80% 34rem at 15% 0%,
+      rgba(87, 98, 213, 0.15) 0%,
+      rgba(87, 98, 213, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 65% 28rem at 88% 0%,
+      rgba(99, 38, 74, 0.2) 0%,
+      rgba(99, 38, 74, 0) 70%
+    );
+  background-repeat: no-repeat;
+  background-size: 100% 44rem;
+  background-position: top center;
 }

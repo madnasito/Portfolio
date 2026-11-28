@@ -10,26 +10,24 @@
 
     <div class="d-grid grid-cols-1 md:grid-cols-2 gap-6">
       @for (card of home().pageCards; track card.path; let idx = $index) {
-        <a
-          class="card hover-lift text-decoration-none directory-card"
-          [attr.data-accent]="idx === 0 ? 'emerald' : idx === 1 ? 'cyan' : idx === 2 ? 'violet' : 'cyan'"
-          [routerLink]="card.path"
-        >
-          <div class="card-body">
-            <div class="d-flex align-items-center gap-3 font-monospace fs-xs fg-2">
-              <span class="fw-bold card-index">{{ card.index }}</span>
-              <span>{{ card.category }}</span>
-            </div>
-
-            <h3 class="fs-xl fw-bold fg-body">{{ card.title }}</h3>
-            <p class="fg-1 fs-sm flex-grow-1 mb-0">{{ card.description }}</p>
-
-            <span class="d-inline-flex align-items-center gap-2 pt-2 fs-sm fw-bold fg-primary">
-              <span>{{ home().exploreLabel }}</span>
-              <span aria-hidden="true">→</span>
-            </span>
+      <a class="card hover-lift text-decoration-none directory-card"
+        [attr.data-accent]="idx === 0 ? 'emerald' : idx === 1 ? 'cyan' : idx === 2 ? 'violet' : 'cyan'"
+        [routerLink]="card.path">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 font-monospace fs-xs fg-2">
+            <span class="fw-bold card-index">{{ card.index }}</span>
+            <span>{{ card.category }}</span>
           </div>
-        </a>
+
+          <h3 class="fs-xl fw-bold fg-body">{{ card.title }}</h3>
+          <p class="fg-1 fs-sm flex-grow-1 mb-0">{{ card.description }}</p>
+
+          <span class="d-inline-flex align-items-center gap-2 pt-2 fs-sm fw-bold fg-primary">
+            <span>{{ home().exploreLabel }}</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </a>
       }
     </div>
 

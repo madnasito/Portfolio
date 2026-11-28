@@ -1,10 +1,5 @@
 .hero-band {
-  background: linear-gradient(
-    180deg var(--in-oklab),
-    rgba(99, 38, 74, 0.34) 0%,
-    var(--bg-body) 62%
-  );
-  padding-block-start: clamp(3rem, 6vw, 4.75rem);
+  padding-block-start: calc(4.25rem + clamp(2.5rem, 5vw, 4.25rem));
 }
 
 .hero-inner {

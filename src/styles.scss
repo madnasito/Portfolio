@@ -153,6 +153,7 @@
 @use "bootstrap/scss/nav";
 @use "bootstrap/scss/navbar";
 @use "bootstrap/scss/helpers/hover-lift";
+@use "bootstrap/scss/helpers/position";
 @use "bootstrap/scss/helpers/text-truncation";
 @use "bootstrap/scss/helpers/theme-colors";
 @use "bootstrap/scss/helpers/visually-hidden";
@@ -351,13 +352,6 @@
   --palette-coral: #db5461;
   --palette-indigo: #5762d5;
   --palette-slate: #6e7dab;
-  --in-oklab: ;
-}
-
-@supports (background: linear-gradient(in oklab, white, black)) {
-  :root {
-    --in-oklab: in oklab;
-  }
 }
 
 @layer custom {
@@ -426,7 +420,7 @@
   }
 
   .page-shell {
-    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 7vw, 5.5rem);
+    padding-block: calc(4.25rem + clamp(2.25rem, 4.5vw, 3.5rem)) clamp(4rem, 7vw, 5.5rem);
   }
 
   .page-title {
