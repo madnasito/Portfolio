@@ -1,14 +1,14 @@
-<aside class="about-sidebar" aria-labelledby="about-heading">
-  <h2 id="about-heading" class="about-title">{{ about().sectionTitle }}</h2>
+<aside class="d-flex flex-column gap-5" aria-labelledby="about-heading">
+  <h2 id="about-heading" class="fs-xl fw-bold mb-0">{{ about().sectionTitle }}</h2>
 
-  <div class="about-prose">
+  <div class="d-flex flex-column gap-3 fg-1 fs-sm">
     @for (paragraph of about().paragraphs; track paragraph) {
-      <p>{{ paragraph }}</p>
+      <p class="mb-0">{{ paragraph }}</p>
     }
   </div>
 
-  <div class="about-block">
-    <h3 class="block-label mono-label">{{ about().principlesTitle }}</h3>
+  <div class="pt-5 border-top">
+    <h3 class="font-monospace fs-xs text-uppercase fg-2 mb-3">{{ about().principlesTitle }}</h3>
     <ul class="clean-list">
       @for (principle of about().principles; track principle) {
         <li>{{ principle }}</li>
@@ -16,11 +16,11 @@
     </ul>
   </div>
 
-  <ol class="milestones-ledger">
+  <ol class="border-top p-0 m-0 list-unstyled">
     @for (milestone of about().milestones; track milestone.badge) {
-      <li class="milestone-row">
-        <span class="milestone-badge mono-label">{{ milestone.badge }}</span>
-        <span class="milestone-text">{{ milestone.title }}</span>
+      <li class="milestone-row py-3 border-bottom">
+        <span class="font-monospace fs-xs fw-bold fg-primary">{{ milestone.badge }}</span>
+        <span class="fs-sm fg-1">{{ milestone.title }}</span>
       </li>
     }
   </ol>

@@ -1,273 +1,281 @@
 <section class="page-shell" aria-labelledby="contact-heading">
-  <div class="container-shell">
-    <header class="page-header">
-      <span class="page-index">{{ copy().pageIndex }}</span>
-      <h1 id="contact-heading" class="page-title" tabindex="-1">
+  <div class="container">
+    <header class="pb-6 mb-7 border-bottom d-flex flex-column gap-3">
+      <span class="font-monospace fs-xs fw-bold fg-primary">{{ copy().pageIndex }}</span>
+      <h1 id="contact-heading" class="page-title mb-0" tabindex="-1">
         {{ copy().pageTitle }}
       </h1>
-      <p class="page-subtitle">{{ copy().pageSubtitle }}</p>
+      <p class="page-subtitle mb-0">{{ copy().pageSubtitle }}</p>
     </header>
 
-    <div class="contact-grid">
-      <aside class="contact-sidebar">
-        <div class="surface-panel info-card">
-          <span class="mono-label card-kicker">{{ copy().emailCardLabel }}</span>
+    <div class="row g-6 align-items-start">
+      <aside class="col-12 lg:col-5 d-flex flex-column gap-5">
+        <div class="card">
+          <div class="card-body gap-4">
+            <span class="font-monospace fs-xs text-uppercase fg-2">{{ copy().emailCardLabel }}</span>
 
-          <div class="email-row">
-            <a class="email-link mono-label" [href]="'mailto:' + contactInfo.email">
-              {{ contactInfo.email }}
-            </a>
+            <div class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-3 border bg-2">
+              <a class="font-monospace fs-xs fg-body text-decoration-none text-break" [href]="'mailto:' + contactInfo.email">
+                {{ contactInfo.email }}
+              </a>
 
-            <div class="copy-wrap">
-              <button
-                type="button"
-                class="icon-btn copy-btn"
-                [attr.aria-label]="copy().copyEmailLabel"
-                [attr.data-copied]="copyStatus() === 'copied' ? '' : null"
-                [attr.data-failed]="copyStatus() === 'failed' ? '' : null"
-                (click)="copyEmail()"
-              >
-                @if (copyStatus() === 'copied') {
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-                    <path
-                      d="M5 13l4 4L19 7"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                } @else {
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-                    <rect
-                      x="9"
-                      y="9"
-                      width="11"
-                      height="11"
-                      rx="2"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                    />
-                    <path
-                      d="M6 15H5a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v1"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                }
-              </button>
+              <div class="position-relative flex-shrink-0">
+                <button
+                  type="button"
+                  class="btn-icon btn-sm border rounded-3 copy-btn"
+                  [attr.aria-label]="copy().copyEmailLabel"
+                  [attr.data-copied]="copyStatus() === 'copied' ? '' : null"
+                  [attr.data-failed]="copyStatus() === 'failed' ? '' : null"
+                  (click)="copyEmail()"
+                >
+                  @if (copyStatus() === 'copied') {
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 13l4 4L19 7"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  } @else {
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8" />
+                      <path
+                        d="M6 15H5a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v1"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  }
+                </button>
 
-              <span
-                class="copy-status-tip mono-label"
-                [class.is-visible]="copyStatus() !== 'idle'"
-                [class.is-error]="copyStatus() === 'failed'"
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                {{ copyLiveMessage() }}
-              </span>
+                <span
+                  class="copy-status-tip font-monospace fs-xs"
+                  [class.is-visible]="copyStatus() !== 'idle'"
+                  [class.is-error]="copyStatus() === 'failed'"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {{ copyLiveMessage() }}
+                </span>
+              </div>
             </div>
-          </div>
 
-          <p class="availability-note">{{ copy().availabilityNote }}</p>
+            <p class="fs-xs fg-2 mb-0">{{ copy().availabilityNote }}</p>
+          </div>
         </div>
 
-        <div class="surface-panel info-card">
-          <h2 class="mono-label card-kicker">{{ copy().directLinksTitle }}</h2>
+        <div class="card">
+          <div class="card-body">
+            <h2 class="font-monospace fs-xs text-uppercase fg-2 mb-2">{{ copy().directLinksTitle }}</h2>
 
-          <ul class="direct-links-list">
-            <li>
-              <a
-                class="direct-link"
-                [href]="contactInfo.linkedInUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>{{ copy().linkedInLabel }}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a
-                class="direct-link"
-                [href]="contactInfo.githubUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>{{ copy().githubLabel }}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a class="direct-link" [href]="contactInfo.cvPdfPath" download>
-                <span>{{ copy().cvDownloadLabel }}</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </li>
-          </ul>
+            <ul class="border-top p-0 m-0 list-unstyled">
+              <li>
+                <a
+                  class="d-flex align-items-center justify-content-between py-3 border-bottom text-decoration-none fg-1 fw-medium"
+                  [href]="contactInfo.linkedInUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{{ copy().linkedInLabel }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="d-flex align-items-center justify-content-between py-3 border-bottom text-decoration-none fg-1 fw-medium"
+                  [href]="contactInfo.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{{ copy().githubLabel }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="d-flex align-items-center justify-content-between py-3 border-bottom text-decoration-none fg-1 fw-medium"
+                  [href]="contactInfo.cvPdfPath"
+                  download
+                >
+                  <span>{{ copy().cvDownloadLabel }}</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </aside>
 
-      <div class="surface-panel form-card">
-        <div role="status" aria-live="polite" aria-atomic="true" class="visually-hidden">
-          {{ liveErrorAnnouncement() }}
-        </div>
-
-        @if (formSubmitted()) {
-          <div class="success-panel" role="region" aria-labelledby="form-success-heading">
-            <h2 id="form-success-heading" class="success-title">
-              {{ copy().form.successTitle }}
-            </h2>
-            <p class="success-description">{{ copy().form.successDescription }}</p>
-
-            <div class="success-actions">
-              <a class="btn btn-primary" [href]="mailtoHref()">
-                {{ copy().form.sendViaEmailClientLabel }}
-              </a>
-              <button type="button" class="btn btn-secondary" (click)="resetForm()">
-                {{ copy().form.sendAnotherLabel }}
-              </button>
-            </div>
-          </div>
-        } @else {
-          <form
-            class="contact-form"
-            [formGroup]="contactForm"
-            (ngSubmit)="onSubmit()"
-            novalidate
-          >
-            <div class="field-group">
-              <label for="contact-name" class="field-label">
-                {{ copy().form.nameLabel }} <span aria-hidden="true">*</span>
-              </label>
-              <span id="contact-name-hint" class="field-hint">{{ copy().form.nameHint }}</span>
-              <input
-                #nameInput
-                id="contact-name"
-                type="text"
-                name="name"
-                formControlName="name"
-                required
-                autocomplete="name"
-                enterkeyhint="next"
-                [placeholder]="copy().form.namePlaceholder"
-                [attr.aria-invalid]="isFieldInvalid('name') ? 'true' : 'false'"
-                [attr.aria-describedby]="getDescribedBy('name', 'contact-name-hint', 'contact-name-error')"
-                [class.is-invalid]="isFieldInvalid('name')"
-                (blur)="markBlurred('name')"
-                (input)="onFieldInput('name')"
-              />
-              @if (getFieldError('name'); as errorText) {
-                <p id="contact-name-error" class="field-error">
-                  <span aria-hidden="true">✕</span>
-                  <span>{{ errorText }}</span>
-                </p>
-              }
+      <div class="col-12 lg:col-7">
+        <div class="card">
+          <div class="card-body p-6 md:p-7">
+            <div role="status" aria-live="polite" aria-atomic="true" class="visually-hidden">
+              {{ liveErrorAnnouncement() }}
             </div>
 
-            <div class="field-group">
-              <label for="contact-email" class="field-label">
-                {{ copy().form.emailLabel }} <span aria-hidden="true">*</span>
-              </label>
-              <span id="contact-email-hint" class="field-hint">{{ copy().form.emailHint }}</span>
-              <input
-                #emailInput
-                id="contact-email"
-                type="email"
-                name="email"
-                formControlName="email"
-                required
-                inputmode="email"
-                autocomplete="email"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-                enterkeyhint="next"
-                [placeholder]="copy().form.emailPlaceholder"
-                [attr.aria-invalid]="isFieldInvalid('email') ? 'true' : 'false'"
-                [attr.aria-describedby]="getDescribedBy('email', 'contact-email-hint', 'contact-email-error')"
-                [class.is-invalid]="isFieldInvalid('email')"
-                (blur)="markBlurred('email')"
-                (input)="onFieldInput('email')"
-              />
-              @if (getFieldError('email'); as errorText) {
-                <p id="contact-email-error" class="field-error">
-                  <span aria-hidden="true">✕</span>
-                  <span>{{ errorText }}</span>
-                </p>
-              }
-            </div>
+            @if (formSubmitted()) {
+              <div class="d-flex flex-column align-items-start gap-4 py-2" role="region" aria-labelledby="form-success-heading">
+                <h2 id="form-success-heading" class="fs-xl fw-bold mb-0">
+                  {{ copy().form.successTitle }}
+                </h2>
+                <p class="fg-1 mb-0">{{ copy().form.successDescription }}</p>
 
-            <div class="field-row-split">
-              <div class="field-group">
-                <label for="contact-company" class="field-label">
-                  {{ copy().form.companyLabel }}
-                </label>
-                <span id="contact-company-hint" class="field-hint">
-                  {{ copy().form.companyHint }}
-                </span>
-                <input
-                  id="contact-company"
-                  type="text"
-                  name="company"
-                  formControlName="company"
-                  autocomplete="organization"
-                  enterkeyhint="next"
-                  [placeholder]="copy().form.companyPlaceholder"
-                  aria-describedby="contact-company-hint"
-                />
+                <div class="d-flex flex-wrap gap-3">
+                  <a class="btn-solid theme-primary btn-push" [href]="mailtoHref()">
+                    {{ copy().form.sendViaEmailClientLabel }}
+                  </a>
+                  <button type="button" class="btn-outline theme-secondary" (click)="resetForm()">
+                    {{ copy().form.sendAnotherLabel }}
+                  </button>
+                </div>
               </div>
-
-              <div class="field-group">
-                <label for="contact-topic" class="field-label">
-                  {{ copy().form.topicLabel }}
-                </label>
-                <span class="field-hint">&nbsp;</span>
-                <select id="contact-topic" name="topic" formControlName="topic">
-                  @for (option of copy().form.topics; track option.value) {
-                    <option [value]="option.value">{{ option.label }}</option>
+            } @else {
+              <form
+                class="d-flex flex-column gap-5"
+                [formGroup]="contactForm"
+                (ngSubmit)="onSubmit()"
+                novalidate
+              >
+                <div class="form-field">
+                  <label for="contact-name" class="form-label fw-semibold">
+                    {{ copy().form.nameLabel }} <span aria-hidden="true">*</span>
+                  </label>
+                  <span id="contact-name-hint" class="form-text">{{ copy().form.nameHint }}</span>
+                  <input
+                    #nameInput
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    formControlName="name"
+                    required
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    [placeholder]="copy().form.namePlaceholder"
+                    [attr.aria-invalid]="isFieldInvalid('name') ? 'true' : 'false'"
+                    [attr.aria-describedby]="getDescribedBy('name', 'contact-name-hint', 'contact-name-error')"
+                    [class.is-invalid]="isFieldInvalid('name')"
+                    (blur)="markBlurred('name')"
+                    (input)="onFieldInput('name')"
+                  />
+                  @if (getFieldError('name'); as errorText) {
+                    <p id="contact-name-error" class="invalid-feedback mb-0 fw-semibold">
+                      <span aria-hidden="true">✕ </span>
+                      <span>{{ errorText }}</span>
+                    </p>
                   }
-                </select>
-              </div>
-            </div>
+                </div>
 
-            <div class="field-group">
-              <label for="contact-message" class="field-label">
-                {{ copy().form.messageLabel }} <span aria-hidden="true">*</span>
-              </label>
-              <span id="contact-message-hint" class="field-hint">
-                {{ copy().form.messageHint }}
-              </span>
-              <textarea
-                #messageInput
-                id="contact-message"
-                name="message"
-                rows="4"
-                formControlName="message"
-                required
-                enterkeyhint="send"
-                [placeholder]="copy().form.messagePlaceholder"
-                [attr.aria-invalid]="isFieldInvalid('message') ? 'true' : 'false'"
-                [attr.aria-describedby]="getDescribedBy('message', 'contact-message-hint', 'contact-message-error')"
-                [class.is-invalid]="isFieldInvalid('message')"
-                (blur)="markBlurred('message')"
-                (input)="onFieldInput('message')"
-              ></textarea>
-              @if (getFieldError('message'); as errorText) {
-                <p id="contact-message-error" class="field-error">
-                  <span aria-hidden="true">✕</span>
-                  <span>{{ errorText }}</span>
-                </p>
-              }
-            </div>
+                <div class="form-field">
+                  <label for="contact-email" class="form-label fw-semibold">
+                    {{ copy().form.emailLabel }} <span aria-hidden="true">*</span>
+                  </label>
+                  <span id="contact-email-hint" class="form-text">{{ copy().form.emailHint }}</span>
+                  <input
+                    #emailInput
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    formControlName="email"
+                    required
+                    inputmode="email"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    [placeholder]="copy().form.emailPlaceholder"
+                    [attr.aria-invalid]="isFieldInvalid('email') ? 'true' : 'false'"
+                    [attr.aria-describedby]="getDescribedBy('email', 'contact-email-hint', 'contact-email-error')"
+                    [class.is-invalid]="isFieldInvalid('email')"
+                    (blur)="markBlurred('email')"
+                    (input)="onFieldInput('email')"
+                  />
+                  @if (getFieldError('email'); as errorText) {
+                    <p id="contact-email-error" class="invalid-feedback mb-0 fw-semibold">
+                      <span aria-hidden="true">✕ </span>
+                      <span>{{ errorText }}</span>
+                    </p>
+                  }
+                </div>
 
-            <button type="submit" class="btn btn-primary submit-btn">
-              {{ copy().form.submitLabel }}
-            </button>
-          </form>
-        }
+                <div class="row g-5">
+                  <div class="col-12 md:col-6 form-field">
+                    <label for="contact-company" class="form-label fw-semibold">
+                      {{ copy().form.companyLabel }}
+                    </label>
+                    <span id="contact-company-hint" class="form-text">
+                      {{ copy().form.companyHint }}
+                    </span>
+                    <input
+                      id="contact-company"
+                      type="text"
+                      name="company"
+                      class="form-control"
+                      formControlName="company"
+                      autocomplete="organization"
+                      enterkeyhint="next"
+                      [placeholder]="copy().form.companyPlaceholder"
+                      aria-describedby="contact-company-hint"
+                    />
+                  </div>
+
+                  <div class="col-12 md:col-6 form-field">
+                    <label for="contact-topic" class="form-label fw-semibold">
+                      {{ copy().form.topicLabel }}
+                    </label>
+                    <span class="form-text">&nbsp;</span>
+                    <select id="contact-topic" name="topic" class="form-control" formControlName="topic">
+                      @for (option of copy().form.topics; track option.value) {
+                        <option [value]="option.value">{{ option.label }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message" class="form-label fw-semibold">
+                    {{ copy().form.messageLabel }} <span aria-hidden="true">*</span>
+                  </label>
+                  <span id="contact-message-hint" class="form-text">
+                    {{ copy().form.messageHint }}
+                  </span>
+                  <textarea
+                    #messageInput
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    class="form-control"
+                    formControlName="message"
+                    required
+                    enterkeyhint="send"
+                    [placeholder]="copy().form.messagePlaceholder"
+                    [attr.aria-invalid]="isFieldInvalid('message') ? 'true' : 'false'"
+                    [attr.aria-describedby]="getDescribedBy('message', 'contact-message-hint', 'contact-message-error')"
+                    [class.is-invalid]="isFieldInvalid('message')"
+                    (blur)="markBlurred('message')"
+                    (input)="onFieldInput('message')"
+                  ></textarea>
+                  @if (getFieldError('message'); as errorText) {
+                    <p id="contact-message-error" class="invalid-feedback mb-0 fw-semibold">
+                      <span aria-hidden="true">✕ </span>
+                      <span>{{ errorText }}</span>
+                    </p>
+                  }
+                </div>
+
+                <button type="submit" class="btn-solid theme-primary btn-push align-self-start px-6">
+                  {{ copy().form.submitLabel }}
+                </button>
+              </form>
+            }
+          </div>
+        </div>
       </div>
     </div>
   </div>

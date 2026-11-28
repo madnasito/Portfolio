@@ -1,27 +1,27 @@
 <header
-  class="site-header"
+  class="navbar lg:navbar-expand navbar-translucent fixed-top border-bottom"
   [class.is-scrolled]="isScrolled()"
   [class.is-compact]="isCompactLayout()"
 >
-  <a class="skip-link visually-hidden" href="#main-content">
+  <a class="visually-hidden-focusable position-fixed top-0 start-0 m-3 px-4 py-2 rounded theme-primary theme-contrast fw-bold text-decoration-none z-toast" href="#main-content">
     {{ content().skipToContentLabel }}
   </a>
 
-  <div #headerInner class="container-shell header-inner">
-    <a class="brand-link" routerLink="/" (click)="closeMobileMenu()">
-      <span class="brand-mark" aria-hidden="true">
+  <div #headerInner class="container d-flex align-items-center justify-content-between gap-4">
+    <a class="navbar-brand d-inline-flex align-items-center gap-3 m-0" routerLink="/" (click)="closeMobileMenu()">
+      <span class="brand-mark d-grid align-items-center justify-content-center rounded-3" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.75" />
           <circle cx="12" cy="12" r="2" fill="currentColor" />
         </svg>
       </span>
-      <span class="brand-name">{{ contact.fullName }}</span>
+      <span class="fw-bolder text-truncate">{{ contact.fullName }}</span>
     </a>
 
-    <nav class="site-nav" [attr.aria-label]="nav().primaryNavAriaLabel">
+    <nav class="d-flex align-items-center order-3 lg:order-2" [attr.aria-label]="nav().primaryNavAriaLabel">
       <button
         type="button"
-        class="icon-btn menu-button"
+        class="navbar-toggler btn-icon border rounded-3"
         popovertarget="site-menu"
         popovertargetaction="toggle"
         aria-controls="site-menu"
@@ -29,29 +29,22 @@
         [attr.aria-label]="isMobileMenuOpen() ? nav().closeMenuLabel : nav().openMenuLabel"
         (click)="onMenuButtonClick()"
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-          <path
-            d="M4 7h16M4 12h16M4 17h16"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-          />
-        </svg>
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
 
       <ul
         #siteMenu
         id="site-menu"
-        class="site-menu"
+        class="navbar-nav site-menu"
         [class.is-fallback-open]="isMobileMenuOpen()"
         (toggle)="onMenuToggle($event)"
       >
         @for (item of nav().items; track item.path) {
-          <li>
+          <li class="nav-item">
             <a
-              class="nav-link"
+              class="nav-link fw-semibold"
               [routerLink]="item.path"
-              routerLinkActive="is-active"
+              routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: item.path === '/' }"
               ariaCurrentWhenActive="page"
               (click)="closeMobileMenu()"
@@ -60,11 +53,11 @@
             </a>
           </li>
         }
-        <li class="mobile-only-cta">
+        <li class="nav-item sm:d-none">
           <a
-            class="nav-link"
+            class="nav-link fw-semibold"
             routerLink="/contact"
-            routerLinkActive="is-active"
+            routerLinkActive="active"
             ariaCurrentWhenActive="page"
             (click)="closeMobileMenu()"
           >
@@ -74,9 +67,9 @@
       </ul>
     </nav>
 
-    <div class="header-actions">
+    <div class="d-flex align-items-center gap-3 ms-auto lg:ms-0 order-2 lg:order-3">
       <div
-        class="lang-switch"
+        class="d-inline-flex align-items-center gap-1 p-1 rounded-3 border bg-2"
         role="group"
         [attr.aria-label]="nav().languageSwitcherLabel"
       >
@@ -88,7 +81,7 @@
         >
           ES
         </button>
-        <span class="lang-divider" aria-hidden="true">/</span>
+        <span class="fg-3 font-monospace fs-xs" aria-hidden="true">/</span>
         <button
           type="button"
           class="lang-btn"
@@ -100,9 +93,9 @@
       </div>
 
       <a
-        class="btn btn-primary nav-cta"
+        class="btn-solid btn-sm theme-accent d-none sm:d-inline-flex fw-bold"
         routerLink="/contact"
-        routerLinkActive="is-current-cta"
+        routerLinkActive="theme-primary"
         ariaCurrentWhenActive="page"
       >
         {{ nav().ctaLabel }}

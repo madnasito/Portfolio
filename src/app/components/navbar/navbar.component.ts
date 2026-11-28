@@ -64,7 +64,7 @@ export class NavbarComponent {
 
       const mediaQuery =
         typeof window.matchMedia === 'function'
-          ? window.matchMedia('(max-width: 919px)')
+          ? window.matchMedia('(max-width: 1023px)')
           : null;
       const syncNavigationMode = (): void => {
         const inner = this.headerInnerRef()?.nativeElement;

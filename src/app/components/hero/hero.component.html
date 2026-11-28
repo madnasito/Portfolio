@@ -1,82 +1,87 @@
 <section class="hero-band">
-  <div class="container-shell hero-inner">
-    <div class="availability-pill">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>{{ hero().availabilityBadge }}</span>
-    </div>
+  <div class="container pb-10">
+    <div class="d-flex flex-column align-items-start gap-5 hero-inner">
+      <span class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill theme-plum theme-subtle theme-border fs-sm fw-semibold">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{ hero().availabilityBadge }}</span>
+      </span>
 
-    <p class="hero-role mono-label">{{ hero().roleTitle }}</p>
+      <p class="font-monospace fs-sm fw-semibold fg-emphasis-accent mb-0">{{ hero().roleTitle }}</p>
 
-    <h1 id="main-heading" class="hero-headline" tabindex="-1">
-      {{ hero().headline }}
-    </h1>
+      <h1 id="main-heading" class="hero-headline fw-bolder mb-0" tabindex="-1">
+        {{ hero().headline }}
+      </h1>
 
-    <p class="hero-subtitle">
-      {{ hero().subtitle }}
-    </p>
+      <p class="fg-1 hero-subtitle mb-0">
+        {{ hero().subtitle }}
+      </p>
 
-    <div class="hero-ctas">
-      <a class="btn btn-primary" [routerLink]="hero().primaryCtaPath">
-        <span>{{ hero().primaryCta }}</span>
-        <span aria-hidden="true">→</span>
-      </a>
-      <a class="btn btn-secondary" [href]="contact.cvPdfPath" download>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-          <path
-            d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <span>{{ hero().secondaryCta }}</span>
-      </a>
-    </div>
-
-    <!-- Lightweight Interactive Stack Strip (simple, human, non-terminal) -->
-    <div class="stack-peek" [attr.aria-label]="hero().architectureTitle">
-      <div class="peek-tabs" role="tablist" [attr.aria-label]="hero().architectureTitle">
-        @for (layer of hero().layers; track layer.id; let idx = $index) {
-          <button
-            #heroLayerTabBtn
-            type="button"
-            role="tab"
-            class="peek-tab"
-            [id]="'hero-layer-tab-' + layer.id"
-            [attr.aria-selected]="selectedLayerId() === layer.id"
-            [attr.tabindex]="selectedLayerId() === layer.id ? 0 : -1"
-            (click)="selectLayer(layer.id)"
-            (keydown)="onLayerTabKeydown($event, idx)"
-          >
-            {{ layer.nodeLabel }}
-          </button>
-        }
+      <div class="d-flex flex-wrap gap-4 pt-2">
+        <a class="btn-solid theme-primary btn-push" [routerLink]="hero().primaryCtaPath">
+          <span>{{ hero().primaryCta }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn-outline theme-secondary fw-semibold" [href]="contact.cvPdfPath" download>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>{{ hero().secondaryCta }}</span>
+        </a>
       </div>
 
-      @let active = selectedLayer();
-      <div
-        class="surface-panel peek-panel"
-        role="tabpanel"
-        [attr.aria-labelledby]="'hero-layer-tab-' + active.id"
-        tabindex="0"
-      >
-        <div class="peek-head">
-          <h2 class="peek-title">{{ active.title }}</h2>
-          <span class="peek-metric mono-label">{{ active.latencyMetric }}</span>
+      <!-- Bootstrap 6 Nav Pills Interactive Layer Strip -->
+      <div class="w-100 mt-5 d-flex flex-column gap-4" [attr.aria-label]="hero().architectureTitle">
+        <div class="nav nav-pills flex-wrap gap-2" role="tablist" [attr.aria-label]="hero().architectureTitle">
+          @for (layer of hero().layers; track layer.id; let idx = $index) {
+            <button
+              #heroLayerTabBtn
+              type="button"
+              role="tab"
+              class="nav-link fw-semibold fs-sm theme-accent"
+              [class.active]="selectedLayerId() === layer.id"
+              [id]="'hero-layer-tab-' + layer.id"
+              [attr.aria-selected]="selectedLayerId() === layer.id"
+              [attr.tabindex]="selectedLayerId() === layer.id ? 0 : -1"
+              (click)="selectLayer(layer.id)"
+              (keydown)="onLayerTabKeydown($event, idx)"
+            >
+              {{ layer.nodeLabel }}
+            </button>
+          }
         </div>
-        <p class="peek-summary">{{ active.summary }}</p>
-        <p class="inline-stack">{{ active.stackSummary }}</p>
+
+        @let active = selectedLayer();
+        <div
+          class="card peek-panel"
+          role="tabpanel"
+          [attr.aria-labelledby]="'hero-layer-tab-' + active.id"
+          tabindex="0"
+        >
+          <div class="card-body">
+            <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+              <h2 class="fs-lg fw-bold mb-0">{{ active.title }}</h2>
+              <span class="font-monospace fs-xs fw-bold fg-emphasis-primary">{{ active.latencyMetric }}</span>
+            </div>
+            <p class="fg-1 mb-0">{{ active.summary }}</p>
+            <p class="font-monospace fs-xs fg-2 mb-0">{{ active.stackSummary }}</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Expressive Wave Divider into Deep Navy Section -->
+  <!-- Expressive Wave Divider -->
   <div class="hero-wave" aria-hidden="true">
     <svg viewBox="0 0 1440 72" preserveAspectRatio="none" fill="none">
       <path
         d="M0 36C240 72 480 0 720 36C960 72 1200 12 1440 36V72H0V36Z"
-        fill="var(--bg-deep)"
+        fill="var(--bg-2)"
       />
     </svg>
   </div>

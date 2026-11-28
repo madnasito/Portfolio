@@ -1,42 +1,46 @@
 <app-hero />
 <app-metrics-strip />
 
-<section class="directory-section" aria-labelledby="directory-heading">
-  <div class="container-shell">
-    <header class="directory-head">
-      <h2 id="directory-heading" class="directory-title">{{ home().directoryTitle }}</h2>
-      <p class="directory-subtitle">{{ home().directorySubtitle }}</p>
+<section class="py-12" aria-labelledby="directory-heading">
+  <div class="container">
+    <header class="mb-7">
+      <h2 id="directory-heading" class="fs-2xl fw-bolder mb-2">{{ home().directoryTitle }}</h2>
+      <p class="fg-2 mb-0">{{ home().directorySubtitle }}</p>
     </header>
 
-    <div class="directory-grid">
+    <div class="d-grid grid-cols-1 md:grid-cols-2 gap-6">
       @for (card of home().pageCards; track card.path; let idx = $index) {
         <a
-          class="surface-panel surface-panel--interactive directory-card"
+          class="card hover-lift text-decoration-none directory-card"
           [attr.data-accent]="idx === 0 ? 'emerald' : idx === 1 ? 'cyan' : idx === 2 ? 'violet' : 'cyan'"
           [routerLink]="card.path"
         >
-          <div class="card-meta mono-label">
-            <span class="card-index">{{ card.index }}</span>
-            <span>{{ card.category }}</span>
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-3 font-monospace fs-xs fg-2">
+              <span class="fw-bold card-index">{{ card.index }}</span>
+              <span>{{ card.category }}</span>
+            </div>
+
+            <h3 class="fs-xl fw-bold fg-body">{{ card.title }}</h3>
+            <p class="fg-1 fs-sm flex-grow-1 mb-0">{{ card.description }}</p>
+
+            <span class="d-inline-flex align-items-center gap-2 pt-2 fs-sm fw-bold fg-primary">
+              <span>{{ home().exploreLabel }}</span>
+              <span aria-hidden="true">→</span>
+            </span>
           </div>
-
-          <h3 class="card-title">{{ card.title }}</h3>
-          <p class="card-description">{{ card.description }}</p>
-
-          <span class="card-action">
-            <span>{{ home().exploreLabel }}</span>
-            <span aria-hidden="true">→</span>
-          </span>
         </a>
       }
     </div>
 
-    <aside class="plum-callout">
-      <h2 class="closing-title">{{ home().closingTitle }}</h2>
-      <a class="btn btn-primary" routerLink="/contact">
-        <span>{{ home().closingCtaLabel }}</span>
-        <span aria-hidden="true">→</span>
-      </a>
+    <aside class="card theme-plum theme-contrast mt-9 border">
+      <div class="card-body flex-row flex-wrap align-items-center justify-content-between gap-5 p-7">
+        <h2 class="fs-xl fw-bolder mb-0" style="max-inline-size: 32ch;">{{ home().closingTitle }}</h2>
+        <a class="btn-solid theme-primary btn-push" routerLink="/contact">
+          <span>{{ home().closingCtaLabel }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </aside>
   </div>
 </section>

@@ -1,21 +1,22 @@
 <section class="page-shell" aria-labelledby="gamedev-heading">
-  <div class="container-shell">
-    <header class="page-header">
-      <span class="page-index">{{ gameDev().pageIndex }}</span>
-      <h1 id="gamedev-heading" class="page-title" tabindex="-1">
+  <div class="container">
+    <header class="pb-6 mb-7 border-bottom d-flex flex-column gap-3">
+      <span class="font-monospace fs-xs fw-bold fg-primary">{{ gameDev().pageIndex }}</span>
+      <h1 id="gamedev-heading" class="page-title mb-0" tabindex="-1">
         {{ gameDev().pageTitle }}
       </h1>
-      <p class="page-subtitle">{{ gameDev().pageSubtitle }}</p>
+      <p class="page-subtitle mb-0">{{ gameDev().pageSubtitle }}</p>
 
       <div
-        class="filter-bar lab-filters"
+        class="d-flex flex-wrap gap-2 pt-3"
         role="group"
         [attr.aria-label]="gameDev().filterAriaLabel"
       >
         @for (filter of gameDev().filters; track filter.id) {
           <button
             type="button"
-            class="filter-btn"
+            class="btn-sm rounded-pill fw-semibold"
+            [class]="selectedFilter() === filter.id ? 'btn-solid theme-accent' : 'btn-outline theme-secondary'"
             [attr.aria-pressed]="selectedFilter() === filter.id"
             (click)="setFilter(filter.id)"
           >
@@ -25,18 +26,18 @@
       </div>
     </header>
 
-    <div class="lab-rows">
+    <div class="d-flex flex-column">
       @for (project of visibleProjects(); track project.id) {
-        <article class="lab-row">
-          <div class="lab-details">
-            <div class="lab-meta mono-label">
+        <article class="row g-6 align-items-start py-7 border-bottom">
+          <div class="col-12 lg:col-7 d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 font-monospace fs-xs fg-2">
               <span>{{ project.year }}</span>
               <span aria-hidden="true">·</span>
-              <span class="status-tag">{{ project.statusBadge }}</span>
+              <span class="fg-primary fw-semibold">{{ project.statusBadge }}</span>
             </div>
 
-            <h2 class="lab-title">{{ project.title }}</h2>
-            <p class="lab-summary">{{ project.summary }}</p>
+            <h2 class="fs-xl fw-bold mb-0">{{ project.title }}</h2>
+            <p class="fg-1 mb-0">{{ project.summary }}</p>
 
             <ul class="clean-list">
               @for (achievement of project.achievements; track achievement) {
@@ -44,21 +45,26 @@
               }
             </ul>
 
-            <p class="inline-stack">{{ project.stackSummary }}</p>
+            <p class="font-monospace fs-xs fg-2 mb-0">{{ project.stackSummary }}</p>
           </div>
 
-          <figure class="surface-panel code-spec">
-            <figcaption class="spec-header mono-label" [id]="'caption-' + project.id">
-              {{ project.telemetryPreviewTitle }}
-            </figcaption>
-            <pre
-              class="spec-code"
-              role="region"
-              [attr.aria-labelledby]="'caption-' + project.id"
-              tabindex="0"
-            ><code>@for (line of project.telemetryPreviewLines; track line) {{{ line }}
+          <div class="col-12 lg:col-5">
+            <figure class="card bg-2 border mb-0 overflow-hidden">
+              <figcaption
+                class="card-header theme-plum theme-subtle font-monospace fs-xs fw-semibold"
+                [id]="'caption-' + project.id"
+              >
+                {{ project.telemetryPreviewTitle }}
+              </figcaption>
+              <pre
+                class="p-4 m-0 overflow-x-auto font-monospace fs-xs fg-body"
+                role="region"
+                [attr.aria-labelledby]="'caption-' + project.id"
+                tabindex="0"
+              ><code>@for (line of project.telemetryPreviewLines; track line) {{{ line }}
 }</code></pre>
-          </figure>
+            </figure>
+          </div>
         </article>
       }
     </div>

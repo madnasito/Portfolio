@@ -1,10 +1,10 @@
-<section class="metrics-band" [attr.aria-label]="metrics().sectionTitle">
-  <div class="container-shell">
-    <dl class="metrics-grid">
+<section class="bg-2 border-bottom py-9" [attr.aria-label]="metrics().sectionTitle">
+  <div class="container">
+    <dl class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-7 m-0">
       @for (item of metrics().items; track item.id) {
-        <div class="metric-item" [attr.data-accent]="item.accent">
-          <dt class="metric-label">{{ item.label }}</dt>
-          <dd class="metric-value">{{ item.value }}</dd>
+        <div class="d-flex flex-column-reverse justify-content-end gap-2 ps-4 metric-item" [attr.data-accent]="item.accent">
+          <dt class="fg-1 fw-normal fs-sm">{{ item.label }}</dt>
+          <dd class="m-0 font-monospace font-tabular-nums fw-bolder metric-value">{{ item.value }}</dd>
         </div>
       }
     </dl>

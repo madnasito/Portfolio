@@ -1,38 +1,40 @@
-<footer class="site-footer">
-  <div class="container-shell footer-inner">
-    <div class="footer-brand">
-      <a class="footer-name" routerLink="/">{{ contact.fullName }}</a>
-      <p class="footer-tagline">{{ footer().tagline }}</p>
-    </div>
+<footer class="bg-2 border-top py-9">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-6 pb-6 border-bottom">
+      <div class="d-flex flex-column gap-2" style="max-inline-size: 30rem;">
+        <a class="fw-bolder text-decoration-none fg-body" routerLink="/">{{ contact.fullName }}</a>
+        <p class="fg-2 mb-0 fs-sm">{{ footer().tagline }}</p>
+      </div>
 
-    <div class="footer-columns">
-      <ul class="footer-links">
-        @for (item of navItems(); track item.path) {
+      <div class="d-flex flex-wrap gap-6">
+        <ul class="nav gap-4">
+          @for (item of navItems(); track item.path) {
+            <li>
+              <a class="nav-link px-0 fs-sm fw-semibold" [routerLink]="item.path">{{ item.label }}</a>
+            </li>
+          }
           <li>
-            <a [routerLink]="item.path">{{ item.label }}</a>
+            <a class="nav-link px-0 fs-sm fw-semibold" routerLink="/contact">{{ contactCtaLabel() }}</a>
           </li>
-        }
-        <li>
-          <a routerLink="/contact">{{ contactCtaLabel() }}</a>
-        </li>
-      </ul>
+        </ul>
 
-      <ul class="footer-links">
-        <li>
-          <a [href]="contact.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </li>
-        <li>
-          <a [href]="contact.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </li>
-        <li>
-          <a [href]="'mailto:' + contact.email">Email</a>
-        </li>
-      </ul>
+        <ul class="nav gap-4">
+          <li>
+            <a class="nav-link px-0 fs-sm fw-semibold" [href]="contact.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li>
+            <a class="nav-link px-0 fs-sm fw-semibold" [href]="contact.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a class="nav-link px-0 fs-sm fw-semibold" [href]="'mailto:' + contact.email">Email</a>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
 
-  <div class="container-shell footer-bottom mono-label">
-    <span>{{ footer().builtWith }}</span>
-    <span>© {{ currentYear }} {{ contact.fullName }} — {{ footer().copyrightNote }}</span>
+    <div class="d-flex flex-wrap justify-content-between gap-3 pt-5 fg-2 font-monospace fs-xs">
+      <span>{{ footer().builtWith }}</span>
+      <span>© {{ currentYear }} {{ contact.fullName }} — {{ footer().copyrightNote }}</span>
+    </div>
   </div>
 </footer>

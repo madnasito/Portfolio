@@ -76,7 +76,7 @@ export class FeaturedProjectComponent {
     }
     const dialog = this.modalRef()?.nativeElement;
     if (dialog && !dialog.open) {
-      dialog.removeAttribute('data-closing');
+      dialog.classList.remove('hiding');
       dialog.showModal();
     }
   }
@@ -93,7 +93,7 @@ export class FeaturedProjectComponent {
     }
 
     if (!this.supportsTopLayerExit()) {
-      dialog.setAttribute('data-closing', '');
+      dialog.classList.add('hiding');
       const animations = dialog.getAnimations?.({ subtree: true }) ?? [];
       if (animations.length > 0) {
         await Promise.race([
@@ -101,10 +101,10 @@ export class FeaturedProjectComponent {
           new Promise<void>((resolve) => setTimeout(resolve, 400)),
         ]);
       }
-      if (!dialog.hasAttribute('data-closing')) {
+      if (!dialog.classList.contains('hiding')) {
         return;
       }
-      dialog.removeAttribute('data-closing');
+      dialog.classList.remove('hiding');
     }
 
     dialog.close();

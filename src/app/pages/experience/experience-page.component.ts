@@ -8,20 +8,20 @@ import { LanguageService } from '../../services/language.service';
   imports: [AboutSectionComponent, ExperienceTimelineComponent],
   template: `
     <section class="page-shell" aria-labelledby="experience-heading">
-      <div class="container-shell">
-        <header class="page-header">
-          <span class="page-index">{{ experience().pageIndex }}</span>
-          <h1 id="experience-heading" class="page-title" tabindex="-1">
+      <div class="container">
+        <header class="pb-6 mb-7 border-bottom d-flex flex-column gap-3">
+          <span class="font-monospace fs-xs fw-bold fg-primary">{{ experience().pageIndex }}</span>
+          <h1 id="experience-heading" class="page-title mb-0" tabindex="-1">
             {{ experience().pageTitle }}
           </h1>
-          <p class="page-subtitle">{{ experience().pageSubtitle }}</p>
+          <p class="page-subtitle mb-0">{{ experience().pageSubtitle }}</p>
         </header>
 
-        <div class="experience-layout">
-          <div class="sidebar-col">
+        <div class="row g-8 align-items-start">
+          <div class="col-12 lg:col-5 sidebar-sticky">
             <app-about-section />
           </div>
-          <div class="timeline-col">
+          <div class="col-12 lg:col-7">
             <app-experience-timeline />
           </div>
         </div>
@@ -29,20 +29,8 @@ import { LanguageService } from '../../services/language.service';
     </section>
   `,
   styles: `
-    .experience-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .experience-layout {
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-        gap: 3.5rem;
-      }
-
-      .sidebar-col {
+    @media (min-width: 1024px) {
+      .sidebar-sticky {
         position: sticky;
         inset-block-start: 5.5rem;
       }

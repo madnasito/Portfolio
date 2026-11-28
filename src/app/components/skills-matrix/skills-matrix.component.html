@@ -1,27 +1,28 @@
 <section class="page-shell" aria-labelledby="stack-heading">
-  <div class="container-shell">
-    <header class="page-header">
-      <div class="header-meta-row">
-        <span class="page-index">{{ skills().pageIndex }}</span>
-        <span class="mono-label domain-count" aria-live="polite">
+  <div class="container">
+    <header class="pb-6 mb-7 border-bottom d-flex flex-column gap-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <span class="font-monospace fs-xs fw-bold fg-primary">{{ skills().pageIndex }}</span>
+        <span class="font-monospace fs-xs fg-2" aria-live="polite">
           {{ filteredCategories().length }} / {{ skills().categories.length }} {{ skills().countLabel }}
         </span>
       </div>
 
-      <h1 id="stack-heading" class="page-title" tabindex="-1">
+      <h1 id="stack-heading" class="page-title mb-0" tabindex="-1">
         {{ skills().pageTitle }}
       </h1>
-      <p class="page-subtitle">{{ skills().pageSubtitle }}</p>
+      <p class="page-subtitle mb-0">{{ skills().pageSubtitle }}</p>
 
       <div
-        class="filter-bar stack-filters"
+        class="d-flex flex-wrap gap-2 pt-3"
         role="group"
         [attr.aria-label]="skills().filterAriaLabel"
       >
         @for (filter of skills().filters; track filter.id) {
           <button
             type="button"
-            class="filter-btn"
+            class="btn-sm rounded-pill fw-semibold"
+            [class]="selectedDomain() === filter.id ? 'btn-solid theme-accent' : 'btn-outline theme-secondary'"
             [attr.aria-pressed]="selectedDomain() === filter.id"
             (click)="selectDomain(filter.id)"
           >
@@ -31,20 +32,24 @@
       </div>
     </header>
 
-    <div class="spec-grid" [class.is-single]="filteredCategories().length === 1">
+    <div class="row g-5">
       @for (category of filteredCategories(); track category.id) {
-        <article class="spec-cell">
-          <header class="cell-head">
-            <h2 class="cell-title">{{ category.title }}</h2>
-            <span class="cell-badge mono-label">{{ category.badge }}</span>
-          </header>
+        <div [class]="filteredCategories().length === 1 ? 'col-12' : 'col-12 md:col-6'">
+          <article class="card stack-card h-100">
+            <div class="card-body">
+              <header class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 pb-3 border-bottom">
+                <h2 class="fs-lg fw-bold mb-0">{{ category.title }}</h2>
+                <span class="font-monospace fs-xs fw-semibold fg-primary">{{ category.badge }}</span>
+              </header>
 
-          <ul class="clean-list cell-list">
-            @for (skill of category.skills; track skill) {
-              <li>{{ skill }}</li>
-            }
-          </ul>
-        </article>
+              <ul class="clean-list">
+                @for (skill of category.skills; track skill) {
+                  <li>{{ skill }}</li>
+                }
+              </ul>
+            </div>
+          </article>
+        </div>
       }
     </div>
   </div>
