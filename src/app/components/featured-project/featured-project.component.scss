@@ -86,7 +86,7 @@
   overflow-x: auto;
   scrollbar-width: thin;
   border-block-end: 1px solid var(--border-subtle);
-  background-color: rgba(255, 255, 255, 0.015);
+  background-color: var(--bg-deep);
 }
 
 @media (min-width: 840px) {
@@ -123,12 +123,12 @@
 
 .rail-tab:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.025);
+  background-color: rgba(87, 98, 213, 0.12);
 }
 
 .rail-tab[aria-selected='true'] {
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  background-color: var(--bg-surface-elevated);
 }
 
 .rail-tab[aria-selected='true']::after {
@@ -136,7 +136,7 @@
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  border-block-end: 2px solid var(--tone-color, var(--accent-cyan-text));
+  border-block-end: 3px solid var(--accent-coral);
 }
 
 @media (min-width: 840px) {
@@ -145,7 +145,7 @@
     inset-inline-start: 0;
     inset-inline-end: auto;
     border-block-end: 0;
-    border-inline-start: 2px solid var(--tone-color, var(--accent-cyan-text));
+    border-inline-start: 4px solid var(--accent-coral);
   }
 }
 

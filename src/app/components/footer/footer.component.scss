@@ -1,7 +1,7 @@
 .site-footer {
   border-block-start: 1px solid var(--border-subtle);
-  background-color: #070709;
-  padding-block: 2.25rem 1.75rem;
+  background-color: var(--bg-deep);
+  padding-block: 2.5rem 2rem;
 }
 
 .footer-inner {
@@ -22,19 +22,19 @@
 }
 
 .footer-name {
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
   color: var(--text-primary);
   text-decoration: none;
   inline-size: fit-content;
 }
 
 .footer-name:hover {
-  color: var(--accent-cyan-text);
+  color: var(--accent-coral-text);
 }
 
 .footer-tagline {
-  font-size: 0.875rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
@@ -54,14 +54,14 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2.25rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
 }
 
 .footer-links a:hover {
-  color: var(--text-primary);
+  color: var(--accent-coral-text);
 }
 
 .footer-bottom {
@@ -71,5 +71,5 @@
   gap: 0.75rem;
   padding-block-start: 1.15rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
 }

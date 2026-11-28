@@ -1,11 +1,7 @@
-import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
-  PLATFORM_ID,
-  afterNextRender,
   computed,
   inject,
   signal,
@@ -24,8 +20,6 @@ import { LanguageService } from '../../services/language.service';
 })
 export class HeroComponent {
   private readonly languageService = inject(LanguageService);
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly destroyRef = inject(DestroyRef);
 
   private readonly layerTabButtons =
     viewChildren<ElementRef<HTMLButtonElement>>('heroLayerTabBtn');
@@ -34,39 +28,14 @@ export class HeroComponent {
   readonly hero = computed(() => this.languageService.content().hero);
 
   readonly selectedLayerId = signal<ArchitectureLayerId>('ai');
-  readonly isAutoCycling = signal(true);
 
   readonly selectedLayer = computed(() => {
     const layers = this.hero().layers;
     return layers.find((layer) => layer.id === this.selectedLayerId()) ?? layers[0];
   });
 
-  private cycleIntervalId: ReturnType<typeof setInterval> | null = null;
-
-  constructor() {
-    afterNextRender(() => {
-      if (!isPlatformBrowser(this.platformId)) {
-        return;
-      }
-
-      const prefersReducedMotion =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (prefersReducedMotion) {
-        this.isAutoCycling.set(false);
-        return;
-      }
-
-      this.startCycleTimer();
-      this.destroyRef.onDestroy(() => this.clearCycleTimer());
-    });
-  }
-
   selectLayer(id: ArchitectureLayerId): void {
     this.selectedLayerId.set(id);
-    this.isAutoCycling.set(false);
-    this.clearCycleTimer();
   }
 
   onLayerTabKeydown(event: KeyboardEvent, currentIndex: number): void {
@@ -95,42 +64,5 @@ export class HeroComponent {
     event.preventDefault();
     this.selectLayer(layers[nextIndex].id);
     this.layerTabButtons()[nextIndex]?.nativeElement.focus();
-  }
-
-  toggleAutoCycle(): void {
-    const nextState = !this.isAutoCycling();
-    this.isAutoCycling.set(nextState);
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    if (nextState) {
-      this.advanceLayer();
-      this.startCycleTimer();
-    } else {
-      this.clearCycleTimer();
-    }
-  }
-
-  private startCycleTimer(): void {
-    this.clearCycleTimer();
-    this.cycleIntervalId = setInterval(() => {
-      if (this.isAutoCycling()) {
-        this.advanceLayer();
-      }
-    }, 4500);
-  }
-
-  private clearCycleTimer(): void {
-    if (this.cycleIntervalId !== null) {
-      clearInterval(this.cycleIntervalId);
-      this.cycleIntervalId = null;
-    }
-  }
-
-  private advanceLayer(): void {
-    const layers = this.hero().layers;
-    const currentIndex = layers.findIndex((l) => l.id === this.selectedLayerId());
-    const nextIndex = (currentIndex + 1) % layers.length;
-    this.selectedLayerId.set(layers[nextIndex].id);
   }
 }

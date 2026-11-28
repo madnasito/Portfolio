@@ -9,8 +9,12 @@
     </header>
 
     <div class="directory-grid">
-      @for (card of home().pageCards; track card.path) {
-        <a class="surface-panel surface-panel--interactive directory-card" [routerLink]="card.path">
+      @for (card of home().pageCards; track card.path; let idx = $index) {
+        <a
+          class="surface-panel surface-panel--interactive directory-card"
+          [attr.data-accent]="idx === 0 ? 'emerald' : idx === 1 ? 'cyan' : idx === 2 ? 'violet' : 'cyan'"
+          [routerLink]="card.path"
+        >
           <div class="card-meta mono-label">
             <span class="card-index">{{ card.index }}</span>
             <span>{{ card.category }}</span>
@@ -27,12 +31,12 @@
       }
     </div>
 
-    <div class="closing-bar">
-      <p class="closing-title">{{ home().closingTitle }}</p>
+    <aside class="plum-callout">
+      <h2 class="closing-title">{{ home().closingTitle }}</h2>
       <a class="btn btn-primary" routerLink="/contact">
         <span>{{ home().closingCtaLabel }}</span>
         <span aria-hidden="true">→</span>
       </a>
-    </div>
+    </aside>
   </div>
 </section>

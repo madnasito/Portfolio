@@ -43,7 +43,7 @@
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-medium);
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-deep);
 }
 
 .email-link {
@@ -54,7 +54,7 @@
 }
 
 .email-link:hover {
-  color: var(--accent-cyan-text);
+  color: var(--accent-coral-text);
 }
 
 .copy-wrap {
@@ -63,8 +63,8 @@
 }
 
 .copy-btn[data-copied] {
-  border-color: var(--accent-emerald-text);
-  color: var(--accent-emerald-text);
+  border-color: var(--accent-coral);
+  color: var(--accent-coral-text);
 }
 
 .copy-btn[data-failed] {
@@ -78,9 +78,9 @@
   inset-block-end: calc(100% + 0.45rem);
   padding: 0.25rem 0.55rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--accent-emerald-border);
-  background-color: var(--bg-surface-elevated);
-  color: var(--accent-emerald-text);
+  border: 1px solid var(--accent-coral-border);
+  background-color: var(--bg-deep);
+  color: var(--accent-coral-text);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -167,7 +167,7 @@
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-control);
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-deep);
   color: var(--text-primary);
   font-size: max(1rem, 1em);
   transition: border-color 0.16s ease, background-color 0.16s ease;

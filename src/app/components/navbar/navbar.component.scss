@@ -3,18 +3,17 @@
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 100;
-  border-block-end: 1px solid var(--border-subtle);
-  background-color: rgba(9, 9, 11, 0.84);
+  border-block-end: 1px solid transparent;
+  background-color: rgba(23, 23, 56, 0.85);
   backdrop-filter: blur(12px);
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.22s ease;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(9, 9, 11, 0.94);
-  border-block-end-color: var(--border-medium);
+  background-color: rgba(17, 17, 43, 0.94);
+  border-block-end-color: var(--border-subtle);
 }
 
-/* Keep top bar unobtrusive while reading down a long page; restore immediately on scroll up or focus */
 @container scroll-state((scrolled: bottom) and (scrollable: top)) {
   .site-header:not(:focus-within) {
     transform: translateY(-100%);
@@ -46,18 +45,18 @@
 .brand-mark {
   display: grid;
   place-items: center;
-  inline-size: 1.95rem;
-  block-size: 1.95rem;
-  border-radius: 0.45rem;
-  border: 1px solid var(--border-medium);
-  background-color: var(--bg-surface-elevated);
-  color: var(--text-primary);
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent-plum);
+  border: 1px solid var(--accent-coral-border);
+  color: var(--accent-coral-text);
   flex-shrink: 0;
 }
 
 .brand-name {
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -76,16 +75,15 @@
 .site-menu {
   display: none;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.5rem;
+  gap: 0.25rem;
+  padding: 0.55rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-medium);
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 48px -12px rgba(8, 8, 24, 0.85);
 }
 
-/* Narrow popover & fallback overlay positioning */
 .site-menu:is(:popover-open, .\:popover-open, .is-fallback-open) {
   position: fixed;
   inset: auto;
@@ -126,8 +124,8 @@
   align-items: center;
   min-block-size: 2.5rem;
   padding-inline: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -135,41 +133,52 @@
 }
 
 .nav-link:hover {
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  background-color: rgba(110, 125, 171, 0.14);
 }
 
-/* Visual active indicator using shape/underline + high-contrast color (WCAG 1.4.1) */
 .nav-link[aria-current='page'] {
-  color: var(--text-primary);
-  font-weight: 600;
+  color: #ffffff;
 }
 
 .nav-link[aria-current='page']::after {
   content: '';
   position: absolute;
   inset-inline: 0.75rem;
-  inset-block-end: 0.22rem;
-  border-block-end: 2px solid var(--accent-cyan-text);
+  inset-block-end: 0.2rem;
+  border-block-end: 3px solid var(--accent-coral);
+  border-radius: 2px;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   margin-inline-start: auto;
   order: 2;
 }
 
 .nav-cta {
   display: none;
-  min-block-size: 2.25rem;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.84rem;
+  min-block-size: 2.3rem;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.85rem;
+  box-shadow: 0 3px 0 0 #3841a3;
+  background-color: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+  color: #ffffff;
+}
+
+.nav-cta:hover {
+  background-color: #6973e0;
+  border-color: #6973e0;
 }
 
 .nav-cta[aria-current='page'] {
-  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-cyan-text);
+  background-color: var(--accent-coral);
+  border-color: var(--accent-coral);
+  color: var(--accent-coral-ink);
+  box-shadow: 0 3px 0 0 #9f2d39;
 }
 
 @media (min-width: 640px) {
@@ -182,7 +191,6 @@
   }
 }
 
-/* Inline desktop layout above 920px unless header overflow triggers .is-compact */
 @media (min-width: 920px) {
   .site-header:not(.is-compact) {
     .site-nav {
@@ -203,7 +211,7 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 0.15rem;
+      gap: 0.25rem;
       padding: 0;
       border: 0;
       border-radius: 0;

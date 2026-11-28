@@ -1,8 +1,8 @@
-<section class="metrics-section" [attr.aria-label]="metrics().sectionTitle">
+<section class="metrics-band" [attr.aria-label]="metrics().sectionTitle">
   <div class="container-shell">
-    <dl class="metrics-ledger">
+    <dl class="metrics-grid">
       @for (item of metrics().items; track item.id) {
-        <div class="metric-cell" [attr.data-accent]="item.accent">
+        <div class="metric-item" [attr.data-accent]="item.accent">
           <dt class="metric-label">{{ item.label }}</dt>
           <dd class="metric-value">{{ item.value }}</dd>
         </div>

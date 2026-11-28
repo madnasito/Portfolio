@@ -43,7 +43,7 @@
 }
 
 .status-tag {
-  color: var(--accent-violet-text);
+  color: var(--accent-coral-text);
 }
 
 .lab-title {
@@ -60,15 +60,16 @@
 .code-spec {
   overflow: hidden;
   border-color: var(--border-medium);
-  background-color: #0c0c0f;
+  background-color: var(--bg-deep);
 }
 
 .spec-header {
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1rem;
   border-block-end: 1px solid var(--border-subtle);
-  background-color: rgba(255, 255, 255, 0.02);
-  color: var(--accent-cyan-text);
-  font-size: 0.72rem;
+  background-color: var(--accent-plum-soft);
+  color: var(--accent-coral-text);
+  font-size: 0.74rem;
+  font-weight: 600;
 }
 
 .spec-code {
