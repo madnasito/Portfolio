@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { METRICS_DATA } from '../../data/sections/metrics.data';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
@@ -11,5 +12,5 @@ import { LanguageService } from '../../services/language.service';
 export class MetricsStripComponent {
   private readonly languageService = inject(LanguageService);
 
-  readonly metrics = computed(() => this.languageService.content().metrics);
+  readonly metrics = this.languageService.select(METRICS_DATA);
 }

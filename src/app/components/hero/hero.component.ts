@@ -8,6 +8,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HERO_DATA } from '../../data/sections/hero.data';
 import { ArchitectureLayerId } from '../../models/portfolio.model';
 import { LanguageService } from '../../services/language.service';
 
@@ -25,7 +26,7 @@ export class HeroComponent {
     viewChildren<ElementRef<HTMLButtonElement>>('heroLayerTabBtn');
 
   readonly contact = this.languageService.contact;
-  readonly hero = computed(() => this.languageService.content().hero);
+  readonly hero = this.languageService.select(HERO_DATA);
   readonly activeCvPdfPath = this.languageService.cvPdfPath;
 
   readonly selectedLayerId = signal<ArchitectureLayerId>('ai');

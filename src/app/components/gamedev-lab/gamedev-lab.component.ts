@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { GAMEDEV_DATA } from '../../data/sections/gamedev.data';
 import { GameDevFilterId } from '../../models/portfolio.model';
 import { LanguageService } from '../../services/language.service';
 
@@ -12,7 +13,7 @@ import { LanguageService } from '../../services/language.service';
 export class GamedevLabComponent {
   private readonly languageService = inject(LanguageService);
 
-  readonly gameDev = computed(() => this.languageService.content().gameDev);
+  readonly gameDev = this.languageService.select(GAMEDEV_DATA);
   readonly selectedFilter = signal<GameDevFilterId>('all');
 
   readonly visibleProjects = computed(() => {

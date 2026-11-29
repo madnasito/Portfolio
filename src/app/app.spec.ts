@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockState, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
@@ -15,14 +15,33 @@ import { LanguageService } from './services/language.service';
 
 describe('Senior Portfolio Multi-Page Application', () => {
   beforeEach(async () => {
+    if (typeof globalThis.IntersectionObserver === 'undefined') {
+      globalThis.IntersectionObserver = class {
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+        takeRecords(): IntersectionObserverEntry[] {
+          return [];
+        }
+        readonly root = null;
+        readonly rootMargin = '';
+        readonly thresholds = [];
+      } as unknown as typeof IntersectionObserver;
+    }
+
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
-  it('should create the app shell and render Person JSON-LD SEO schema', () => {
+  it('should create the app shell and render Person JSON-LD SEO schema', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const deferBlocks = await fixture.getDeferBlocks();
+    for (const block of deferBlocks) {
+      await block.render(DeferBlockState.Complete);
+    }
     fixture.detectChanges();
     const doc = TestBed.inject(DOCUMENT);
     const jsonLdEl = doc.getElementById('person-jsonld-schema');
@@ -80,14 +99,16 @@ describe('Senior Portfolio Multi-Page Application', () => {
 
     langService.setLanguage('es');
     fixture.detectChanges();
-    expect(langService.content().hero.availabilityBadge).toContain('Disponible');
+    expect(langService.shell().language).toBe('es');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Disponible');
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('a[download]')?.getAttribute('href'),
     ).toBe('/cv/manuel-del-nogal-es.pdf');
 
     langService.setLanguage('en');
     fixture.detectChanges();
-    expect(langService.content().hero.availabilityBadge).toContain('Available');
+    expect(langService.shell().language).toBe('en');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Available');
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('a[download]')?.getAttribute('href'),
     ).toBe('/cv/manuel-del-nogal-en.pdf');
@@ -95,7 +116,7 @@ describe('Senior Portfolio Multi-Page Application', () => {
     langService.setLanguage('es');
   });
 
-  it('should switch Madnolia architecture tabs cleanly', () => {
+  it('should switch Madnolia architecture tabs cleanly', async () => {
     const fixture = TestBed.createComponent(FeaturedProjectComponent);
     fixture.detectChanges();
     const cmp = fixture.componentInstance;
@@ -109,6 +130,16 @@ describe('Senior Portfolio Multi-Page Application', () => {
       '[aria-labelledby="madnolia-tab-mobile"]',
     );
     expect(mobilePanel?.hasAttribute('hidden')).toBe(false);
+
+    cmp.openCaseStudy();
+    fixture.detectChanges();
+    const modalDeferBlocks = await fixture.getDeferBlocks();
+    expect(modalDeferBlocks.length).toBe(1);
+    await modalDeferBlocks[0].render(DeferBlockState.Complete);
+    fixture.detectChanges();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('app-case-study-dialog-content'),
+    ).toBeTruthy();
   });
 
   it('should render Experience page with profile sidebar and progressive details disclosures', () => {

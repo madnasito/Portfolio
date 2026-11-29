@@ -5,5 +5,9 @@
     <router-outlet />
   </main>
 
-  <app-footer />
+  @defer (on viewport; hydrate on viewport) {
+    <app-footer />
+  } @placeholder {
+    <div class="bg-2 border-top py-9" aria-hidden="true"></div>
+  }
 </div>

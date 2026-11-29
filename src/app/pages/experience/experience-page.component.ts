@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AboutSectionComponent } from '../../components/about-section/about-section.component';
 import { ExperienceTimelineComponent } from '../../components/experience-timeline/experience-timeline.component';
+import { EXPERIENCE_DATA } from '../../data/sections/experience.data';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
@@ -41,5 +42,5 @@ import { LanguageService } from '../../services/language.service';
 export class ExperiencePageComponent {
   private readonly languageService = inject(LanguageService);
 
-  readonly experience = computed(() => this.languageService.content().experience);
+  readonly experience = this.languageService.select(EXPERIENCE_DATA);
 }

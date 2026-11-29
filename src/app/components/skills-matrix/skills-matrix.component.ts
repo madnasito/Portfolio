@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { SKILLS_DATA } from '../../data/sections/skills.data';
 import { SkillDomainFilter } from '../../models/portfolio.model';
 import { LanguageService } from '../../services/language.service';
 
@@ -12,7 +13,7 @@ import { LanguageService } from '../../services/language.service';
 export class SkillsMatrixComponent {
   private readonly languageService = inject(LanguageService);
 
-  readonly skills = computed(() => this.languageService.content().skills);
+  readonly skills = this.languageService.select(SKILLS_DATA);
   readonly selectedDomain = signal<SkillDomainFilter>('all');
 
   readonly filteredCategories = computed(() => {

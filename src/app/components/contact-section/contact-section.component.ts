@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CONTACT_DATA } from '../../data/sections/contact.data';
 import { LanguageService } from '../../services/language.service';
 
 type FieldName = 'name' | 'email' | 'company' | 'topic' | 'message';
@@ -36,7 +37,7 @@ export class ContactSectionComponent {
 
   readonly contactInfo = this.languageService.contact;
   readonly activeCvPdfPath = this.languageService.cvPdfPath;
-  readonly copy = computed(() => this.languageService.content().contact);
+  readonly copy = this.languageService.select(CONTACT_DATA);
 
   readonly copyStatus = signal<'idle' | 'copied' | 'failed'>('idle');
   readonly copyLiveMessage = signal('');

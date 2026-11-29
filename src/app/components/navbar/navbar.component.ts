@@ -32,7 +32,7 @@ export class NavbarComponent {
 
   readonly language = this.languageService.language;
   readonly contact = this.languageService.contact;
-  readonly content = this.languageService.content;
+  readonly content = this.languageService.shell;
   readonly nav = computed(() => this.content().navbar);
 
   readonly isScrolled = signal(false);

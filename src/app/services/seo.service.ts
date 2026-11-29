@@ -1,8 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { PERSONAL_CONTACT } from '../data/portfolio.data';
-import { PageRouteKey, PortfolioContent } from '../models/portfolio.model';
+import { PERSONAL_CONTACT } from '../data/sections/shell.data';
+import { PageRouteKey, SiteShellContent } from '../models/portfolio.model';
 
 const JSON_LD_ELEMENT_ID = 'person-jsonld-schema';
 const SITE_BASE_URL = 'https://madna.tech';
@@ -15,7 +15,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
 
-  updateMetadata(content: PortfolioContent, routeKey: PageRouteKey = 'home'): void {
+  updateMetadata(content: SiteShellContent, routeKey: PageRouteKey = 'home'): void {
     const { seo } = content;
     const routeSeo = seo.routes[routeKey] ?? seo;
 
@@ -48,7 +48,7 @@ export class SeoService {
     this.upsertPersonJsonLd(content);
   }
 
-  private upsertPersonJsonLd(content: PortfolioContent): void {
+  private upsertPersonJsonLd(content: SiteShellContent): void {
     const sameAs = [PERSONAL_CONTACT.linkedInUrl, PERSONAL_CONTACT.githubUrl].filter((url) =>
       url.startsWith('http'),
     );

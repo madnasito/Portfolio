@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import {
   provideRouter,
   withInMemoryScrolling,
@@ -20,6 +20,6 @@ export const appConfig: ApplicationConfig = {
         skipInitialTransition: true,
       }),
     ),
-    provideClientHydration(),
+    provideClientHydration(withIncrementalHydration()),
   ],
 };

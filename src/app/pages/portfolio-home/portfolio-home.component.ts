@@ -1,19 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroComponent } from '../../components/hero/hero.component';
+import { HomeDirectoryComponent } from '../../components/home-directory/home-directory.component';
 import { MetricsStripComponent } from '../../components/metrics-strip/metrics-strip.component';
-import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-portfolio-home',
-  imports: [RouterLink, HeroComponent, MetricsStripComponent],
+  imports: [HeroComponent, MetricsStripComponent, HomeDirectoryComponent],
   templateUrl: './portfolio-home.component.html',
   styleUrl: './portfolio-home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PortfolioHomeComponent {
-  private readonly languageService = inject(LanguageService);
-
-  readonly home = computed(() => this.languageService.content().home);
-  readonly contactCtaLabel = computed(() => this.languageService.content().navbar.ctaLabel);
-}
+export class PortfolioHomeComponent {}

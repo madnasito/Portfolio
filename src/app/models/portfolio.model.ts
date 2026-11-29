@@ -1,5 +1,7 @@
 export type LanguageCode = 'es' | 'en';
 
+export type LocalizedData<T> = Readonly<Record<LanguageCode, T>>;
+
 export type SkillDomainFilter =
   | 'all'
   | 'ai'
@@ -296,11 +298,15 @@ export interface SeoMetadataContent {
   readonly routes: Readonly<Record<PageRouteKey, RouteSeoEntry>>;
 }
 
-export interface PortfolioContent {
+export interface SiteShellContent {
   readonly language: LanguageCode;
   readonly skipToContentLabel: string;
   readonly seo: SeoMetadataContent;
   readonly navbar: NavbarContent;
+  readonly footer: FooterContent;
+}
+
+export interface PortfolioContent extends SiteShellContent {
   readonly hero: HeroContent;
   readonly metrics: MetricsSectionContent;
   readonly home: HomeContent;
@@ -310,5 +316,4 @@ export interface PortfolioContent {
   readonly gameDev: GameDevSectionContent;
   readonly skills: SkillsSectionContent;
   readonly contact: ContactSectionContent;
-  readonly footer: FooterContent;
 }

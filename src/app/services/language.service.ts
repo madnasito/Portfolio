@@ -2,14 +2,15 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   Injectable,
   PLATFORM_ID,
+  Signal,
   afterNextRender,
   computed,
   effect,
   inject,
   signal,
 } from '@angular/core';
-import { PERSONAL_CONTACT, PORTFOLIO_DATA } from '../data/portfolio.data';
-import { LanguageCode, PortfolioContent } from '../models/portfolio.model';
+import { PERSONAL_CONTACT, SITE_SHELL_DATA } from '../data/sections/shell.data';
+import { LanguageCode, LocalizedData, SiteShellContent } from '../models/portfolio.model';
 
 const STORAGE_KEY = 'portfolio_preferred_lang';
 
@@ -23,13 +24,17 @@ export class LanguageService {
   private readonly currentLanguageSignal = signal<LanguageCode>('es');
 
   readonly language = this.currentLanguageSignal.asReadonly();
-  readonly content = computed<PortfolioContent>(
-    () => PORTFOLIO_DATA[this.currentLanguageSignal()],
+  readonly shell = computed<SiteShellContent>(
+    () => SITE_SHELL_DATA[this.currentLanguageSignal()],
   );
   readonly cvPdfPath = computed(
     () => PERSONAL_CONTACT.cvPdfPaths[this.currentLanguageSignal()],
   );
   readonly contact = PERSONAL_CONTACT;
+
+  select<T>(data: LocalizedData<T>): Signal<T> {
+    return computed(() => data[this.currentLanguageSignal()]);
+  }
 
   constructor() {
     effect(() => {

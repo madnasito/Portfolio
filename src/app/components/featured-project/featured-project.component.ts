@@ -4,18 +4,19 @@ import {
   Component,
   ElementRef,
   PLATFORM_ID,
-  computed,
   inject,
   signal,
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { FEATURED_PROJECT_DATA } from '../../data/sections/featured-project.data';
 import { MadnoliaLayerId } from '../../models/portfolio.model';
 import { LanguageService } from '../../services/language.service';
+import { CaseStudyDialogContentComponent } from '../case-study-dialog-content/case-study-dialog-content.component';
 
 @Component({
   selector: 'app-featured-project',
-  imports: [],
+  imports: [CaseStudyDialogContentComponent],
   templateUrl: './featured-project.component.html',
   styleUrl: './featured-project.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,7 +30,7 @@ export class FeaturedProjectComponent {
   private readonly tabButtons =
     viewChildren<ElementRef<HTMLButtonElement>>('layerTabBtn');
 
-  readonly project = computed(() => this.languageService.content().featuredProject);
+  readonly project = this.languageService.select(FEATURED_PROJECT_DATA);
   readonly selectedTabId = signal<MadnoliaLayerId>('backend');
   readonly isModalOpen = signal(false);
 
@@ -77,7 +78,11 @@ export class FeaturedProjectComponent {
     const dialog = this.modalRef()?.nativeElement;
     if (dialog && !dialog.open) {
       dialog.classList.remove('hiding');
-      dialog.showModal();
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
     }
   }
 
@@ -107,7 +112,11 @@ export class FeaturedProjectComponent {
       dialog.classList.remove('hiding');
     }
 
-    dialog.close();
+    if (typeof dialog.close === 'function') {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
     this.isModalOpen.set(false);
   }
 

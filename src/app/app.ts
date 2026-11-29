@@ -60,7 +60,7 @@ export class App {
 
     effect(() => {
       this.seoService.updateMetadata(
-        this.languageService.content(),
+        this.languageService.shell(),
         this.currentRouteKey(),
       );
     });

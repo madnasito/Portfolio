@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ABOUT_DATA } from '../../data/sections/experience.data';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
@@ -12,5 +13,5 @@ export class AboutSectionComponent {
   private readonly languageService = inject(LanguageService);
 
   readonly contact = this.languageService.contact;
-  readonly about = computed(() => this.languageService.content().about);
+  readonly about = this.languageService.select(ABOUT_DATA);
 }

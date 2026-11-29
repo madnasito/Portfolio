@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { EXPERIENCE_DATA } from '../../data/sections/experience.data';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
@@ -11,5 +12,5 @@ import { LanguageService } from '../../services/language.service';
 export class ExperienceTimelineComponent {
   private readonly languageService = inject(LanguageService);
 
-  readonly experience = computed(() => this.languageService.content().experience);
+  readonly experience = this.languageService.select(EXPERIENCE_DATA);
 }
