@@ -14,6 +14,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LanguageService } from '../../services/language.service';
 
 type FieldName = 'name' | 'email' | 'company' | 'topic' | 'message';
+const DEFAULT_TOPIC = 'job-offer';
 
 @Component({
   selector: 'app-contact-section',
@@ -54,7 +55,7 @@ export class ContactSectionComponent {
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     company: [''],
-    topic: ['senior-role', [Validators.required]],
+    topic: [DEFAULT_TOPIC, [Validators.required]],
     message: ['', [Validators.required, Validators.minLength(20)]],
   });
 
@@ -158,7 +159,7 @@ export class ContactSectionComponent {
       name: '',
       email: '',
       company: '',
-      topic: 'senior-role',
+      topic: DEFAULT_TOPIC,
       message: '',
     });
   }

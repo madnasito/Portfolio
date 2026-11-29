@@ -33,9 +33,13 @@ describe('Senior Portfolio Multi-Page Application', () => {
     expect(parsed['name']).toBe(PERSONAL_CONTACT.fullName);
     expect(parsed['alternateName']).toBe(PERSONAL_CONTACT.brandName);
 
-    const navbarText = (fixture.nativeElement as HTMLElement).querySelector('header .navbar-brand')?.textContent;
+    const hostEl = fixture.nativeElement as HTMLElement;
+    const navbarText = hostEl.querySelector('header .navbar-brand')?.textContent ?? '';
+    const footerText = hostEl.querySelector('footer')?.textContent ?? '';
     expect(navbarText).toContain(PERSONAL_CONTACT.brandName);
-    expect(navbarText).toContain(PERSONAL_CONTACT.fullName);
+    expect(navbarText).not.toContain(PERSONAL_CONTACT.fullName);
+    expect(footerText).toContain(PERSONAL_CONTACT.brandName);
+    expect(footerText).not.toContain(PERSONAL_CONTACT.fullName);
   });
 
   it('should navigate across dedicated pages, update SEO titles, and mark active link with aria-current="page"', async () => {
@@ -138,11 +142,17 @@ describe('Senior Portfolio Multi-Page Application', () => {
     fixture.detectChanges();
     expect(cmp.isFieldInvalid('email')).toBe(true);
 
+    const topicOptions = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLOptionElement>('#contact-topic option'),
+    ).map((opt) => opt.value);
+    expect(topicOptions).toEqual(['job-offer', 'project']);
+    expect(cmp.contactForm.controls.topic.value).toBe('job-offer');
+
     cmp.contactForm.patchValue({
       name: 'Elena Martinez',
       email: 'elena@company.com',
       company: 'Acme Tech',
-      topic: 'ai-mcp',
+      topic: 'project',
       message: 'We need an Anthropic MCP server architecture and SQL Server tuning audit.',
     });
     cmp.onSubmit();
@@ -150,5 +160,8 @@ describe('Senior Portfolio Multi-Page Application', () => {
 
     expect(cmp.formSubmitted()).toBe(true);
     expect(cmp.mailtoHref()).toContain('mailto:');
+
+    cmp.resetForm();
+    expect(cmp.contactForm.controls.topic.value).toBe('job-offer');
   });
 });
