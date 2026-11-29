@@ -26,6 +26,7 @@ export class HeroComponent {
 
   readonly contact = this.languageService.contact;
   readonly hero = computed(() => this.languageService.content().hero);
+  readonly activeCvPdfPath = this.languageService.cvPdfPath;
 
   readonly selectedLayerId = signal<ArchitectureLayerId>('ai');
 

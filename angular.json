@@ -43,7 +43,9 @@
             "security": {
               "allowedHosts": [
                 "localhost",
-                "127.0.0.1"
+                "127.0.0.1",
+                "madna.tech",
+                "www.madna.tech"
               ]
             },
             "ssr": {

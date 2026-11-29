@@ -5,6 +5,7 @@ import { PERSONAL_CONTACT } from '../data/portfolio.data';
 import { PageRouteKey, PortfolioContent } from '../models/portfolio.model';
 
 const JSON_LD_ELEMENT_ID = 'person-jsonld-schema';
+const SITE_BASE_URL = 'https://madna.tech';
 
 @Injectable({
   providedIn: 'root',
@@ -36,7 +37,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:title', content: routeSeo.title });
     this.meta.updateTag({ property: 'og:description', content: routeSeo.description });
     this.meta.updateTag({ property: 'og:locale', content: seo.ogLocale });
-    this.meta.updateTag({ property: 'og:url', content: 'https://madnolia.app' });
+    this.meta.updateTag({ property: 'og:url', content: SITE_BASE_URL });
     this.meta.updateTag({ property: 'og:site_name', content: PERSONAL_CONTACT.brandName });
 
     // Twitter Cards
@@ -60,7 +61,7 @@ export class SeoService {
       jobTitle: content.seo.jobTitle,
       description: content.seo.personDescription,
       email: PERSONAL_CONTACT.email,
-      url: 'https://madnolia.app',
+      url: SITE_BASE_URL,
       ...(sameAs.length > 0 ? { sameAs } : {}),
       knowsAbout: [
         'Software Architecture',
@@ -82,7 +83,7 @@ export class SeoService {
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://madnolia.app',
+        '@id': SITE_BASE_URL,
       },
     };
 

@@ -7,6 +7,7 @@ import { routes } from './app.routes';
 import { ContactSectionComponent } from './components/contact-section/contact-section.component';
 import { FeaturedProjectComponent } from './components/featured-project/featured-project.component';
 import { GamedevLabComponent } from './components/gamedev-lab/gamedev-lab.component';
+import { HeroComponent } from './components/hero/hero.component';
 import { SkillsMatrixComponent } from './components/skills-matrix/skills-matrix.component';
 import { PERSONAL_CONTACT } from './data/portfolio.data';
 import { ExperiencePageComponent } from './pages/experience/experience-page.component';
@@ -32,6 +33,11 @@ describe('Senior Portfolio Multi-Page Application', () => {
     expect(parsed['@type']).toBe('Person');
     expect(parsed['name']).toBe(PERSONAL_CONTACT.fullName);
     expect(parsed['alternateName']).toBe(PERSONAL_CONTACT.brandName);
+    expect(parsed['url']).toBe('https://madna.tech');
+    expect(parsed['sameAs']).toEqual([
+      PERSONAL_CONTACT.linkedInUrl,
+      PERSONAL_CONTACT.githubUrl,
+    ]);
 
     const hostEl = fixture.nativeElement as HTMLElement;
     const navbarText = hostEl.querySelector('header .navbar-brand')?.textContent ?? '';
@@ -69,13 +75,22 @@ describe('Senior Portfolio Multi-Page Application', () => {
   });
 
   it('should switch content reactively between Spanish and English via LanguageService', () => {
+    const fixture = TestBed.createComponent(HeroComponent);
     const langService = TestBed.inject(LanguageService);
 
     langService.setLanguage('es');
+    fixture.detectChanges();
     expect(langService.content().hero.availabilityBadge).toContain('Disponible');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('a[download]')?.getAttribute('href'),
+    ).toBe('/cv/manuel-del-nogal-es.pdf');
 
     langService.setLanguage('en');
+    fixture.detectChanges();
     expect(langService.content().hero.availabilityBadge).toContain('Available');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('a[download]')?.getAttribute('href'),
+    ).toBe('/cv/manuel-del-nogal-en.pdf');
 
     langService.setLanguage('es');
   });
@@ -141,6 +156,19 @@ describe('Senior Portfolio Multi-Page Application', () => {
     cmp.markBlurred('email');
     fixture.detectChanges();
     expect(cmp.isFieldInvalid('email')).toBe(true);
+
+    const langService = TestBed.inject(LanguageService);
+    const getCvHrefs = (): (string | null)[] =>
+      Array.from(
+        (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('a[download]'),
+      ).map((a) => a.getAttribute('href'));
+    expect(getCvHrefs()).toEqual(['/cv/manuel-del-nogal-es.pdf']);
+
+    langService.setLanguage('en');
+    fixture.detectChanges();
+    expect(getCvHrefs()).toEqual(['/cv/manuel-del-nogal-en.pdf']);
+    langService.setLanguage('es');
+    fixture.detectChanges();
 
     const topicOptions = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLOptionElement>('#contact-topic option'),

@@ -26,6 +26,9 @@ export class LanguageService {
   readonly content = computed<PortfolioContent>(
     () => PORTFOLIO_DATA[this.currentLanguageSignal()],
   );
+  readonly cvPdfPath = computed(
+    () => PERSONAL_CONTACT.cvPdfPaths[this.currentLanguageSignal()],
+  );
   readonly contact = PERSONAL_CONTACT;
 
   constructor() {

@@ -35,6 +35,7 @@ export class ContactSectionComponent {
     viewChild<ElementRef<HTMLTextAreaElement>>('messageInput');
 
   readonly contactInfo = this.languageService.contact;
+  readonly activeCvPdfPath = this.languageService.cvPdfPath;
   readonly copy = computed(() => this.languageService.content().contact);
 
   readonly copyStatus = signal<'idle' | 'copied' | 'failed'>('idle');

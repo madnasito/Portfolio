@@ -23,7 +23,7 @@ export interface PersonalContactConfig {
   readonly email: string;
   readonly linkedInUrl: string;
   readonly githubUrl: string;
-  readonly cvPdfPath: string;
+  readonly cvPdfPaths: Readonly<Record<LanguageCode, string>>;
 }
 
 export interface NavItem {

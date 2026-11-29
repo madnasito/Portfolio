@@ -7,16 +7,20 @@ import {
 /**
  * ============================================================================
  * PERSONAL IDENTITY, CONTACT & ASSET PLACEHOLDERS
- * Replace the 4 remaining placeholders with your real contact info & PDF path.
+ * Replace `email` once your `madna.tech` inbox/forwarding alias is active,
+ * and place the real PDF files under `public/cv/`.
  * ============================================================================
  */
 export const PERSONAL_CONTACT: PersonalContactConfig = {
   brandName: 'Madna',
   fullName: 'Manuel Del Nogal',
   email: '[TU_EMAIL]',
-  linkedInUrl: '[TU_LINKEDIN_URL]',
-  githubUrl: '[TU_GITHUB_URL]',
-  cvPdfPath: '[RUTA_CV_PDF]',
+  linkedInUrl: 'https://www.linkedin.com/in/manuel-del-nogal-5900ab154',
+  githubUrl: 'https://github.com/madnasito',
+  cvPdfPaths: {
+    es: '/cv/manuel-del-nogal-es.pdf',
+    en: '/cv/manuel-del-nogal-en.pdf',
+  },
 } as const;
 
 export const PORTFOLIO_DATA: Readonly<Record<LanguageCode, PortfolioContent>> = {
