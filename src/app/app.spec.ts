@@ -1,7 +1,9 @@
 import { DOCUMENT } from '@angular/common';
+import { PLATFORM_ID, REQUEST } from '@angular/core';
 import { DeferBlockState, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
+import { vi } from 'vitest';
 import { App } from './app';
 import { routes } from './app.routes';
 import { ContactSectionComponent } from './components/contact-section/contact-section.component';
@@ -11,10 +13,19 @@ import { HeroComponent } from './components/hero/hero.component';
 import { SkillsMatrixComponent } from './components/skills-matrix/skills-matrix.component';
 import { PERSONAL_CONTACT } from './data/portfolio.data';
 import { ExperiencePageComponent } from './pages/experience/experience-page.component';
-import { LanguageService } from './services/language.service';
+import {
+  LanguageService,
+  detectLanguageFromAcceptHeader,
+  detectLanguageFromNavigator,
+} from './services/language.service';
 
 describe('Senior Portfolio Multi-Page Application', () => {
   beforeEach(async () => {
+    window.localStorage.clear();
+    document.documentElement.lang = 'es';
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-ES', 'en-US']);
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('es-ES');
+
     if (typeof globalThis.IntersectionObserver === 'undefined') {
       globalThis.IntersectionObserver = class {
         observe(): void {}
@@ -33,6 +44,11 @@ describe('Senior Portfolio Multi-Page Application', () => {
       imports: [App],
       providers: [provideRouter(routes)],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.localStorage.clear();
   });
 
   it('should create the app shell and render Person JSON-LD SEO schema', async () => {
@@ -222,5 +238,60 @@ describe('Senior Portfolio Multi-Page Application', () => {
 
     cmp.resetForm();
     expect(cmp.contactForm.controls.topic.value).toBe('job-offer');
+  });
+
+  it('should detect device language from navigator/headers and put detected option first in navbar', async () => {
+    expect(detectLanguageFromAcceptHeader('en-US,en;q=0.9,es;q=0.8')).toBe('en');
+    expect(detectLanguageFromAcceptHeader('fr-FR,fr;q=0.9,en-GB;q=0.8,es;q=0.7')).toBe('en');
+    expect(detectLanguageFromAcceptHeader('es-VE,es;q=0.9,en;q=0.8')).toBe('es');
+    expect(detectLanguageFromAcceptHeader('pt-BR,fr;q=0.8')).toBe('es');
+
+    expect(detectLanguageFromNavigator({ languages: ['en-GB', 'es-ES'], language: 'en-GB' })).toBe('en');
+    expect(detectLanguageFromNavigator({ languages: [], language: 'es-419' })).toBe('es');
+
+    // Browser device in English on first visit puts EN first and active in navbar
+    TestBed.resetTestingModule();
+    window.localStorage.clear();
+    document.documentElement.lang = 'es';
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['en-US', 'es-ES']);
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-US');
+
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes)],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const langService = TestBed.inject(LanguageService);
+    expect(langService.language()).toBe('en');
+    expect(langService.languageOptions()).toEqual(['en', 'es']);
+    expect(document.documentElement.lang).toBe('en');
+
+    const langButtons = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.lang-btn'),
+    );
+    expect(langButtons.map((btn) => btn.textContent?.trim())).toEqual(['EN', 'ES']);
+    expect(langButtons[0].getAttribute('aria-pressed')).toBe('true');
+
+    // SSR Accept-Language header detection with server platform
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      providers: [
+        { provide: PLATFORM_ID, useValue: 'server' },
+        {
+          provide: REQUEST,
+          useValue: new Request('https://madna.tech/', {
+            headers: { 'Accept-Language': 'en-US,en;q=0.9,es;q=0.5' },
+          }),
+        },
+      ],
+    });
+    const serverLangService = TestBed.inject(LanguageService);
+    expect(serverLangService.language()).toBe('en');
+    expect(serverLangService.languageOptions()).toEqual(['en', 'es']);
   });
 });

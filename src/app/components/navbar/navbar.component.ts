@@ -31,6 +31,7 @@ export class NavbarComponent {
   private readonly siteMenuRef = viewChild<ElementRef<HTMLUListElement>>('siteMenu');
 
   readonly language = this.languageService.language;
+  readonly languageOptions = this.languageService.languageOptions;
   readonly contact = this.languageService.contact;
   readonly content = this.languageService.shell;
   readonly nav = computed(() => this.content().navbar);

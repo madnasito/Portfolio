@@ -73,23 +73,19 @@
         role="group"
         [attr.aria-label]="nav().languageSwitcherLabel"
       >
-        <button
-          type="button"
-          class="lang-btn"
-          [attr.aria-pressed]="language() === 'es'"
-          (click)="selectLanguage('es')"
-        >
-          ES
-        </button>
-        <span class="fg-3 font-monospace fs-xs" aria-hidden="true">/</span>
-        <button
-          type="button"
-          class="lang-btn"
-          [attr.aria-pressed]="language() === 'en'"
-          (click)="selectLanguage('en')"
-        >
-          EN
-        </button>
+        @for (code of languageOptions(); track code; let isLast = $last) {
+          <button
+            type="button"
+            class="lang-btn"
+            [attr.aria-pressed]="language() === code"
+            (click)="selectLanguage(code)"
+          >
+            {{ code.toUpperCase() }}
+          </button>
+          @if (!isLast) {
+            <span class="fg-3 font-monospace fs-xs" aria-hidden="true">/</span>
+          }
+        }
       </div>
 
       <a

@@ -41,9 +41,15 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => {
+      if (!response) {
+        return next();
+      }
+      if (!response.headers.has('vary')) {
+        res.vary('Accept-Language');
+      }
+      return writeResponseToNodeResponse(response, res);
+    })
     .catch(next);
 });
 
