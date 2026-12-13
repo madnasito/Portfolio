@@ -1,93 +1,163 @@
-<section class="hero-band">
-  <div class="container pb-10">
-    <div class="d-flex flex-column align-items-start gap-5 hero-inner">
-      <span class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill theme-plum theme-subtle theme-border fs-sm fw-semibold">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{{ hero().availabilityBadge }}</span>
-      </span>
-
-      <p class="font-monospace fs-sm mb-0">
-        <strong class="fg-body fw-bold">{{ contact.brandName }}</strong>
-        <span class="fg-2"> ({{ contact.fullName }})</span>
-        <span class="fg-primary mx-2" aria-hidden="true">·</span>
-        <span class="fw-semibold fg-emphasis-accent">{{ hero().roleTitle }}</span>
-      </p>
-
-      <h1 id="main-heading" class="hero-headline fw-bolder mb-0" tabindex="-1">
-        {{ hero().headline }}
-      </h1>
-
-      <p class="fg-1 hero-subtitle mb-0">
-        {{ hero().subtitle }}
-      </p>
-
-      <div class="d-flex flex-wrap gap-4 pt-2">
-        <a class="btn-solid theme-primary btn-push" [routerLink]="hero().primaryCtaPath">
-          <span>{{ hero().primaryCta }}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a class="btn-outline theme-secondary fw-semibold" [href]="activeCvPdfPath()" download>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-            <path
-              d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>{{ hero().secondaryCta }}</span>
-        </a>
-      </div>
-
-      <!-- Bootstrap 6 Nav Pills Interactive Layer Strip -->
-      <div class="w-100 mt-5 d-flex flex-column gap-4" [attr.aria-label]="hero().architectureTitle">
-        <div class="nav nav-pills flex-wrap gap-2" role="tablist" [attr.aria-label]="hero().architectureTitle">
-          @for (layer of hero().layers; track layer.id; let idx = $index) {
-            <button
-              #heroLayerTabBtn
-              type="button"
-              role="tab"
-              class="nav-link fw-semibold fs-sm theme-accent"
-              [class.active]="selectedLayerId() === layer.id"
-              [id]="'hero-layer-tab-' + layer.id"
-              [attr.aria-selected]="selectedLayerId() === layer.id"
-              [attr.tabindex]="selectedLayerId() === layer.id ? 0 : -1"
-              (click)="selectLayer(layer.id)"
-              (keydown)="onLayerTabKeydown($event, idx)"
-            >
-              {{ layer.nodeLabel }}
-            </button>
-          }
+<section class="hero-band pb-10">
+  <div class="container">
+    <div class="row g-7 align-items-center">
+      <div class="col-12 lg:col-6 d-flex flex-column align-items-start gap-4">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <span class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill theme-plum theme-subtle theme-border font-monospace fs-xs fw-semibold">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ hero().availabilityBadge }}</span>
+          </span>
         </div>
 
-        @let active = selectedLayer();
+        <p class="font-monospace fs-xs mb-0">
+          <strong class="fg-body fw-bold">{{ contact.brandName }}</strong>
+          <span class="fg-2"> ({{ contact.fullName }})</span>
+          <span class="fg-primary mx-2" aria-hidden="true">/</span>
+          <span class="fg-emphasis-accent">{{ hero().roleTitle }}</span>
+        </p>
+
+        <h1 id="main-heading" class="hero-headline fw-bolder mb-0" tabindex="-1">
+          <span>{{ hero().headline }}</span>
+          <span class="d-block headline-accent">{{ hero().headlineAccent }}</span>
+        </h1>
+
+        <p class="fg-1 hero-subtitle mb-0">
+          {{ hero().subtitle }}
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+          <a class="btn-solid theme-primary btn-push" [routerLink]="hero().primaryCtaPath">
+            <span>{{ hero().primaryCta }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a class="btn-outline theme-secondary fw-semibold" [href]="activeCvPdfPath()" download>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <path
+                d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>{{ hero().secondaryCta }}</span>
+          </a>
+
+          <span class="d-none sm:d-inline-flex align-items-center font-monospace fs-xs fg-2 ps-2">
+            {{ hero().commandHint }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Live System Topology Blueprint -->
+      <div class="col-12 lg:col-6">
         <div
-          class="card peek-panel"
-          role="tabpanel"
-          [attr.aria-labelledby]="'hero-layer-tab-' + active.id"
-          tabindex="0"
+          class="blueprint-panel rounded-4 overflow-hidden"
+          [class.is-paused]="isMotionPaused()"
+          [attr.aria-label]="hero().architectureTitle"
         >
-          <div class="card-body">
-            <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-              <h2 class="fs-lg fw-bold mb-0">{{ active.title }}</h2>
-              <span class="font-monospace fs-xs fw-bold fg-emphasis-primary">{{ active.latencyMetric }}</span>
+          <div class="d-flex align-items-center justify-content-between gap-3 px-4 py-3 border-bottom bg-2">
+            <div class="d-flex align-items-center gap-2 font-monospace fs-xs fg-2">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{{ hero().terminalTitle }}</span>
             </div>
-            <p class="fg-1 mb-0">{{ active.summary }}</p>
-            <p class="font-monospace fs-xs fg-2 mb-0">{{ active.stackSummary }}</p>
+
+            <button
+              type="button"
+              class="btn-outline btn-sm theme-secondary font-monospace fs-xs"
+              (click)="toggleMotion()"
+            >
+              {{ isMotionPaused() ? hero().resumeTraceLabel : hero().pauseTraceLabel }}
+            </button>
+          </div>
+
+          <div class="p-4 d-flex flex-column gap-4">
+            <svg
+              class="topology-svg w-100"
+              viewBox="0 0 420 156"
+              fill="none"
+              aria-hidden="true"
+            >
+              <!-- Architectural interconnect paths -->
+              <path
+                class="topo-edge"
+                [class.is-active]="selectedLayerId() === 'ai' || selectedLayerId() === 'backend'"
+                d="M 105 42 C 175 42, 245 42, 315 42"
+              />
+              <path
+                class="topo-edge"
+                [class.is-active]="selectedLayerId() === 'backend' || selectedLayerId() === 'database'"
+                d="M 315 42 C 315 88, 105 70, 105 114"
+              />
+              <path
+                class="topo-edge"
+                [class.is-active]="selectedLayerId() === 'database' || selectedLayerId() === 'client'"
+                d="M 105 114 C 175 114, 245 114, 315 114"
+              />
+              <path
+                class="topo-edge"
+                [class.is-active]="selectedLayerId() === 'backend' || selectedLayerId() === 'client'"
+                d="M 315 42 C 335 78, 335 78, 315 114"
+              />
+
+              <!-- Visual nodes mirrored by interactive tablist below -->
+              @for (node of hero().layers; track node.id; let idx = $index) {
+                @let x = idx === 0 || idx === 2 ? 22 : 228;
+                @let y = idx < 2 ? 18 : 90;
+                <g
+                  class="topo-node"
+                  [class.is-selected]="selectedLayerId() === node.id"
+                  (click)="selectLayer(node.id)"
+                >
+                  <rect [attr.x]="x" [attr.y]="y" width="170" height="48" rx="10" />
+                  <text [attr.x]="x + 14" [attr.y]="y + 20" class="node-idx">{{ node.index }} · {{ node.latencyMetric }}</text>
+                  <text [attr.x]="x + 14" [attr.y]="y + 37" class="node-title">{{ node.nodeLabel }}</text>
+                </g>
+              }
+            </svg>
+
+            <div class="nav nav-pills flex-nowrap overflow-x-auto gap-2" role="tablist" [attr.aria-label]="hero().architectureTitle">
+              @for (layer of hero().layers; track layer.id; let idx = $index) {
+                <button
+                  #heroLayerTabBtn
+                  type="button"
+                  role="tab"
+                  class="nav-link topo-tab fw-semibold fs-xs text-nowrap flex-shrink-0"
+                  [class.active]="selectedLayerId() === layer.id"
+                  [id]="'hero-layer-tab-' + layer.id"
+                  [attr.aria-selected]="selectedLayerId() === layer.id"
+                  [attr.tabindex]="selectedLayerId() === layer.id ? 0 : -1"
+                  (click)="selectLayer(layer.id)"
+                  (keydown)="onLayerTabKeydown($event, idx)"
+                >
+                  {{ layer.nodeLabel }}
+                </button>
+              }
+            </div>
+
+            @let active = selectedLayer();
+            <div
+              class="peek-panel p-4 rounded-3 border bg-2"
+              role="tabpanel"
+              [attr.aria-labelledby]="'hero-layer-tab-' + active.id"
+              tabindex="0"
+            >
+              <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+                <h2 class="fs-md fw-bold mb-0">{{ active.title }}</h2>
+                <span class="font-monospace fs-xs fw-bold fg-primary">{{ active.latencyMetric }}</span>
+              </div>
+              <p class="fg-1 fs-sm mb-2">{{ active.summary }}</p>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+                <code class="font-monospace fs-xs fg-2">{{ hero().telemetryPrefix }}{{ active.telemetrySample }}</code>
+                <a class="font-monospace fs-xs fw-bold text-decoration-none fg-primary" [routerLink]="active.targetPath">
+                  →
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Expressive Wave Divider -->
-  <div class="hero-wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" fill="none">
-      <path
-        d="M0 36C240 72 480 0 720 36C960 72 1200 12 1440 36V72H0V36Z"
-        fill="var(--bg-2)"
-      />
-    </svg>
   </div>
 </section>

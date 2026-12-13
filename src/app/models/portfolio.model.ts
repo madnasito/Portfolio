@@ -54,6 +54,7 @@ export interface ArchitectureLayerSpec {
   readonly stackSummary: string;
   readonly telemetrySample: string;
   readonly latencyMetric: string;
+  readonly targetPath: string;
   readonly accent: 'violet' | 'cyan' | 'emerald';
 }
 
@@ -61,10 +62,12 @@ export interface HeroContent {
   readonly availabilityBadge: string;
   readonly roleTitle: string;
   readonly headline: string;
+  readonly headlineAccent: string;
   readonly subtitle: string;
   readonly primaryCta: string;
   readonly primaryCtaPath: string;
   readonly secondaryCta: string;
+  readonly commandHint: string;
   readonly terminalTitle: string;
   readonly terminalStatusLive: string;
   readonly terminalStatusPaused: string;
@@ -99,6 +102,11 @@ export interface HomeContent {
   readonly directoryTitle: string;
   readonly directorySubtitle: string;
   readonly exploreLabel: string;
+  readonly spotlightTag: string;
+  readonly spotlightTitle: string;
+  readonly spotlightSummary: string;
+  readonly spotlightMetrics: readonly string[];
+  readonly spotlightCta: string;
   readonly pageCards: readonly PageCard[];
   readonly closingTitle: string;
   readonly closingCtaLabel: string;
@@ -298,11 +306,29 @@ export interface SeoMetadataContent {
   readonly routes: Readonly<Record<PageRouteKey, RouteSeoEntry>>;
 }
 
+export interface CommandPaletteAction {
+  readonly id: string;
+  readonly label: string;
+  readonly hint: string;
+  readonly kind: 'route' | 'external' | 'copy-email' | 'download-cv' | 'toggle-lang';
+  readonly target?: string;
+}
+
+export interface CommandPaletteContent {
+  readonly triggerLabel: string;
+  readonly title: string;
+  readonly searchPlaceholder: string;
+  readonly emptyLabel: string;
+  readonly closeLabel: string;
+  readonly actions: readonly CommandPaletteAction[];
+}
+
 export interface SiteShellContent {
   readonly language: LanguageCode;
   readonly skipToContentLabel: string;
   readonly seo: SeoMetadataContent;
   readonly navbar: NavbarContent;
+  readonly commandPalette: CommandPaletteContent;
   readonly footer: FooterContent;
 }
 

@@ -74,6 +74,16 @@
   border-radius: 2px;
 }
 
+.cmd-trigger {
+  min-block-size: 2rem;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.cmd-trigger:hover {
+  border-color: rgba(219, 84, 97, 0.55);
+  color: #ffffff;
+}
+
 .lang-btn {
   min-inline-size: 1.9rem;
   min-block-size: 1.9rem;

@@ -112,11 +112,10 @@
                 <label for="contact-name" class="form-label fw-semibold">
                   {{ copy().form.nameLabel }} <span aria-hidden="true">*</span>
                 </label>
-                <span id="contact-name-hint" class="form-text">{{ copy().form.nameHint }}</span>
                 <input #nameInput id="contact-name" type="text" name="name" class="form-control" formControlName="name"
                   required autocomplete="name" enterkeyhint="next" [placeholder]="copy().form.namePlaceholder"
                   [attr.aria-invalid]="isFieldInvalid('name') ? 'true' : 'false'"
-                  [attr.aria-describedby]="getDescribedBy('name', 'contact-name-hint', 'contact-name-error')"
+                  [attr.aria-describedby]="getDescribedBy('name', null, 'contact-name-error')"
                   [class.is-invalid]="isFieldInvalid('name')" (blur)="markBlurred('name')"
                   (input)="onFieldInput('name')" />
                 @if (getFieldError('name'); as errorText) {
@@ -131,13 +130,12 @@
                 <label for="contact-email" class="form-label fw-semibold">
                   {{ copy().form.emailLabel }} <span aria-hidden="true">*</span>
                 </label>
-                <span id="contact-email-hint" class="form-text">{{ copy().form.emailHint }}</span>
                 <input #emailInput id="contact-email" type="email" name="email" class="form-control"
                   formControlName="email" required inputmode="email" autocomplete="email" autocorrect="off"
                   autocapitalize="none" spellcheck="false" enterkeyhint="next"
                   [placeholder]="copy().form.emailPlaceholder"
                   [attr.aria-invalid]="isFieldInvalid('email') ? 'true' : 'false'"
-                  [attr.aria-describedby]="getDescribedBy('email', 'contact-email-hint', 'contact-email-error')"
+                  [attr.aria-describedby]="getDescribedBy('email', null, 'contact-email-error')"
                   [class.is-invalid]="isFieldInvalid('email')" (blur)="markBlurred('email')"
                   (input)="onFieldInput('email')" />
                 @if (getFieldError('email'); as errorText) {
@@ -153,19 +151,14 @@
                   <label for="contact-company" class="form-label fw-semibold">
                     {{ copy().form.companyLabel }}
                   </label>
-                  <span id="contact-company-hint" class="form-text">
-                    {{ copy().form.companyHint }}
-                  </span>
                   <input id="contact-company" type="text" name="company" class="form-control" formControlName="company"
-                    autocomplete="organization" enterkeyhint="next" [placeholder]="copy().form.companyPlaceholder"
-                    aria-describedby="contact-company-hint" />
+                    autocomplete="organization" enterkeyhint="next" [placeholder]="copy().form.companyPlaceholder" />
                 </div>
 
                 <div class="col-12 md:col-6 form-field">
                   <label for="contact-topic" class="form-label fw-semibold">
                     {{ copy().form.topicLabel }}
                   </label>
-                  <span class="form-text">&nbsp;</span>
                   <select id="contact-topic" name="topic" class="form-control" formControlName="topic">
                     @for (option of copy().form.topics; track option.value) {
                     <option [value]="option.value">{{ option.label }}</option>

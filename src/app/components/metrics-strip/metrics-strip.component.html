@@ -1,9 +1,9 @@
-<section class="bg-2 border-bottom py-9" [attr.aria-label]="metrics().sectionTitle">
+<section class="bg-2 border-top border-bottom py-7" [attr.aria-label]="metrics().sectionTitle">
   <div class="container">
-    <dl class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-7 m-0">
+    <dl class="row row-cols-2 lg:row-cols-4 g-5 m-0">
       @for (item of metrics().items; track item.id) {
-        <div class="d-flex flex-column-reverse justify-content-end gap-2 ps-4 metric-item" [attr.data-accent]="item.accent">
-          <dt class="fg-1 fw-normal fs-sm">{{ item.label }}</dt>
+        <div class="d-flex flex-column-reverse justify-content-end gap-1 ps-4 metric-item" [attr.data-accent]="item.accent">
+          <dt class="fg-2 fw-medium fs-xs">{{ item.label }}</dt>
           <dd class="m-0 font-monospace font-tabular-nums fw-bolder metric-value">{{ item.value }}</dd>
         </div>
       }

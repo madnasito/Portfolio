@@ -2,15 +2,16 @@
   background-image:
     radial-gradient(
       ellipse 80% 34rem at 15% 0%,
-      rgba(87, 98, 213, 0.15) 0%,
+      rgba(87, 98, 213, 0.16) 0%,
       rgba(87, 98, 213, 0) 70%
     ),
     radial-gradient(
       ellipse 65% 28rem at 88% 0%,
-      rgba(99, 38, 74, 0.2) 0%,
+      rgba(99, 38, 74, 0.22) 0%,
       rgba(99, 38, 74, 0) 70%
-    );
-  background-repeat: no-repeat;
-  background-size: 100% 44rem;
-  background-position: top center;
+    ),
+    radial-gradient(rgba(110, 125, 171, 0.16) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 44rem, 100% 44rem, 28px 28px;
+  background-position: top center, top center, top center;
 }

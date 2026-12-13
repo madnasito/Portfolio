@@ -1,6 +1,6 @@
-<ol class="border-top p-0 m-0 list-unstyled">
+<ol class="p-0 m-0 list-unstyled d-flex flex-column gap-4">
   @for (item of experience().items; track item.id; let idx = $index) {
-    <li class="py-6 border-bottom d-flex flex-column gap-3" [attr.data-accent]="item.highlightAccent">
+    <li class="bento-tile rounded-4 p-5 d-flex flex-column gap-3" [attr.data-accent]="item.highlightAccent">
       <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
         <div>
           <span class="font-monospace fs-xs fg-2">{{ item.period }}</span>
@@ -8,22 +8,26 @@
           <p class="fg-1 fw-medium fs-sm mb-0">{{ item.role }}</p>
         </div>
 
-        <span class="font-monospace fs-xs fw-bold impact-label">{{ item.impactHighlight }}</span>
+        <span class="spec-pill is-highlight impact-label">{{ item.impactHighlight }}</span>
       </div>
 
       <p class="fg-1 fs-sm mb-0">{{ item.summary }}</p>
 
-      <p class="font-monospace fs-xs fg-2 mb-0">{{ item.stackSummary }}</p>
+      <div class="d-flex flex-wrap gap-2">
+        @for (tech of item.stackSummary.split(' · '); track tech) {
+          <span class="spec-pill">{{ tech }}</span>
+        }
+      </div>
 
-      <div class="accordion accordion-flush mt-1">
+      <div class="accordion accordion-flush pt-2 border-top">
         <details class="accordion-item tech-disclosure border-0 bg-transparent" [open]="idx === 0">
-          <summary class="accordion-header px-0 py-2 bg-transparent fg-primary fw-semibold fs-sm">
+          <summary class="accordion-header px-0 py-1 bg-transparent fg-primary fw-semibold fs-sm">
             <span>{{ experience().detailsLabel }}</span>
             <svg class="accordion-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </summary>
-          <div class="accordion-body px-0 pt-2 pb-1">
+          <div class="accordion-body px-0 pt-2 pb-0">
             <ul class="clean-list">
               @for (achievement of item.achievements; track achievement) {
                 <li>{{ achievement }}</li>

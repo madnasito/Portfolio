@@ -1,1 +1,14 @@
-/* Layout and code block styles handled cleanly by Bootstrap 6 cards and utilities */
+.phase-btn {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(110, 125, 171, 0.35);
+  background: transparent;
+  color: var(--fg-2);
+}
+
+.phase-btn[aria-pressed='true'] {
+  background-color: var(--palette-coral);
+  border-color: var(--palette-coral);
+  color: #12122c;
+  font-weight: 700;
+}

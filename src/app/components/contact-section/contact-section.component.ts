@@ -128,8 +128,11 @@ export class ContactSectionComponent {
     return null;
   }
 
-  getDescribedBy(field: FieldName, hintId: string, errorId: string): string {
-    return this.isFieldInvalid(field) ? `${hintId} ${errorId}` : hintId;
+  getDescribedBy(field: FieldName, hintId: string | null, errorId: string): string | null {
+    const ids = [hintId, this.isFieldInvalid(field) ? errorId : null].filter(
+      (id): id is string => Boolean(id),
+    );
+    return ids.length > 0 ? ids.join(' ') : null;
   }
 
   onSubmit(): void {

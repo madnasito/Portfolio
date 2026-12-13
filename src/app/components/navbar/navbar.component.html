@@ -67,7 +67,16 @@
       </ul>
     </nav>
 
-    <div class="d-flex align-items-center gap-3 ms-auto lg:ms-0 order-2 lg:order-3">
+    <div class="d-flex align-items-center gap-2 sm:gap-3 ms-auto lg:ms-0 order-2 lg:order-3">
+      <button
+        type="button"
+        class="cmd-trigger d-none lg:d-inline-flex align-items-center gap-2 px-3 py-1 rounded-3 border bg-2 font-monospace fs-xs fg-2"
+        [attr.aria-label]="content().commandPalette.title"
+        (click)="openCommandPalette()"
+      >
+        <span>⌘K</span>
+      </button>
+
       <div
         class="d-inline-flex align-items-center gap-1 p-1 rounded-3 border bg-2"
         role="group"
@@ -98,4 +107,11 @@
       </a>
     </div>
   </div>
+
+  @defer (when isCommandPaletteOpen()) {
+    <app-command-palette
+      [open]="isCommandPaletteOpen()"
+      (closed)="onCommandPaletteClosed()"
+    />
+  }
 </header>

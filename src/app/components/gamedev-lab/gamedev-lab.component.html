@@ -8,7 +8,7 @@
       <p class="page-subtitle mb-0">{{ gameDev().pageSubtitle }}</p>
 
       <div
-        class="d-flex flex-wrap gap-2 pt-3"
+        class="d-flex flex-wrap gap-2 pt-2"
         role="group"
         [attr.aria-label]="gameDev().filterAriaLabel"
       >
@@ -26,44 +26,159 @@
       </div>
     </header>
 
-    <div class="d-flex flex-column">
+    <div class="d-flex flex-column gap-6">
       @for (project of visibleProjects(); track project.id) {
-        <article class="row g-6 align-items-start py-7 border-bottom">
-          <div class="col-12 lg:col-7 d-flex flex-column gap-3">
-            <div class="d-flex flex-wrap align-items-center gap-2 font-monospace fs-xs fg-2">
-              <span>{{ project.year }}</span>
-              <span aria-hidden="true">·</span>
-              <span class="fg-primary fw-semibold">{{ project.statusBadge }}</span>
+        <article class="bento-tile rounded-4 p-5 md:p-6">
+          <div class="row g-6 align-items-start">
+            <div class="col-12 lg:col-6 d-flex flex-column gap-3">
+              <div class="d-flex flex-wrap align-items-center gap-2 font-monospace fs-xs fg-2">
+                <span>{{ project.year }}</span>
+                <span aria-hidden="true">·</span>
+                <span class="spec-pill is-highlight">{{ project.statusBadge }}</span>
+              </div>
+
+              <h2 class="fs-xl fw-bold mb-0">{{ project.title }}</h2>
+              <p class="fg-1 fs-sm mb-0">{{ project.summary }}</p>
+
+              <ul class="clean-list">
+                @for (achievement of project.achievements; track achievement) {
+                  <li>{{ achievement }}</li>
+                }
+              </ul>
+
+              <div class="d-flex flex-wrap gap-2 pt-2">
+                @for (tech of project.stackSummary.split(' · '); track tech) {
+                  <span class="spec-pill">{{ tech }}</span>
+                }
+              </div>
             </div>
 
-            <h2 class="fs-xl fw-bold mb-0">{{ project.title }}</h2>
-            <p class="fg-1 mb-0">{{ project.summary }}</p>
+            <div class="col-12 lg:col-6 d-flex flex-column gap-4">
+              @if (project.id === 'sf2-clone') {
+                <div class="blueprint-panel rounded-3 p-4">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom">
+                    <span class="font-monospace fs-xs fw-bold fg-2">Keyframe Hitbox Inspector</span>
+                    <div class="d-flex gap-1" role="group" aria-label="Keyframe animation phase">
+                      <button
+                        type="button"
+                        class="phase-btn font-monospace fs-xs"
+                        [attr.aria-pressed]="hitboxPhase() === 'startup'"
+                        (click)="setHitboxPhase('startup')"
+                      >
+                        Startup
+                      </button>
+                      <button
+                        type="button"
+                        class="phase-btn font-monospace fs-xs"
+                        [attr.aria-pressed]="hitboxPhase() === 'active'"
+                        (click)="setHitboxPhase('active')"
+                      >
+                        Active
+                      </button>
+                      <button
+                        type="button"
+                        class="phase-btn font-monospace fs-xs"
+                        [attr.aria-pressed]="hitboxPhase() === 'recovery'"
+                        (click)="setHitboxPhase('recovery')"
+                      >
+                        Recovery
+                      </button>
+                    </div>
+                  </div>
 
-            <ul class="clean-list">
-              @for (achievement of project.achievements; track achievement) {
-                <li>{{ achievement }}</li>
+                  <svg viewBox="0 0 360 116" class="w-100 d-block mt-3" fill="none" aria-hidden="true">
+                    <line x1="16" y1="88" x2="344" y2="88" stroke="rgba(110,125,171,0.3)" />
+                    <!-- Player Hurtbox -->
+                    <rect
+                      x="64"
+                      y="24"
+                      width="56"
+                      height="64"
+                      rx="6"
+                      fill="rgba(87,98,213,0.22)"
+                      stroke="#5762d5"
+                      stroke-width="1.5"
+                    />
+                    <text x="92" y="18" text-anchor="middle" fill="#c3c9fa" font-size="9" font-family="monospace">HURTBOX</text>
+
+                    <!-- Dynamic Hitbox driven by animation keyframe phase -->
+                    @if (hitboxPhase() === 'active') {
+                      <rect
+                        x="130"
+                        y="32"
+                        width="86"
+                        height="30"
+                        rx="5"
+                        fill="rgba(219,84,97,0.34)"
+                        stroke="#db5461"
+                        stroke-width="1.75"
+                      />
+                      <text x="173" y="50" text-anchor="middle" fill="#ffb3ba" font-size="9.5" font-weight="bold" font-family="monospace">HITBOX ON</text>
+                    } @else {
+                      <rect
+                        x="130"
+                        y="32"
+                        width="50"
+                        height="30"
+                        rx="5"
+                        stroke="rgba(110,125,171,0.35)"
+                        stroke-dasharray="4 4"
+                      />
+                      <text x="155" y="50" text-anchor="middle" fill="#8c98c6" font-size="8.5" font-family="monospace">DISABLED</text>
+                    }
+
+                    <!-- Enemy Target Hurtbox -->
+                    <rect
+                      x="236"
+                      y="24"
+                      width="56"
+                      height="64"
+                      rx="6"
+                      fill="rgba(110,125,171,0.14)"
+                      stroke="rgba(110,125,171,0.45)"
+                      stroke-dasharray="3 3"
+                    />
+                    <text x="264" y="18" text-anchor="middle" fill="#9faad4" font-size="9" font-family="monospace">TARGET</text>
+
+                    <!-- Timeline scrubber indicator -->
+                    <rect x="28" y="98" width="90" height="8" rx="4" [attr.fill]="hitboxPhase() === 'startup' ? '#5762d5' : 'rgba(110,125,171,0.25)'" />
+                    <rect x="128" y="98" width="90" height="8" rx="4" [attr.fill]="hitboxPhase() === 'active' ? '#db5461' : 'rgba(110,125,171,0.25)'" />
+                    <rect x="228" y="98" width="90" height="8" rx="4" [attr.fill]="hitboxPhase() === 'recovery' ? '#63264a' : 'rgba(110,125,171,0.25)'" />
+                  </svg>
+                </div>
+              } @else {
+                <div class="blueprint-panel rounded-3 p-4" aria-hidden="true">
+                  <span class="d-block font-monospace fs-xs fw-bold fg-2 pb-2 border-bottom">AnimationTree BlendState 3D</span>
+                  <svg viewBox="0 0 360 92" class="w-100 d-block mt-3" fill="none">
+                    <path d="M108 46 H142 M218 46 H252" stroke="rgba(219,84,97,0.6)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <rect x="18" y="24" width="90" height="44" rx="8" fill="#171738" stroke="rgba(110,125,171,0.45)" />
+                    <text x="63" y="50" text-anchor="middle" fill="#cbd2eb" font-size="10" font-family="monospace">IdleState</text>
+
+                    <rect x="142" y="24" width="76" height="44" rx="8" fill="rgba(87,98,213,0.28)" stroke="#5762d5" />
+                    <text x="180" y="50" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="monospace">Blend3D</text>
+
+                    <rect x="252" y="24" width="90" height="44" rx="8" fill="rgba(99,38,74,0.34)" stroke="#db5461" />
+                    <text x="297" y="50" text-anchor="middle" fill="#ffb3ba" font-size="10" font-family="monospace">Action60Hz</text>
+                  </svg>
+                </div>
               }
-            </ul>
 
-            <p class="font-monospace fs-xs fg-2 mb-0">{{ project.stackSummary }}</p>
-          </div>
-
-          <div class="col-12 lg:col-5">
-            <figure class="card bg-2 border mb-0 overflow-hidden">
-              <figcaption
-                class="card-header theme-plum theme-subtle font-monospace fs-xs fw-semibold"
-                [id]="'caption-' + project.id"
-              >
-                {{ project.telemetryPreviewTitle }}
-              </figcaption>
-              <pre
-                class="p-4 m-0 overflow-x-auto font-monospace fs-xs fg-body"
-                role="region"
-                [attr.aria-labelledby]="'caption-' + project.id"
-                tabindex="0"
-              ><code>@for (line of project.telemetryPreviewLines; track line) {{{ line }}
+              <figure class="card bg-2 border mb-0 overflow-hidden">
+                <figcaption
+                  class="card-header theme-plum theme-subtle font-monospace fs-xs fw-semibold"
+                  [id]="'caption-' + project.id"
+                >
+                  {{ project.telemetryPreviewTitle }}
+                </figcaption>
+                <pre
+                  class="p-4 m-0 overflow-x-auto font-monospace fs-xs fg-body"
+                  role="region"
+                  [attr.aria-labelledby]="'caption-' + project.id"
+                  tabindex="0"
+                ><code>@for (line of project.telemetryPreviewLines; track line) {{{ line }}
 }</code></pre>
-            </figure>
+              </figure>
+            </div>
           </div>
         </article>
       }

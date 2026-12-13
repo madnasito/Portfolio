@@ -2,9 +2,7 @@ import { LocalizedData, PersonalContactConfig, SiteShellContent } from '../../mo
 
 /**
  * ============================================================================
- * PERSONAL IDENTITY, CONTACT & ASSET PLACEHOLDERS
- * Replace `email` once your `madna.tech` inbox/forwarding alias is active,
- * and place the real PDF files under `public/cv/`.
+ * PERSONAL IDENTITY, CONTACT & ASSETS
  * ============================================================================
  */
 export const PERSONAL_CONTACT: PersonalContactConfig = {
@@ -22,45 +20,45 @@ export const PERSONAL_CONTACT: PersonalContactConfig = {
 export const SITE_SHELL_DATA: LocalizedData<SiteShellContent> = {
   es: {
     language: 'es',
-    skipToContentLabel: 'Saltar al contenido principal',
+    skipToContentLabel: 'Saltar al contenido',
     seo: {
       title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Full-Stack, Mobile & AI Systems Architect`,
       description:
-        'Portafolio de arquitectura de software: IA agéntica (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First (-80% datos), redes P2P, NestJS, .NET y Angular SSR.',
+        'Portafolio de ingeniería: IA agéntica (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First (-80% datos), redes P2P, NestJS, .NET y Angular SSR.',
       jobTitle: 'Senior Full-Stack, Mobile & AI Systems Architect',
       personDescription:
-        'Senior Full-Stack, Mobile & AI Systems Architect especializado en sistemas de alto rendimiento, servidores Anthropic MCP, tuning extremo en SQL Server, Flutter Offline-First, redes P2P y motores 2D/3D.',
+        'Arquitecto Full-Stack, Móvil e IA especializado en servidores Anthropic MCP, tuning SQL Server (+7,000%), Flutter Offline-First, redes P2P y Godot 2D/3D.',
       ogLocale: 'es_ES',
       routes: {
         home: {
           title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Software Architect`,
           description:
-            'Arquitecturas de alto rendimiento, sistemas de IA agéntica (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First y redes P2P.',
+            'Sistemas de alto rendimiento, IA agéntica (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First y redes P2P.',
         },
         projects: {
           title: `Madnolia · Caso de Estudio — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Ecosistema multiplataforma en producción: NestJS, MongoDB, WebSockets, Flutter Offline-First (-80% datos) y red LAN virtual P2P.',
+            'Ecosistema en producción: NestJS, MongoDB, WebSockets, Flutter Offline-First (-80% datos) y red LAN virtual P2P.',
         },
         experience: {
           title: `Experiencia & Perfil — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            '4+ años liderando producción en .NET, SQL Server (+7,000%), Anthropic MCP, Vue.js, Flutter y fundamentos en C++ desde los 16 años.',
+            '4+ años en producción: .NET, SQL Server (+7,000%), Anthropic MCP, Vue.js, Flutter y base C++ desde los 16 años.',
         },
         lab: {
           title: `Lab 2D/3D — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Motores gráficos en Godot 3 y 4: colisiones por pistas de animación, netcode multiplayer y arquitectura 3D.',
+            'Godot 3 y 4: hitboxes por animación, netcode multiplayer y arquitectura 3D.',
         },
         stack: {
-          title: `Stack Tecnológico — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
+          title: `Stack — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Capacidades técnicas en producción: Anthropic MCP, TypeScript, .NET, NestJS, Angular, Flutter, SQL Server, MongoDB, Docker y Godot.',
+            'Anthropic MCP, TypeScript, .NET, NestJS, Angular, Flutter, SQL Server, MongoDB, Docker y Godot.',
         },
         contact: {
           title: `Contacto — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Contacto directo para roles Senior/Lead Architect, auditoría de rendimiento SQL/.NET y sistemas de IA con Anthropic MCP.',
+            'Contacto directo para roles Senior/Architect, optimización SQL/.NET y desarrollo end-to-end.',
         },
       },
     },
@@ -68,20 +66,41 @@ export const SITE_SHELL_DATA: LocalizedData<SiteShellContent> = {
       brandSubtitle: 'Systems Architect',
       primaryNavAriaLabel: 'Navegación principal',
       menuButtonLabel: 'Menú',
-      openMenuLabel: 'Abrir menú de navegación',
-      closeMenuLabel: 'Cerrar menú de navegación',
+      openMenuLabel: 'Abrir menú',
+      closeMenuLabel: 'Cerrar menú',
       languageSwitcherLabel: 'Selector de idioma',
       ctaLabel: 'Contactar',
       items: [
         { path: '/', label: 'Inicio' },
         { path: '/projects', label: 'Madnolia' },
         { path: '/experience', label: 'Experiencia' },
-        { path: '/lab', label: 'Lab 2D/3D' },
+        { path: '/lab', label: 'Lab' },
         { path: '/stack', label: 'Stack' },
       ],
     },
+    commandPalette: {
+      triggerLabel: 'Comandos',
+      title: 'Paleta de comandos',
+      searchPlaceholder: 'Ir a ruta, copiar email, descargar CV...',
+      emptyLabel: 'Sin coincidencias.',
+      closeLabel: 'Cerrar',
+      actions: [
+        { id: 'go-home', label: 'Inicio', hint: '/', kind: 'route', target: '/' },
+        { id: 'go-projects', label: 'Madnolia · Arquitectura', hint: '/projects', kind: 'route', target: '/projects' },
+        { id: 'go-experience', label: 'Experiencia & Trayectoria', hint: '/experience', kind: 'route', target: '/experience' },
+        { id: 'go-lab', label: 'Lab 2D / 3D (Godot)', hint: '/lab', kind: 'route', target: '/lab' },
+        { id: 'go-stack', label: 'Stack Tecnológico', hint: '/stack', kind: 'route', target: '/stack' },
+        { id: 'go-contact', label: 'Contacto', hint: '/contact', kind: 'route', target: '/contact' },
+        { id: 'act-cv', label: 'Descargar CV (PDF)', hint: 'PDF', kind: 'download-cv' },
+        { id: 'act-email', label: `Copiar email (${PERSONAL_CONTACT.email})`, hint: 'Clip', kind: 'copy-email' },
+        { id: 'act-lang', label: 'Cambiar idioma (ES / EN)', hint: 'i18n', kind: 'toggle-lang' },
+        { id: 'ext-madnolia', label: 'Abrir madnolia.app', hint: '↗', kind: 'external', target: 'https://madnolia.app' },
+        { id: 'ext-github', label: 'GitHub (@madnasito)', hint: '↗', kind: 'external', target: PERSONAL_CONTACT.githubUrl },
+        { id: 'ext-linkedin', label: 'LinkedIn', hint: '↗', kind: 'external', target: PERSONAL_CONTACT.linkedInUrl },
+      ],
+    },
     footer: {
-      tagline: 'Ingeniería end-to-end: de C++ y tuning SQL a servidores MCP y redes P2P.',
+      tagline: 'De C++ y tuning SQL a agentes MCP y redes P2P.',
       builtWith: 'Angular 22 SSR · Signals',
       backToTopLabel: 'Subir',
       copyrightNote: 'Todos los derechos reservados.',
@@ -89,45 +108,45 @@ export const SITE_SHELL_DATA: LocalizedData<SiteShellContent> = {
   },
   en: {
     language: 'en',
-    skipToContentLabel: 'Skip to main content',
+    skipToContentLabel: 'Skip to content',
     seo: {
       title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Full-Stack, Mobile & AI Systems Architect`,
       description:
-        'Senior Software Architect portfolio: Agentic AI (Anthropic MCP), SQL Server tuning (+7,000%), Flutter Offline-First (-80% data), P2P virtual LANs, NestJS, .NET, and Angular SSR.',
+        'Engineering portfolio: Agentic AI (Anthropic MCP), SQL Server (+7,000%), Flutter Offline-First (-80% data), P2P LANs, NestJS, .NET, and Angular SSR.',
       jobTitle: 'Senior Full-Stack, Mobile & AI Systems Architect',
       personDescription:
-        'Senior Full-Stack, Mobile & AI Systems Architect specializing in high-performance software architecture, Anthropic MCP servers, extreme SQL Server tuning, Flutter Offline-First apps, P2P networking, and 2D/3D engines.',
+        'Senior Full-Stack, Mobile & AI Systems Architect focused on Anthropic MCP servers, extreme SQL Server tuning, Offline-First Flutter apps, P2P networking, and Godot 2D/3D.',
       ogLocale: 'en_US',
       routes: {
         home: {
           title: `${PERSONAL_CONTACT.brandName} · ${PERSONAL_CONTACT.fullName} — Senior Software Architect`,
           description:
-            'High-performance systems, agentic AI workflows (Anthropic MCP), SQL Server tuning (+7,000%), Flutter Offline-First, and P2P software.',
+            'High-performance systems, agentic AI (Anthropic MCP), SQL Server (+7,000%), Offline-First Flutter, and P2P software.',
         },
         projects: {
           title: `Madnolia Case Study — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Cross-platform production ecosystem: NestJS, MongoDB, WebSockets, Flutter Offline-First (-80% cellular data), and P2P virtual LAN.',
+            'Production ecosystem: NestJS, MongoDB, WebSockets, Offline-First Flutter (-80% mobile data), and P2P virtual LAN.',
         },
         experience: {
           title: `Experience & Profile — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            '4+ years shipping production systems in .NET, SQL Server (+7,000%), Anthropic MCP, Vue.js, Flutter, rooted in C++ since age 16.',
+            '4+ years in production: .NET, SQL Server (+7,000%), Anthropic MCP, Vue.js, Flutter, C++ since age 16.',
         },
         lab: {
           title: `2D/3D Lab — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Graphics engines in Godot 3 & 4: animation-track hitboxes, multiplayer netcode, and modular 3D scene architecture.',
+            'Godot 3 & 4: animation-track hitboxes, multiplayer netcode, and modular 3D architecture.',
         },
         stack: {
           title: `Tech Stack — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Production capabilities across Anthropic MCP, TypeScript, .NET, NestJS, Angular, Flutter, SQL Server, MongoDB, Docker, and Godot.',
+            'Anthropic MCP, TypeScript, .NET, NestJS, Angular, Flutter, SQL Server, MongoDB, Docker, and Godot.',
         },
         contact: {
           title: `Contact — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Direct contact for Senior / Lead Architect roles, SQL/.NET performance tuning, and Anthropic MCP agentic AI systems.',
+            'Direct contact for Senior/Architect roles and end-to-end engineering.',
         },
       },
     },
@@ -135,20 +154,41 @@ export const SITE_SHELL_DATA: LocalizedData<SiteShellContent> = {
       brandSubtitle: 'Systems Architect',
       primaryNavAriaLabel: 'Primary navigation',
       menuButtonLabel: 'Menu',
-      openMenuLabel: 'Open navigation menu',
-      closeMenuLabel: 'Close navigation menu',
+      openMenuLabel: 'Open menu',
+      closeMenuLabel: 'Close menu',
       languageSwitcherLabel: 'Language selector',
       ctaLabel: 'Contact',
       items: [
         { path: '/', label: 'Home' },
         { path: '/projects', label: 'Madnolia' },
         { path: '/experience', label: 'Experience' },
-        { path: '/lab', label: '2D/3D Lab' },
+        { path: '/lab', label: 'Lab' },
         { path: '/stack', label: 'Stack' },
       ],
     },
+    commandPalette: {
+      triggerLabel: 'Commands',
+      title: 'Command Palette',
+      searchPlaceholder: 'Jump to page, copy email, download resume...',
+      emptyLabel: 'No matches.',
+      closeLabel: 'Close',
+      actions: [
+        { id: 'go-home', label: 'Home', hint: '/', kind: 'route', target: '/' },
+        { id: 'go-projects', label: 'Madnolia · Architecture', hint: '/projects', kind: 'route', target: '/projects' },
+        { id: 'go-experience', label: 'Experience & Track', hint: '/experience', kind: 'route', target: '/experience' },
+        { id: 'go-lab', label: '2D / 3D Lab (Godot)', hint: '/lab', kind: 'route', target: '/lab' },
+        { id: 'go-stack', label: 'Tech Stack Matrix', hint: '/stack', kind: 'route', target: '/stack' },
+        { id: 'go-contact', label: 'Contact', hint: '/contact', kind: 'route', target: '/contact' },
+        { id: 'act-cv', label: 'Download Resume (PDF)', hint: 'PDF', kind: 'download-cv' },
+        { id: 'act-email', label: `Copy email (${PERSONAL_CONTACT.email})`, hint: 'Clip', kind: 'copy-email' },
+        { id: 'act-lang', label: 'Switch language (ES / EN)', hint: 'i18n', kind: 'toggle-lang' },
+        { id: 'ext-madnolia', label: 'Visit madnolia.app', hint: '↗', kind: 'external', target: 'https://madnolia.app' },
+        { id: 'ext-github', label: 'GitHub (@madnasito)', hint: '↗', kind: 'external', target: PERSONAL_CONTACT.githubUrl },
+        { id: 'ext-linkedin', label: 'LinkedIn', hint: '↗', kind: 'external', target: PERSONAL_CONTACT.linkedInUrl },
+      ],
+    },
     footer: {
-      tagline: 'End-to-end engineering: from C++ and SQL tuning to MCP agents and P2P networks.',
+      tagline: 'From C++ and SQL tuning to MCP agents and P2P networks.',
       builtWith: 'Angular 22 SSR · Signals',
       backToTopLabel: 'Top',
       copyrightNote: 'All rights reserved.',

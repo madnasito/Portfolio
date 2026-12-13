@@ -1,6 +1,6 @@
 <section class="page-shell" aria-labelledby="madnolia-heading">
   <div class="container">
-    <header class="pb-6 mb-7 border-bottom d-flex flex-column gap-3">
+    <header class="pb-6 mb-6 border-bottom d-flex flex-column gap-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
         <span class="font-monospace fs-xs fw-bold fg-primary">{{ project().pageIndex }}</span>
         <span class="d-inline-flex align-items-center gap-2 font-monospace fs-xs fw-semibold fg-primary">
@@ -9,47 +9,60 @@
         </span>
       </div>
 
-      <h1 id="madnolia-heading" class="page-title mb-0" tabindex="-1">
-        {{ project().pageTitle }}
-      </h1>
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+        <div>
+          <h1 id="madnolia-heading" class="page-title mb-2" tabindex="-1">
+            {{ project().pageTitle }}
+          </h1>
+          <p class="page-subtitle mb-0">{{ project().pageSubtitle }}</p>
+        </div>
 
-      <p class="page-subtitle mb-0">{{ project().pageSubtitle }}</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a
+            class="btn-solid theme-primary btn-push"
+            [href]="project().liveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{{ project().liveLinkLabel }}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
 
-      <div class="d-flex flex-column gap-1 fs-sm fg-1 pt-1">
-        <span>
-          <strong class="font-monospace fs-xs fg-2 me-2">{{ project().roleLabel }}:</strong>
-          <span>{{ project().role }}</span>
-        </span>
-        <span class="font-monospace fs-xs fg-2">{{ project().stackSummary }}</span>
+          <button type="button" class="btn-outline theme-accent fw-semibold" (click)="openCaseStudy()">
+            {{ project().openCaseStudyLabel }}
+          </button>
+        </div>
       </div>
 
-      <div class="d-flex flex-wrap gap-3 pt-3">
-        <a
-          class="btn-solid theme-primary btn-push"
-          [href]="project().liveUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>{{ project().liveLinkLabel }}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <button type="button" class="btn-outline theme-accent fw-semibold" (click)="openCaseStudy()">
-          {{ project().openCaseStudyLabel }}
-        </button>
+      <div class="d-flex flex-wrap gap-2 pt-2">
+        @for (tech of project().stackSummary.split(' · '); track tech) {
+          <span class="spec-pill">{{ tech }}</span>
+        }
       </div>
     </header>
 
-    <div class="row g-6 mb-7 align-items-baseline">
-      <div class="col-12 md:col-5">
-        <p class="fw-bold fg-body mb-0">{{ project().tagline }}</p>
-      </div>
-      <div class="col-12 md:col-7">
-        <p class="fg-1 mb-0">{{ project().summary }}</p>
-      </div>
+    <!-- Visual Interactive 3-Node Architecture Strip -->
+    <div class="blueprint-panel rounded-4 p-4 mb-6" aria-hidden="true">
+      <svg viewBox="0 0 720 92" class="w-100 d-block" fill="none">
+        <path d="M220 46 H260 M460 46 H500" stroke="rgba(219, 84, 97, 0.55)" stroke-width="1.75" stroke-dasharray="5 5" />
+
+        @for (tab of project().tabs; track tab.id; let idx = $index) {
+          @let x = idx === 0 ? 12 : idx === 1 ? 256 : 500;
+          <g
+            class="flow-node"
+            [class.is-active]="selectedTabId() === tab.id"
+            (click)="selectTab(tab.id)"
+          >
+            <rect [attr.x]="x" y="10" width="208" height="72" rx="12" />
+            <text [attr.x]="x + 16" y="34" class="flow-tag">{{ tab.shortBadge }}</text>
+            <text [attr.x]="x + 16" y="56" class="flow-title">{{ tab.label }}</text>
+            <text [attr.x]="x + 16" y="72" class="flow-kpi">{{ tab.architecturalMetric }}</text>
+          </g>
+        }
+      </svg>
     </div>
 
-    <div class="card overflow-hidden border">
+    <div class="bento-tile rounded-4 overflow-hidden">
       <div class="row g-0">
         <div
           class="col-12 md:col-4 bg-2 rail-divider d-flex flex-row md:flex-column overflow-x-auto"
@@ -78,7 +91,7 @@
         <div class="col-12 md:col-8">
           @for (tab of project().tabs; track tab.id) {
             <div
-              class="card-body p-6 md:p-7"
+              class="p-6 md:p-7"
               role="tabpanel"
               [attr.aria-labelledby]="'madnolia-tab-' + tab.id"
               [hidden]="selectedTabId() !== tab.id"
@@ -86,16 +99,20 @@
             >
               <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 pb-4 border-bottom">
                 <h2 class="fs-lg fw-bold mb-0">{{ tab.headline }}</h2>
-                <span class="font-monospace fs-xs fw-bold fg-primary">{{ tab.architecturalMetric }}</span>
+                <span class="spec-pill is-highlight">{{ tab.architecturalMetric }}</span>
               </div>
 
-              <ul class="clean-list my-3">
+              <ul class="clean-list my-4">
                 @for (achievement of tab.achievements; track achievement) {
                   <li>{{ achievement }}</li>
                 }
               </ul>
 
-              <p class="font-monospace fs-xs fg-2 pt-3 border-top mb-0">{{ tab.stackSummary }}</p>
+              <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+                @for (chip of tab.stackSummary.split(' · '); track chip) {
+                  <span class="spec-pill">{{ chip }}</span>
+                }
+              </div>
             </div>
           }
         </div>
@@ -117,9 +134,9 @@
     <header class="dialog-header align-items-start">
       <div>
         <span class="font-monospace fs-xs fw-bold fg-primary">MADNOLIA</span>
-        <h2 id="case-study-modal-title" class="dialog-title fs-xl fw-bolder mt-1">
+        <h1 id="case-study-modal-title" class="dialog-title fs-xl fw-bolder mt-1">
           {{ project().modalTitle }}
-        </h2>
+        </h1>
         <p class="fg-1 fs-sm mb-0 mt-1">{{ project().modalSubtitle }}</p>
       </div>
 

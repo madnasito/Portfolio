@@ -10,6 +10,7 @@ import { ContactSectionComponent } from './components/contact-section/contact-se
 import { FeaturedProjectComponent } from './components/featured-project/featured-project.component';
 import { GamedevLabComponent } from './components/gamedev-lab/gamedev-lab.component';
 import { HeroComponent } from './components/hero/hero.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
 import { SkillsMatrixComponent } from './components/skills-matrix/skills-matrix.component';
 import { PERSONAL_CONTACT } from './data/portfolio.data';
 import { ExperiencePageComponent } from './pages/experience/experience-page.component';
@@ -187,10 +188,36 @@ describe('Senior Portfolio Multi-Page Application', () => {
     const cmp = fixture.componentInstance;
 
     expect(cmp.visibleProjects().length).toBe(2);
+    expect(cmp.hitboxPhase()).toBe('active');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('HITBOX ON');
+
+    cmp.setHitboxPhase('startup');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('DISABLED');
+
     cmp.setFilter('godot4');
     fixture.detectChanges();
     expect(cmp.visibleProjects().length).toBe(1);
     expect(cmp.visibleProjects()[0].id).toBe('godot4-3d');
+  });
+
+  it('should open deferred command palette from navbar trigger and filter commands', async () => {
+    const fixture = TestBed.createComponent(NavbarComponent);
+    fixture.detectChanges();
+    const cmp = fixture.componentInstance;
+
+    expect(cmp.isCommandPaletteOpen()).toBe(false);
+    cmp.openCommandPalette();
+    fixture.detectChanges();
+
+    const deferBlocks = await fixture.getDeferBlocks();
+    expect(deferBlocks.length).toBe(1);
+    await deferBlocks[0].render(DeferBlockState.Complete);
+    fixture.detectChanges();
+
+    const dialog = (fixture.nativeElement as HTMLElement).querySelector('dialog.cmd-dialog');
+    expect(dialog).toBeTruthy();
+    expect(dialog?.textContent).toContain('Madnolia');
   });
 
   it('should validate contact form only after blur or submit attempt', () => {

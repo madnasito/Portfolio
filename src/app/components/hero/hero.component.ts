@@ -30,6 +30,7 @@ export class HeroComponent {
   readonly activeCvPdfPath = this.languageService.cvPdfPath;
 
   readonly selectedLayerId = signal<ArchitectureLayerId>('ai');
+  readonly isMotionPaused = signal(false);
 
   readonly selectedLayer = computed(() => {
     const layers = this.hero().layers;
@@ -38,6 +39,10 @@ export class HeroComponent {
 
   selectLayer(id: ArchitectureLayerId): void {
     this.selectedLayerId.set(id);
+  }
+
+  toggleMotion(): void {
+    this.isMotionPaused.update((paused) => !paused);
   }
 
   onLayerTabKeydown(event: KeyboardEvent, currentIndex: number): void {

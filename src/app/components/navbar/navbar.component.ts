@@ -14,10 +14,11 @@ import {
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageCode } from '../../models/portfolio.model';
 import { LanguageService } from '../../services/language.service';
+import { CommandPaletteComponent } from '../command-palette/command-palette.component';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, CommandPaletteComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,6 +40,7 @@ export class NavbarComponent {
   readonly isScrolled = signal(false);
   readonly isCompactLayout = signal(false);
   readonly isMobileMenuOpen = signal(false);
+  readonly isCommandPaletteOpen = signal(false);
 
   private readonly supportsPopover = computed(() => {
     if (!isPlatformBrowser(this.platformId)) {
@@ -114,7 +116,24 @@ export class NavbarComponent {
         }
         this.destroyRef.onDestroy(() => observer.disconnect());
       }
+      const handleKeydown = (event: KeyboardEvent): void => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          this.openCommandPalette();
+        }
+      };
+      window.addEventListener('keydown', handleKeydown);
+      this.destroyRef.onDestroy(() => window.removeEventListener('keydown', handleKeydown));
     });
+  }
+
+  openCommandPalette(): void {
+    this.closeMobileMenu();
+    this.isCommandPaletteOpen.set(true);
+  }
+
+  onCommandPaletteClosed(): void {
+    this.isCommandPaletteOpen.set(false);
   }
 
   selectLanguage(lang: LanguageCode): void {

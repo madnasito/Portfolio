@@ -14,7 +14,7 @@
       <p class="page-subtitle mb-0">{{ skills().pageSubtitle }}</p>
 
       <div
-        class="d-flex flex-wrap gap-2 pt-3"
+        class="d-flex flex-wrap gap-2 pt-2"
         role="group"
         [attr.aria-label]="skills().filterAriaLabel"
       >
@@ -32,24 +32,24 @@
       </div>
     </header>
 
-    <div class="row g-5">
+    <div class="d-flex flex-column gap-4">
       @for (category of filteredCategories(); track category.id) {
-        <div [class]="filteredCategories().length === 1 ? 'col-12' : 'col-12 md:col-6'">
-          <article class="card stack-card h-100">
-            <div class="card-body">
-              <header class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 pb-3 border-bottom">
-                <h2 class="fs-lg fw-bold mb-0">{{ category.title }}</h2>
-                <span class="font-monospace fs-xs fw-semibold fg-primary">{{ category.badge }}</span>
-              </header>
+        <article class="bento-tile rounded-4 p-5 stack-card">
+          <div class="row g-4 align-items-center">
+            <header class="col-12 md:col-4 d-flex flex-column gap-1">
+              <span class="font-monospace fs-xs fw-semibold fg-primary">{{ category.badge }}</span>
+              <h2 class="fs-lg fw-bold mb-0">{{ category.title }}</h2>
+            </header>
 
-              <ul class="clean-list">
-                @for (skill of category.skills; track skill) {
-                  <li>{{ skill }}</li>
-                }
-              </ul>
-            </div>
-          </article>
-        </div>
+            <ul class="col-12 md:col-8 d-flex flex-wrap gap-2 m-0 p-0 list-unstyled" role="list">
+              @for (skill of category.skills; track skill) {
+                <li>
+                  <span class="spec-pill">{{ skill }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </article>
       }
     </div>
   </div>
