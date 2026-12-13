@@ -2,21 +2,21 @@ import { LocalizedData, MetricsSectionContent } from '../../models/portfolio.mod
 
 export const METRICS_DATA: LocalizedData<MetricsSectionContent> = {
   es: {
-    sectionTitle: 'Métricas de impacto',
+    sectionTitle: 'Resultados reales',
     items: [
-      { id: 'sql-speed', value: '+7,000%', label: 'Velocidad SQL Server', accent: 'emerald' },
-      { id: 'mobile-data', value: '-80%', label: 'Datos móviles Flutter', accent: 'cyan' },
-      { id: 'team-efficiency', value: '+70%', label: 'Eficiencia de equipo', accent: 'violet' },
-      { id: 'end-to-end', value: '360°', label: 'Web · App · IA · 3D', accent: 'cyan' },
+      { id: 'sql-speed', value: '+7,000%', label: 'Consultas SQL más rápidas', accent: 'emerald' },
+      { id: 'mobile-data', value: '-80%', label: 'Menos consumo de datos móviles', accent: 'cyan' },
+      { id: 'team-efficiency', value: '+70%', label: 'Más productividad en equipo', accent: 'violet' },
+      { id: 'end-to-end', value: '360°', label: 'De la base de datos a la pantalla', accent: 'cyan' },
     ],
   },
   en: {
-    sectionTitle: 'Production metrics',
+    sectionTitle: 'Real impact',
     items: [
-      { id: 'sql-speed', value: '+7,000%', label: 'SQL Server speedup', accent: 'emerald' },
-      { id: 'mobile-data', value: '-80%', label: 'Flutter cellular data', accent: 'cyan' },
-      { id: 'team-efficiency', value: '+70%', label: 'Team efficiency', accent: 'violet' },
-      { id: 'end-to-end', value: '360°', label: 'Web · App · AI · 3D', accent: 'cyan' },
+      { id: 'sql-speed', value: '+7,000%', label: 'Faster SQL queries', accent: 'emerald' },
+      { id: 'mobile-data', value: '-80%', label: 'Less mobile data used', accent: 'cyan' },
+      { id: 'team-efficiency', value: '+70%', label: 'Higher team output', accent: 'violet' },
+      { id: 'end-to-end', value: '360°', label: 'Database to user screen', accent: 'cyan' },
     ],
   },
 } as const;
