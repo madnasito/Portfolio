@@ -45,7 +45,8 @@
                 "localhost",
                 "127.0.0.1",
                 "madna.tech",
-                "www.madna.tech"
+                "www.madna.tech",
+                "*.vercel.app"
               ]
             },
             "ssr": {

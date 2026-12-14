@@ -88,7 +88,7 @@ export const HERO_DATA: LocalizedData<HeroContent> = {
     primaryCta: 'Explore Madnolia',
     primaryCtaPath: '/projects',
     secondaryCta: 'Download Resume',
-    commandHint: '⌘K Shortcuts',
+    commandHint: '',
     terminalTitle: 'How everything connects',
     terminalStatusLive: 'LIVE',
     terminalStatusPaused: 'PAUSED',
