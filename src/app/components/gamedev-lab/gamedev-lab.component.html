@@ -27,7 +27,7 @@
     </header>
 
     <div class="d-flex flex-column gap-6">
-      @for (project of visibleProjects(); track project.id) {
+      @for (project of visibleProjects(); track project.id; let isFirst = $first) {
         <article class="bento-tile rounded-4 p-5 md:p-6">
           <div class="row g-6 align-items-start">
             <div class="col-12 lg:col-6 d-flex flex-column gap-3">
@@ -41,125 +41,128 @@
               <p class="fg-1 fs-sm mb-0">{{ project.summary }}</p>
 
               <ul class="clean-list">
-                @for (achievement of project.achievements; track achievement) {
+                @for (achievement of project.achievements; track $index) {
                   <li>{{ achievement }}</li>
                 }
               </ul>
 
               <div class="d-flex flex-wrap gap-2 pt-2">
-                @for (tech of project.stackSummary.split(' · '); track tech) {
+                @for (tech of project.stackSummary.split(' · '); track $index) {
                   <span class="spec-pill">{{ tech }}</span>
                 }
               </div>
             </div>
 
             <div class="col-12 lg:col-6 d-flex flex-column gap-4">
-              @if (project.id === 'sf2-clone') {
+              @if (project.video; as video) {
+                @let mode = getVisualMode(project.id);
                 <div class="blueprint-panel rounded-3 p-4">
                   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom">
-                    <span class="font-monospace fs-xs fw-bold fg-2">Keyframe Hitbox Inspector</span>
-                    <div class="d-flex gap-1" role="group" aria-label="Keyframe animation phase">
+                    <span class="font-monospace fs-xs fw-bold fg-2">
+                      {{ mode === 'video' ? video.title : video.diagramTitle }}
+                    </span>
+                    <div
+                      class="d-flex gap-1"
+                      role="group"
+                      [attr.aria-label]="gameDev().visualModeAriaLabel"
+                    >
                       <button
                         type="button"
                         class="phase-btn font-monospace fs-xs"
-                        [attr.aria-pressed]="hitboxPhase() === 'startup'"
-                        (click)="setHitboxPhase('startup')"
+                        [attr.aria-pressed]="mode === 'video'"
+                        (click)="setVisualMode(project.id, 'video')"
                       >
-                        Startup
+                        {{ gameDev().videoTabLabel }}
                       </button>
                       <button
                         type="button"
                         class="phase-btn font-monospace fs-xs"
-                        [attr.aria-pressed]="hitboxPhase() === 'active'"
-                        (click)="setHitboxPhase('active')"
+                        [attr.aria-pressed]="mode === 'diagram'"
+                        (click)="setVisualMode(project.id, 'diagram')"
                       >
-                        Active
-                      </button>
-                      <button
-                        type="button"
-                        class="phase-btn font-monospace fs-xs"
-                        [attr.aria-pressed]="hitboxPhase() === 'recovery'"
-                        (click)="setHitboxPhase('recovery')"
-                      >
-                        Recovery
+                        {{ gameDev().diagramTabLabel }}
                       </button>
                     </div>
                   </div>
 
-                  <svg viewBox="0 0 360 116" class="w-100 d-block mt-3" fill="none" aria-hidden="true">
-                    <line x1="16" y1="88" x2="344" y2="88" stroke="rgba(110,125,171,0.3)" />
-                    <!-- Player Hurtbox -->
-                    <rect
-                      x="64"
-                      y="24"
-                      width="56"
-                      height="64"
-                      rx="6"
-                      fill="rgba(87,98,213,0.22)"
-                      stroke="#5762d5"
-                      stroke-width="1.5"
-                    />
-                    <text x="92" y="18" text-anchor="middle" fill="#c3c9fa" font-size="9" font-family="monospace">HURTBOX</text>
+                  @if (mode === 'video') {
+                    <figure class="video-frame rounded-3 overflow-hidden border mt-3 mb-0">
+                      <video
+                        class="lab-video w-100 d-block"
+                        controls
+                        playsinline
+                        preload="none"
+                        [attr.loading]="isFirst ? null : 'lazy'"
+                        [attr.width]="video.width"
+                        [attr.height]="video.height"
+                        [style.--video-aspect]="video.width + ' / ' + video.height"
+                        [attr.poster]="video.posterSrc"
+                        [attr.aria-label]="video.ariaLabel"
+                      >
+                        <source [src]="video.src" type="video/mp4" />
+                        <p class="p-3 mb-0 fs-xs fg-1">{{ video.fallbackText }}</p>
+                      </video>
+                      <figcaption class="visually-hidden">{{ video.ariaLabel }}</figcaption>
+                    </figure>
+                  } @else {
+                    <svg viewBox="0 0 360 112" class="w-100 d-block mt-3" fill="none" aria-hidden="true">
+                      <line x1="108" y1="54" x2="142" y2="54" stroke="rgba(110,125,171,0.35)" stroke-dasharray="3 3" />
+                      <line x1="218" y1="54" x2="252" y2="54" stroke="rgba(219,84,97,0.75)" stroke-width="1.75" stroke-dasharray="4 4" />
 
-                    <!-- Dynamic Hitbox driven by animation keyframe phase -->
-                    @if (hitboxPhase() === 'active') {
-                      <rect
-                        x="130"
-                        y="32"
-                        width="86"
-                        height="30"
-                        rx="5"
-                        fill="rgba(219,84,97,0.34)"
-                        stroke="#db5461"
-                        stroke-width="1.75"
-                      />
-                      <text x="173" y="50" text-anchor="middle" fill="#ffb3ba" font-size="9.5" font-weight="bold" font-family="monospace">HITBOX ON</text>
-                    } @else {
-                      <rect
-                        x="130"
-                        y="32"
-                        width="50"
-                        height="30"
-                        rx="5"
-                        stroke="rgba(110,125,171,0.35)"
-                        stroke-dasharray="4 4"
-                      />
-                      <text x="155" y="50" text-anchor="middle" fill="#8c98c6" font-size="8.5" font-family="monospace">DISABLED</text>
-                    }
+                      <rect x="12" y="24" width="96" height="60" rx="8" fill="#171738" stroke="rgba(110,125,171,0.45)" />
+                      <text
+                        x="60"
+                        [attr.y]="video.diagramNodes[0].subtitle ? 48 : 58"
+                        text-anchor="middle"
+                        fill="#cbd2eb"
+                        font-size="8.5"
+                        font-family="monospace"
+                      >
+                        {{ video.diagramNodes[0].title }}
+                      </text>
+                      @if (video.diagramNodes[0].subtitle; as sub0) {
+                        <text x="60" y="64" text-anchor="middle" fill="#8c98c6" font-size="8.5" font-family="monospace">
+                          {{ sub0 }}
+                        </text>
+                      }
 
-                    <!-- Enemy Target Hurtbox -->
-                    <rect
-                      x="236"
-                      y="24"
-                      width="56"
-                      height="64"
-                      rx="6"
-                      fill="rgba(110,125,171,0.14)"
-                      stroke="rgba(110,125,171,0.45)"
-                      stroke-dasharray="3 3"
-                    />
-                    <text x="264" y="18" text-anchor="middle" fill="#9faad4" font-size="9" font-family="monospace">TARGET</text>
+                      <rect x="142" y="18" width="76" height="72" rx="10" fill="rgba(87,98,213,0.28)" stroke="#5762d5" />
+                      <text
+                        x="180"
+                        [attr.y]="video.diagramNodes[1].subtitle ? 48 : 58"
+                        text-anchor="middle"
+                        fill="#ffffff"
+                        font-size="9.5"
+                        font-weight="bold"
+                        font-family="monospace"
+                      >
+                        {{ video.diagramNodes[1].title }}
+                      </text>
+                      @if (video.diagramNodes[1].subtitle; as sub1) {
+                        <text x="180" y="64" text-anchor="middle" fill="#c3c9fa" font-size="8" font-family="monospace">
+                          {{ sub1 }}
+                        </text>
+                      }
 
-                    <!-- Timeline scrubber indicator -->
-                    <rect x="28" y="98" width="90" height="8" rx="4" [attr.fill]="hitboxPhase() === 'startup' ? '#5762d5' : 'rgba(110,125,171,0.25)'" />
-                    <rect x="128" y="98" width="90" height="8" rx="4" [attr.fill]="hitboxPhase() === 'active' ? '#db5461' : 'rgba(110,125,171,0.25)'" />
-                    <rect x="228" y="98" width="90" height="8" rx="4" [attr.fill]="hitboxPhase() === 'recovery' ? '#63264a' : 'rgba(110,125,171,0.25)'" />
-                  </svg>
-                </div>
-              } @else {
-                <div class="blueprint-panel rounded-3 p-4" aria-hidden="true">
-                  <span class="d-block font-monospace fs-xs fw-bold fg-2 pb-2 border-bottom">AnimationTree BlendState 3D</span>
-                  <svg viewBox="0 0 360 92" class="w-100 d-block mt-3" fill="none">
-                    <path d="M108 46 H142 M218 46 H252" stroke="rgba(219,84,97,0.6)" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <rect x="18" y="24" width="90" height="44" rx="8" fill="#171738" stroke="rgba(110,125,171,0.45)" />
-                    <text x="63" y="50" text-anchor="middle" fill="#cbd2eb" font-size="10" font-family="monospace">IdleState</text>
-
-                    <rect x="142" y="24" width="76" height="44" rx="8" fill="rgba(87,98,213,0.28)" stroke="#5762d5" />
-                    <text x="180" y="50" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="monospace">Blend3D</text>
-
-                    <rect x="252" y="24" width="90" height="44" rx="8" fill="rgba(99,38,74,0.34)" stroke="#db5461" />
-                    <text x="297" y="50" text-anchor="middle" fill="#ffb3ba" font-size="10" font-family="monospace">Action60Hz</text>
-                  </svg>
+                      <rect x="252" y="24" width="96" height="60" rx="8" fill="rgba(99,38,74,0.34)" stroke="#db5461" />
+                      <text
+                        x="300"
+                        [attr.y]="video.diagramNodes[2].subtitle ? 48 : 58"
+                        text-anchor="middle"
+                        fill="#ffb3ba"
+                        font-size="8.5"
+                        font-weight="bold"
+                        font-family="monospace"
+                      >
+                        {{ video.diagramNodes[2].title }}
+                      </text>
+                      @if (video.diagramNodes[2].subtitle; as sub2) {
+                        <text x="300" y="64" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">
+                          {{ sub2 }}
+                        </text>
+                      }
+                    </svg>
+                  }
                 </div>
               }
 
@@ -175,7 +178,7 @@
                   role="region"
                   [attr.aria-labelledby]="'caption-' + project.id"
                   tabindex="0"
-                ><code>@for (line of project.telemetryPreviewLines; track line) {{{ line }}
+                ><code>@for (line of project.telemetryPreviewLines; track $index) {{{ line }}
 }</code></pre>
               </figure>
             </div>

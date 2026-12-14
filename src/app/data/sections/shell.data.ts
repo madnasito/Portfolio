@@ -48,7 +48,7 @@ export const SITE_SHELL_DATA: LocalizedData<SiteShellContent> = {
         lab: {
           title: `Proyectos 2D y 3D — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Juegos y motores en Godot 3 y 4 con multijugador online, combos y mundos 3D.',
+            'Juegos en Godot: aventura 2D con navegación e IA por cercanía y proyecto 3D.',
         },
         stack: {
           title: `Herramientas y Stack — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
@@ -136,7 +136,7 @@ export const SITE_SHELL_DATA: LocalizedData<SiteShellContent> = {
         lab: {
           title: `2D & 3D Projects — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,
           description:
-            'Games and engines in Godot 3 & 4 featuring online multiplayer, combos, and 3D scenes.',
+            'Godot games featuring top-down 2D AI navigation and an active 3D world.',
         },
         stack: {
           title: `Toolkit & Stack — ${PERSONAL_CONTACT.brandName} (${PERSONAL_CONTACT.fullName})`,

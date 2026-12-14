@@ -4,6 +4,7 @@
   border: 1px solid rgba(110, 125, 171, 0.35);
   background: transparent;
   color: var(--fg-2);
+  cursor: pointer;
 }
 
 .phase-btn[aria-pressed='true'] {
@@ -11,4 +12,15 @@
   border-color: var(--palette-coral);
   color: #12122c;
   font-weight: 700;
+}
+
+.video-frame {
+  background-color: #0d0d22;
+}
+
+.lab-video {
+  aspect-ratio: var(--video-aspect, 16 / 9);
+  height: auto;
+  object-fit: contain;
+  background-color: #0d0d22;
 }

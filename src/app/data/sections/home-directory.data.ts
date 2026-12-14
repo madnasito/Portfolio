@@ -22,9 +22,9 @@ export const HOME_DATA: LocalizedData<HomeContent> = {
       {
         index: '02',
         path: '/lab',
-        category: 'Godot 3 & 4',
+        category: 'Godot Engine',
         title: 'Juegos 2D y 3D',
-        description: 'Multijugador online, combos de pelea y desarrollo actual en 3D.',
+        description: 'RPG 2D con navegación e IA de enemigos y proyecto actual en 3D.',
       },
       {
         index: '03',
@@ -58,9 +58,9 @@ export const HOME_DATA: LocalizedData<HomeContent> = {
       {
         index: '02',
         path: '/lab',
-        category: 'Godot 3 & 4',
+        category: 'Godot Engine',
         title: '2D & 3D Games',
-        description: 'Online fighting netcode, combos & active 3D development.',
+        description: 'Top-down 2D game with AI navigation & active 3D development.',
       },
       {
         index: '03',

@@ -3,7 +3,7 @@ import { GAMEDEV_DATA } from '../../data/sections/gamedev.data';
 import { GameDevFilterId } from '../../models/portfolio.model';
 import { LanguageService } from '../../services/language.service';
 
-export type HitboxPhase = 'startup' | 'active' | 'recovery';
+export type GameDevVisualMode = 'video' | 'diagram';
 
 @Component({
   selector: 'app-gamedev-lab',
@@ -17,7 +17,7 @@ export class GamedevLabComponent {
 
   readonly gameDev = this.languageService.select(GAMEDEV_DATA);
   readonly selectedFilter = signal<GameDevFilterId>('all');
-  readonly hitboxPhase = signal<HitboxPhase>('active');
+  readonly visualModes = signal<Readonly<Record<string, GameDevVisualMode>>>({});
 
   readonly visibleProjects = computed(() => {
     const filter = this.selectedFilter();
@@ -32,7 +32,14 @@ export class GamedevLabComponent {
     this.selectedFilter.set(filter);
   }
 
-  setHitboxPhase(phase: HitboxPhase): void {
-    this.hitboxPhase.set(phase);
+  getVisualMode(projectId: string): GameDevVisualMode {
+    return this.visualModes()[projectId] ?? 'video';
+  }
+
+  setVisualMode(projectId: string, mode: GameDevVisualMode): void {
+    this.visualModes.update((modes) => ({
+      ...modes,
+      [projectId]: mode,
+    }));
   }
 }

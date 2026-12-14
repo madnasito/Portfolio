@@ -15,7 +15,7 @@ export type ArchitectureLayerId = 'ai' | 'backend' | 'database' | 'client';
 
 export type MadnoliaLayerId = 'backend' | 'mobile' | 'desktop';
 
-export type GameDevFilterId = 'all' | 'godot3' | 'godot4';
+export type GameDevFilterId = 'all' | '2d' | '3d';
 
 export type PageRouteKey = 'home' | 'projects' | 'experience' | 'lab' | 'stack' | 'contact';
 
@@ -188,6 +188,23 @@ export interface ExperienceSectionContent {
   readonly items: readonly ExperienceItem[];
 }
 
+export interface GameDevDiagramNode {
+  readonly title: string;
+  readonly subtitle?: string;
+}
+
+export interface GameDevVideoMedia {
+  readonly src: string;
+  readonly posterSrc: string;
+  readonly width: number;
+  readonly height: number;
+  readonly title: string;
+  readonly diagramTitle: string;
+  readonly diagramNodes: readonly [GameDevDiagramNode, GameDevDiagramNode, GameDevDiagramNode];
+  readonly ariaLabel: string;
+  readonly fallbackText: string;
+}
+
 export interface GameDevProject {
   readonly id: string;
   readonly filterCategory: Exclude<GameDevFilterId, 'all'>;
@@ -200,6 +217,7 @@ export interface GameDevProject {
   readonly achievements: readonly string[];
   readonly telemetryPreviewTitle: string;
   readonly telemetryPreviewLines: readonly string[];
+  readonly video?: GameDevVideoMedia;
 }
 
 export interface GameDevFilterOption {
@@ -212,6 +230,9 @@ export interface GameDevSectionContent {
   readonly pageTitle: string;
   readonly pageSubtitle: string;
   readonly filterAriaLabel: string;
+  readonly visualModeAriaLabel: string;
+  readonly videoTabLabel: string;
+  readonly diagramTabLabel: string;
   readonly filters: readonly GameDevFilterOption[];
   readonly projects: readonly GameDevProject[];
 }

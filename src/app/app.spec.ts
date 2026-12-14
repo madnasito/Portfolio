@@ -182,23 +182,47 @@ describe('Senior Portfolio Multi-Page Application', () => {
     expect(cmp.filteredCategories()[0].id).toBe('ai-agents');
   });
 
-  it('should filter GameDev lab projects by engine using Signals', () => {
+  it('should filter GameDev lab projects by dimension and render 2D/3D gameplay videos', () => {
     const fixture = TestBed.createComponent(GamedevLabComponent);
     fixture.detectChanges();
     const cmp = fixture.componentInstance;
+    const el = fixture.nativeElement as HTMLElement;
 
     expect(cmp.visibleProjects().length).toBe(2);
-    expect(cmp.hitboxPhase()).toBe('active');
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('HITBOX ON');
+    expect(cmp.visibleProjects().map((p) => p.id)).toEqual(['topdown-2d', 'godot4-3d']);
 
-    cmp.setHitboxPhase('startup');
+    const videos = Array.from(el.querySelectorAll('video'));
+    expect(videos.length).toBe(2);
+
+    // Above-the-fold first video omits loading="lazy" so poster renders eagerly; second defers
+    expect(videos[0].getAttribute('poster')).toBe('/images/2d-game-poster.webp');
+    expect(videos[0].getAttribute('preload')).toBe('none');
+    expect(videos[0].getAttribute('loading')).toBeNull();
+    expect(videos[0].querySelector('source')?.getAttribute('src')).toBe('/videos/2d_game.mp4');
+
+    expect(videos[1].getAttribute('poster')).toBe('/images/3d-game-poster.webp');
+    expect(videos[1].getAttribute('preload')).toBe('none');
+    expect(videos[1].getAttribute('loading')).toBe('lazy');
+    expect(videos[1].querySelector('source')?.getAttribute('src')).toBe('/videos/3d_game.mp4');
+
+    cmp.setVisualMode('topdown-2d', 'diagram');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('DISABLED');
+    expect(el.textContent).toContain('TRONCO LEJOS');
+    expect(cmp.getVisualMode('godot4-3d')).toBe('video');
 
-    cmp.setFilter('godot4');
+    const langService = TestBed.inject(LanguageService);
+    langService.setLanguage('en');
+    fixture.detectChanges();
+    expect(el.textContent).toContain('TRUNK FAR');
+    expect(el.textContent).not.toContain('TRONCO LEJOS');
+    langService.setLanguage('es');
+    fixture.detectChanges();
+
+    cmp.setFilter('3d');
     fixture.detectChanges();
     expect(cmp.visibleProjects().length).toBe(1);
     expect(cmp.visibleProjects()[0].id).toBe('godot4-3d');
+    expect(el.querySelector('video')?.getAttribute('loading')).toBeNull();
   });
 
   it('should open deferred command palette from navbar trigger and filter commands', async () => {
