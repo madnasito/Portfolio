@@ -147,10 +147,14 @@
                 <h2 class="fs-md fw-bold mb-0">{{ active.title }}</h2>
                 <span class="font-monospace fs-xs fw-bold fg-primary">{{ active.latencyMetric }}</span>
               </div>
-              <p class="fg-1 fs-sm mb-2">{{ active.summary }}</p>
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
-                <code class="font-monospace fs-xs fg-2">{{ hero().telemetryPrefix }}{{ active.telemetrySample }}</code>
-                <a class="font-monospace fs-xs fw-bold text-decoration-none fg-primary" [routerLink]="active.targetPath">
+              <p class="fg-1 fs-sm mb-3">{{ active.summary }}</p>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+                <div class="d-flex flex-wrap gap-2">
+                  @for (tech of active.stackSummary.split(' · '); track $index) {
+                    <span class="spec-pill">{{ tech }}</span>
+                  }
+                </div>
+                <a class="font-monospace fs-xs fw-bold text-decoration-none fg-primary" [routerLink]="active.targetPath" [attr.aria-label]="active.title">
                   →
                 </a>
               </div>

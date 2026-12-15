@@ -42,8 +42,4 @@ export class GamedevLabComponent {
       [projectId]: mode,
     }));
   }
-
-  formatLines(lines: readonly string[]): string {
-    return lines.join('\n');
-  }
 }

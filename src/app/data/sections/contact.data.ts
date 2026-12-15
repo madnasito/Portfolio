@@ -4,8 +4,8 @@ export const CONTACT_DATA: LocalizedData<ContactSectionContent> = {
   es: {
     pageIndex: '05 / HABLEMOS',
     pageTitle: 'Contacto',
-    pageSubtitle: '¿Tienes una vacante Senior o un proyecto en mente? Escríbeme directo.',
-    availabilityNote: 'Suelo responder en menos de 24 horas.',
+    pageSubtitle: '¿Tienes una vacante o un proyecto? Escríbeme.',
+    availabilityNote: 'Respondo en menos de 24 horas.',
     emailCardLabel: 'Correo directo',
     copyEmailLabel: 'Copiar correo',
     emailCopiedFeedback: 'Copiado',
@@ -50,8 +50,8 @@ export const CONTACT_DATA: LocalizedData<ContactSectionContent> = {
   en: {
     pageIndex: '05 / LET’S TALK',
     pageTitle: 'Contact',
-    pageSubtitle: 'Have a Senior opening or an idea to build? Reach out directly.',
-    availabilityNote: 'I usually reply within 24 hours.',
+    pageSubtitle: 'Have an opening or a project in mind? Write directly.',
+    availabilityNote: 'Replies within 24 hours.',
     emailCardLabel: 'Direct email',
     copyEmailLabel: 'Copy email',
     emailCopiedFeedback: 'Copied',

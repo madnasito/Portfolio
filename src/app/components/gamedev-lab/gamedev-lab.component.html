@@ -158,21 +158,6 @@
                   }
                 </div>
               }
-
-              <figure class="card bg-2 border mb-0 overflow-hidden">
-                <figcaption
-                  class="card-header theme-plum theme-subtle font-monospace fs-xs fw-semibold"
-                  [id]="'caption-' + project.id"
-                >
-                  {{ project.telemetryPreviewTitle }}
-                </figcaption>
-                <pre
-                  class="p-4 m-0 overflow-x-auto font-monospace fs-xs fg-body"
-                  role="region"
-                  [attr.aria-labelledby]="'caption-' + project.id"
-                  tabindex="0"
-                ><code>{{ formatLines(project.telemetryPreviewLines) }}</code></pre>
-              </figure>
             </div>
           </div>
         </article>

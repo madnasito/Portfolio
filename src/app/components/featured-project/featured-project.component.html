@@ -103,13 +103,13 @@
               </div>
 
               <ul class="clean-list my-4">
-                @for (achievement of tab.achievements; track achievement) {
+                @for (achievement of tab.achievements; track $index) {
                   <li>{{ achievement }}</li>
                 }
               </ul>
 
               <div class="d-flex flex-wrap gap-2 pt-3 border-top">
-                @for (chip of tab.stackSummary.split(' · '); track chip) {
+                @for (chip of tab.stackSummary.split(' · '); track $index) {
                   <span class="spec-pill">{{ chip }}</span>
                 }
               </div>

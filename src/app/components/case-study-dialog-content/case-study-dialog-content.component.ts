@@ -9,9 +9,15 @@ import { FeaturedProjectContent } from '../../models/portfolio.model';
       <span class="d-block font-monospace fs-xs fw-bold fg-primary mb-2">
         {{ project().modalTopologyLabel }}
       </span>
-      <p class="font-monospace fs-xs fg-body mb-0">
-        Flutter Mobile (MVVM/BLoC) ↔ Angular SSR ↔ NestJS + WebSockets ↔ MongoDB + Docker ↔ Flutter Desktop P2P LAN
-      </p>
+      <div class="d-flex flex-wrap align-items-center gap-2 font-monospace fs-xs fg-body">
+        <span class="spec-pill">Flutter Mobile</span>
+        <span aria-hidden="true">↔</span>
+        <span class="spec-pill">Angular · NestJS</span>
+        <span aria-hidden="true">↔</span>
+        <span class="spec-pill">MongoDB · Docker</span>
+        <span aria-hidden="true">↔</span>
+        <span class="spec-pill">PC P2P LAN</span>
+      </div>
     </div>
 
     <section aria-labelledby="decisions-heading">
@@ -19,12 +25,12 @@ import { FeaturedProjectContent } from '../../models/portfolio.model';
         {{ project().modalDecisionsTitle }}
       </h3>
       <div class="row g-4">
-        @for (item of project().modalDecisions; track item.challenge) {
+        @for (item of project().modalDecisions; track $index) {
           <div class="col-12 md:col-4">
-            <article class="p-4 rounded-3 border bg-2 h-100 d-flex flex-column gap-3">
-              <p class="fs-xs fg-2 mb-0">{{ item.challenge }}</p>
+            <article class="p-4 rounded-3 border bg-2 h-100 d-flex flex-column gap-2">
+              <span class="font-monospace fs-xs fw-bold fg-2">{{ item.challenge }}</span>
               <p class="fs-sm fg-body mb-0">{{ item.decision }}</p>
-              <p class="mt-auto font-monospace fs-xs fg-primary mb-0">{{ item.outcome }}</p>
+              <span class="mt-auto pt-2 font-monospace fs-xs fw-semibold fg-primary">{{ item.outcome }}</span>
             </article>
           </div>
         }
@@ -36,7 +42,7 @@ import { FeaturedProjectContent } from '../../models/portfolio.model';
         {{ project().modalHighlightsTitle }}
       </h3>
       <ul class="clean-list">
-        @for (highlight of project().modalHighlights; track highlight) {
+        @for (highlight of project().modalHighlights; track $index) {
           <li>{{ highlight }}</li>
         }
       </ul>
