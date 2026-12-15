@@ -50,14 +50,14 @@
         </div>
       </div>
 
-      <!-- Interactive Live System Topology Blueprint -->
+      <!-- Open Borderless Interactive Architecture Diagram -->
       <div class="col-12 lg:col-6">
         <div
-          class="blueprint-panel rounded-4 overflow-hidden"
+          class="hero-flow ps-lg-5"
           [class.is-paused]="isMotionPaused()"
           [attr.aria-label]="hero().architectureTitle"
         >
-          <div class="d-flex align-items-center justify-content-between gap-3 px-4 py-3 border-bottom bg-2">
+          <div class="d-flex align-items-center justify-content-between gap-3 pb-3 border-bottom">
             <div class="d-flex align-items-center gap-2 font-monospace fs-xs fg-2">
               <span class="status-dot" aria-hidden="true"></span>
               <span>{{ hero().terminalTitle }}</span>
@@ -72,7 +72,7 @@
             </button>
           </div>
 
-          <div class="p-4 d-flex flex-column gap-4">
+          <div class="pt-4 d-flex flex-column gap-4">
             <svg
               class="topology-svg w-100"
               viewBox="0 0 420 156"
@@ -110,7 +110,7 @@
                   [class.is-selected]="selectedLayerId() === node.id"
                   (click)="selectLayer(node.id)"
                 >
-                  <rect [attr.x]="x" [attr.y]="y" width="170" height="48" rx="10" />
+                  <rect [attr.x]="x" [attr.y]="y" width="170" height="48" rx="6" />
                   <text [attr.x]="x + 14" [attr.y]="y + 20" class="node-idx">{{ node.index }} · {{ node.latencyMetric }}</text>
                   <text [attr.x]="x + 14" [attr.y]="y + 37" class="node-title">{{ node.nodeLabel }}</text>
                 </g>
@@ -138,7 +138,7 @@
 
             @let active = selectedLayer();
             <div
-              class="peek-panel p-4 rounded-3 border bg-2"
+              class="peek-panel ps-4 pt-1"
               role="tabpanel"
               [attr.aria-labelledby]="'hero-layer-tab-' + active.id"
               tabindex="0"
@@ -148,7 +148,7 @@
                 <span class="font-monospace fs-xs fw-bold fg-primary">{{ active.latencyMetric }}</span>
               </div>
               <p class="fg-1 fs-sm mb-3">{{ active.summary }}</p>
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
                 <div class="d-flex flex-wrap gap-2">
                   @for (tech of active.stackSummary.split(' · '); track $index) {
                     <span class="spec-pill">{{ tech }}</span>

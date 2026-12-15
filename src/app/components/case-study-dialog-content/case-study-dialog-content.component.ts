@@ -5,7 +5,7 @@ import { FeaturedProjectContent } from '../../models/portfolio.model';
   selector: 'app-case-study-dialog-content',
   imports: [],
   template: `
-    <div class="p-4 rounded-3 border bg-2">
+    <div class="pb-4 border-bottom">
       <span class="d-block font-monospace fs-xs fw-bold fg-primary mb-2">
         {{ project().modalTopologyLabel }}
       </span>
@@ -24,13 +24,16 @@ import { FeaturedProjectContent } from '../../models/portfolio.model';
       <h3 id="decisions-heading" class="fs-md fw-bold mb-3">
         {{ project().modalDecisionsTitle }}
       </h3>
-      <div class="row g-4">
-        @for (item of project().modalDecisions; track $index) {
+      <div class="row g-5">
+        @for (item of project().modalDecisions; track $index; let idx = $index) {
           <div class="col-12 md:col-4">
-            <article class="p-4 rounded-3 border bg-2 h-100 d-flex flex-column gap-2">
+            <article
+              class="ps-4 h-100 d-flex flex-column gap-2 trade-rail"
+              [attr.data-accent]="idx === 0 ? 'cyan' : idx === 1 ? 'emerald' : 'violet'"
+            >
               <span class="font-monospace fs-xs fw-bold fg-2">{{ item.challenge }}</span>
               <p class="fs-sm fg-body mb-0">{{ item.decision }}</p>
-              <span class="mt-auto pt-2 font-monospace fs-xs fw-semibold fg-primary">{{ item.outcome }}</span>
+              <span class="mt-auto pt-2 font-monospace fs-xs fw-semibold trade-outcome">{{ item.outcome }}</span>
             </article>
           </div>
         }
@@ -47,6 +50,15 @@ import { FeaturedProjectContent } from '../../models/portfolio.model';
         }
       </ul>
     </section>
+  `,
+  styles: `
+    .trade-rail {
+      border-inline-start: 2px solid rgba(110, 125, 171, 0.3);
+    }
+
+    .trade-outcome {
+      color: var(--fg-2);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

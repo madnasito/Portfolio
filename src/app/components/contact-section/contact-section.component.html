@@ -8,16 +8,15 @@
       <p class="page-subtitle mb-0">{{ copy().pageSubtitle }}</p>
     </header>
 
-    <div class="row g-6 align-items-start">
-      <aside class="col-12 lg:col-5 d-flex flex-column gap-5">
-        <div class="card">
-          <div class="card-body gap-4">
+    <div class="row g-8 align-items-start">
+      <aside class="col-12 lg:col-5 d-flex flex-column gap-6 pe-lg-5">
+        <div class="d-flex flex-column gap-3 pb-5 border-bottom">
             <span class="font-monospace fs-xs text-uppercase fg-2">
               {{ contactInfo.brandName }} · {{ contactInfo.fullName }} · {{ copy().emailCardLabel }}
             </span>
 
-            <div class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-3 border bg-2">
-              <a class="font-monospace fs-xs fg-body text-decoration-none text-break"
+            <div class="d-flex align-items-center justify-content-between gap-3 py-2">
+              <a class="font-monospace fs-sm fw-semibold fg-body text-decoration-none text-break"
                 [href]="'mailto:' + contactInfo.email">
                 {{ contactInfo.email }}
               </a>
@@ -48,11 +47,9 @@
             </div>
 
             <p class="fs-xs fg-2 mb-0">{{ copy().availabilityNote }}</p>
-          </div>
         </div>
 
-        <div class="card">
-          <div class="card-body">
+        <div>
             <h2 class="font-monospace fs-xs text-uppercase fg-2 mb-2">{{ copy().directLinksTitle }}</h2>
 
             <ul class="border-top p-0 m-0 list-unstyled">
@@ -78,13 +75,11 @@
                 </a>
               </li>
             </ul>
-          </div>
         </div>
       </aside>
 
       <div class="col-12 lg:col-7">
-        <div class="card">
-          <div class="card-body p-6 md:p-7">
+        <div class="ps-lg-4">
             <div role="status" aria-live="polite" aria-atomic="true" class="visually-hidden">
               {{ liveErrorAnnouncement() }}
             </div>
@@ -193,7 +188,6 @@
               </button>
             </form>
             }
-          </div>
         </div>
       </div>
     </div>

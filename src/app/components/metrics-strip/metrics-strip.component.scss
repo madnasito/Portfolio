@@ -1,9 +1,14 @@
+.metrics-glass {
+  background-color: transparent;
+  border-block: 1px solid rgba(110, 125, 171, 0.16);
+}
+
 .metric-item {
-  border-inline-start: 3px solid var(--tone-solid, var(--palette-coral));
+  border-inline-start: 2px solid rgba(110, 125, 171, 0.28);
 }
 
 .metric-value {
   font-size: clamp(2rem, 1.55rem + 1.3vw, 2.6rem);
   line-height: 1.05;
-  color: var(--tone-color, var(--primary-fg));
+  color: #f6f7fc;
 }

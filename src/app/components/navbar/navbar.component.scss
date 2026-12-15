@@ -18,8 +18,8 @@
 }
 
 .navbar.is-scrolled {
-  --navbar-bg: rgba(17, 17, 43, 0.94);
-  border-block-end-color: var(--border-subtle);
+  --navbar-bg: rgba(23, 23, 56, 0.96);
+  border-block-end-color: rgba(110, 125, 171, 0.18);
 }
 
 @container scroll-state((scrolled: bottom) and (scrollable: top)) {

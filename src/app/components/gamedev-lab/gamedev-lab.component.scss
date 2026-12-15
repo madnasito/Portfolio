@@ -1,26 +1,26 @@
 .phase-btn {
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 0.35rem;
-  border: 1px solid rgba(110, 125, 171, 0.35);
+  border: 0;
   background: transparent;
   color: var(--fg-2);
   cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
 .phase-btn[aria-pressed='true'] {
-  background-color: var(--palette-coral);
-  border-color: var(--palette-coral);
-  color: #12122c;
+  background-color: rgba(110, 125, 171, 0.16);
+  color: #ffffff;
   font-weight: 700;
 }
 
 .video-frame {
-  background-color: #0d0d22;
+  background-color: #10112a;
 }
 
 .lab-video {
   aspect-ratio: var(--video-aspect, 16 / 9);
   height: auto;
   object-fit: contain;
-  background-color: #0d0d22;
+  background-color: #10112a;
 }

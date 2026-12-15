@@ -21,16 +21,16 @@
 }
 
 .flow-node rect {
-  fill: rgba(17, 17, 43, 0.85);
-  stroke: rgba(110, 125, 171, 0.34);
-  stroke-width: 1.25;
-  transition: stroke 0.16s ease, fill 0.16s ease;
+  fill: rgba(110, 125, 171, 0.06);
+  stroke: rgba(110, 125, 171, 0.24);
+  stroke-width: 1.15;
+  transition: stroke 0.18s ease, fill 0.18s ease;
 }
 
 .flow-node.is-active rect {
-  fill: rgba(99, 38, 74, 0.36);
-  stroke: var(--palette-coral);
-  stroke-width: 1.75;
+  fill: rgba(219, 84, 97, 0.1);
+  stroke: rgba(219, 84, 97, 0.52);
+  stroke-width: 1.35;
 }
 
 .flow-tag {
@@ -71,12 +71,12 @@
 
 .rail-tab:hover {
   color: #ffffff;
-  background-color: rgba(87, 98, 213, 0.12);
+  background-color: rgba(110, 125, 171, 0.08);
 }
 
 .rail-tab[aria-selected='true'] {
   color: #ffffff;
-  background-color: var(--bg-3);
+  background-color: rgba(110, 125, 171, 0.12);
 }
 
 .rail-tab[aria-selected='true']::after {

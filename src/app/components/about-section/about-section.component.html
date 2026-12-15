@@ -1,4 +1,4 @@
-<aside class="bento-tile rounded-4 p-5 d-flex flex-column gap-4" aria-labelledby="about-heading">
+<aside class="pe-lg-5 d-flex flex-column gap-4" aria-labelledby="about-heading">
   <div>
     <h2 id="about-heading" class="fs-lg fw-bold mb-1">{{ about().sectionTitle }}</h2>
     <p class="font-monospace fs-xs mb-0">
@@ -7,12 +7,12 @@
     </p>
   </div>
 
-  @for (paragraph of about().paragraphs; track paragraph) {
+  @for (paragraph of about().paragraphs; track $index) {
     <p class="fg-1 fs-sm mb-0">{{ paragraph }}</p>
   }
 
   <ol class="origin-track p-0 m-0 list-unstyled d-flex flex-column gap-3">
-    @for (milestone of about().milestones; track milestone.badge) {
+    @for (milestone of about().milestones; track $index) {
       <li class="origin-step ps-4">
         <span class="d-block font-monospace fs-xs fw-bold fg-primary">{{ milestone.badge }}</span>
         <span class="fs-sm fg-body fw-medium">{{ milestone.title }}</span>
@@ -23,7 +23,7 @@
   <div class="pt-4 border-top">
     <h3 class="font-monospace fs-xs text-uppercase fg-2 mb-3">{{ about().principlesTitle }}</h3>
     <ul class="clean-list">
-      @for (principle of about().principles; track principle) {
+      @for (principle of about().principles; track $index) {
         <li>{{ principle }}</li>
       }
     </ul>

@@ -32,17 +32,17 @@
       </div>
     </header>
 
-    <div class="d-flex flex-column gap-4">
+    <div class="spec-sheet editorial-spotlight-group">
       @for (category of filteredCategories(); track category.id) {
-        <article class="bento-tile rounded-4 p-5 stack-card">
+        <article class="editorial-row spec-row py-5 px-3">
           <div class="row g-4 align-items-center">
             <header class="col-12 md:col-4 d-flex flex-column gap-1">
               <span class="font-monospace fs-xs fw-semibold fg-primary">{{ category.badge }}</span>
               <h2 class="fs-lg fw-bold mb-0">{{ category.title }}</h2>
             </header>
 
-            <ul class="col-12 md:col-8 d-flex flex-wrap gap-2 m-0 p-0 list-unstyled" role="list">
-              @for (skill of category.skills; track skill) {
+            <ul class="col-12 md:col-8 d-flex flex-wrap gap-2 m-0 p-0 list-unstyled skill-tags" role="list">
+              @for (skill of category.skills; track $index) {
                 <li>
                   <span class="spec-pill">{{ skill }}</span>
                 </li>

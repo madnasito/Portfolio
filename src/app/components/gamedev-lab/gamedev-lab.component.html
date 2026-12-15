@@ -26,15 +26,15 @@
       </div>
     </header>
 
-    <div class="d-flex flex-column gap-6">
+    <div class="editorial-spotlight-group d-flex flex-column gap-7">
       @for (project of visibleProjects(); track project.id; let isFirst = $first) {
-        <article class="bento-tile rounded-4 p-5 md:p-6">
-          <div class="row g-6 align-items-start">
-            <div class="col-12 lg:col-6 d-flex flex-column gap-3">
+        <article class="editorial-row p-4 md:p-5 border-bottom">
+          <div class="row g-6 align-items-center">
+            <div class="col-12 lg:col-5 d-flex flex-column gap-3">
               <div class="d-flex flex-wrap align-items-center gap-2 font-monospace fs-xs fg-2">
                 <span>{{ project.year }}</span>
                 <span aria-hidden="true">·</span>
-                <span class="spec-pill is-highlight">{{ project.statusBadge }}</span>
+                <span class="fg-primary fw-semibold">{{ project.statusBadge }}</span>
               </div>
 
               <h2 class="fs-xl fw-bold mb-0">{{ project.title }}</h2>
@@ -46,117 +46,115 @@
                 }
               </ul>
 
-              <div class="d-flex flex-wrap gap-2 pt-2">
+              <div class="d-flex flex-wrap gap-2 pt-1">
                 @for (tech of project.stackSummary.split(' · '); track $index) {
                   <span class="spec-pill">{{ tech }}</span>
                 }
               </div>
             </div>
 
-            <div class="col-12 lg:col-6 d-flex flex-column gap-4">
+            <div class="col-12 lg:col-7 d-flex flex-column gap-3">
               @if (project.video; as video) {
-                <div class="blueprint-panel rounded-3 p-4">
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom">
-                    <span class="font-monospace fs-xs fw-bold fg-2">
-                      {{ getVisualMode(project.id) === 'video' ? video.title : video.diagramTitle }}
-                    </span>
-                    <div
-                      class="d-flex gap-1"
-                      role="group"
-                      [attr.aria-label]="gameDev().visualModeAriaLabel"
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <span class="font-monospace fs-xs fg-2">
+                    {{ getVisualMode(project.id) === 'video' ? video.title : video.diagramTitle }}
+                  </span>
+                  <div
+                    class="d-flex gap-1"
+                    role="group"
+                    [attr.aria-label]="gameDev().visualModeAriaLabel"
+                  >
+                    <button
+                      type="button"
+                      class="phase-btn font-monospace fs-xs"
+                      [attr.aria-pressed]="getVisualMode(project.id) === 'video'"
+                      (click)="setVisualMode(project.id, 'video')"
                     >
-                      <button
-                        type="button"
-                        class="phase-btn font-monospace fs-xs"
-                        [attr.aria-pressed]="getVisualMode(project.id) === 'video'"
-                        (click)="setVisualMode(project.id, 'video')"
-                      >
-                        {{ gameDev().videoTabLabel }}
-                      </button>
-                      <button
-                        type="button"
-                        class="phase-btn font-monospace fs-xs"
-                        [attr.aria-pressed]="getVisualMode(project.id) === 'diagram'"
-                        (click)="setVisualMode(project.id, 'diagram')"
-                      >
-                        {{ gameDev().diagramTabLabel }}
-                      </button>
-                    </div>
+                      {{ gameDev().videoTabLabel }}
+                    </button>
+                    <button
+                      type="button"
+                      class="phase-btn font-monospace fs-xs"
+                      [attr.aria-pressed]="getVisualMode(project.id) === 'diagram'"
+                      (click)="setVisualMode(project.id, 'diagram')"
+                    >
+                      {{ gameDev().diagramTabLabel }}
+                    </button>
                   </div>
-
-                  @if (getVisualMode(project.id) === 'video') {
-                    <figure class="video-frame rounded-3 overflow-hidden border mt-3 mb-0">
-                      <video
-                        class="lab-video w-100 d-block"
-                        controls
-                        playsinline
-                        preload="none"
-                        [attr.loading]="isFirst ? null : 'lazy'"
-                        [attr.width]="video.width"
-                        [attr.height]="video.height"
-                        [style.--video-aspect]="video.width + ' / ' + video.height"
-                        [attr.poster]="video.posterSrc"
-                        [attr.aria-label]="video.ariaLabel"
-                      >
-                        <source [src]="video.src" type="video/mp4" />
-                        <p class="p-3 mb-0 fs-xs fg-1">{{ video.fallbackText }}</p>
-                      </video>
-                      <figcaption class="visually-hidden">{{ video.ariaLabel }}</figcaption>
-                    </figure>
-                  } @else {
-                    <svg viewBox="0 0 360 112" class="w-100 d-block mt-3" fill="none" aria-hidden="true">
-                      <line x1="108" y1="54" x2="142" y2="54" stroke="rgba(110,125,171,0.35)" stroke-dasharray="3 3" />
-                      <line x1="218" y1="54" x2="252" y2="54" stroke="rgba(219,84,97,0.75)" stroke-width="1.75" stroke-dasharray="4 4" />
-
-                      <rect x="12" y="24" width="96" height="60" rx="8" fill="#171738" stroke="rgba(110,125,171,0.45)" />
-                      <text
-                        x="60"
-                        [attr.y]="video.diagramNodes[0].subtitle ? 48 : 58"
-                        text-anchor="middle"
-                        fill="#cbd2eb"
-                        font-size="8.5"
-                        font-family="monospace"
-                      >
-                        {{ video.diagramNodes[0].title }}
-                      </text>
-                      <text x="60" y="64" text-anchor="middle" fill="#8c98c6" font-size="8.5" font-family="monospace">
-                        {{ video.diagramNodes[0].subtitle ?? '' }}
-                      </text>
-
-                      <rect x="142" y="18" width="76" height="72" rx="10" fill="rgba(87,98,213,0.28)" stroke="#5762d5" />
-                      <text
-                        x="180"
-                        [attr.y]="video.diagramNodes[1].subtitle ? 48 : 58"
-                        text-anchor="middle"
-                        fill="#ffffff"
-                        font-size="9.5"
-                        font-weight="bold"
-                        font-family="monospace"
-                      >
-                        {{ video.diagramNodes[1].title }}
-                      </text>
-                      <text x="180" y="64" text-anchor="middle" fill="#c3c9fa" font-size="8" font-family="monospace">
-                        {{ video.diagramNodes[1].subtitle ?? '' }}
-                      </text>
-
-                      <rect x="252" y="24" width="96" height="60" rx="8" fill="rgba(99,38,74,0.34)" stroke="#db5461" />
-                      <text
-                        x="300"
-                        [attr.y]="video.diagramNodes[2].subtitle ? 48 : 58"
-                        text-anchor="middle"
-                        fill="#ffb3ba"
-                        font-size="8.5"
-                        font-weight="bold"
-                        font-family="monospace"
-                      >
-                        {{ video.diagramNodes[2].title }}
-                      </text>
-                      <text x="300" y="64" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">
-                        {{ video.diagramNodes[2].subtitle ?? '' }}
-                      </text>
-                    </svg>
-                  }
                 </div>
+
+                @if (getVisualMode(project.id) === 'video') {
+                  <figure class="video-frame rounded-3 overflow-hidden mb-0">
+                    <video
+                      class="lab-video w-100 d-block"
+                      controls
+                      playsinline
+                      preload="none"
+                      [attr.loading]="isFirst ? null : 'lazy'"
+                      [attr.width]="video.width"
+                      [attr.height]="video.height"
+                      [style.--video-aspect]="video.width + ' / ' + video.height"
+                      [attr.poster]="video.posterSrc"
+                      [attr.aria-label]="video.ariaLabel"
+                    >
+                      <source [src]="video.src" type="video/mp4" />
+                      <p class="p-3 mb-0 fs-xs fg-1">{{ video.fallbackText }}</p>
+                    </video>
+                    <figcaption class="visually-hidden">{{ video.ariaLabel }}</figcaption>
+                  </figure>
+                } @else {
+                  <svg viewBox="0 0 360 112" class="w-100 d-block mt-2" fill="none" aria-hidden="true">
+                    <line x1="108" y1="54" x2="142" y2="54" stroke="rgba(110,125,171,0.35)" stroke-dasharray="3 3" />
+                    <line x1="218" y1="54" x2="252" y2="54" stroke="rgba(219,84,97,0.55)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                    <rect x="12" y="24" width="96" height="60" rx="6" fill="rgba(110,125,171,0.08)" stroke="rgba(110,125,171,0.28)" />
+                    <text
+                      x="60"
+                      [attr.y]="video.diagramNodes[0].subtitle ? 48 : 58"
+                      text-anchor="middle"
+                      fill="#cbd2eb"
+                      font-size="8.5"
+                      font-family="monospace"
+                    >
+                      {{ video.diagramNodes[0].title }}
+                    </text>
+                    <text x="60" y="64" text-anchor="middle" fill="#8c98c6" font-size="8.5" font-family="monospace">
+                      {{ video.diagramNodes[0].subtitle ?? '' }}
+                    </text>
+
+                    <rect x="142" y="18" width="76" height="72" rx="6" fill="rgba(110,125,171,0.12)" stroke="rgba(203,210,235,0.42)" />
+                    <text
+                      x="180"
+                      [attr.y]="video.diagramNodes[1].subtitle ? 48 : 58"
+                      text-anchor="middle"
+                      fill="#ffffff"
+                      font-size="9.5"
+                      font-weight="bold"
+                      font-family="monospace"
+                    >
+                      {{ video.diagramNodes[1].title }}
+                    </text>
+                    <text x="180" y="64" text-anchor="middle" fill="#cbd2eb" font-size="8" font-family="monospace">
+                      {{ video.diagramNodes[1].subtitle ?? '' }}
+                    </text>
+
+                    <rect x="252" y="24" width="96" height="60" rx="6" fill="rgba(219,84,97,0.1)" stroke="rgba(219,84,97,0.48)" />
+                    <text
+                      x="300"
+                      [attr.y]="video.diagramNodes[2].subtitle ? 48 : 58"
+                      text-anchor="middle"
+                      fill="#f3bcc2"
+                      font-size="8.5"
+                      font-weight="bold"
+                      font-family="monospace"
+                    >
+                      {{ video.diagramNodes[2].title }}
+                    </text>
+                    <text x="300" y="64" text-anchor="middle" fill="#f6f7fc" font-size="8" font-family="monospace">
+                      {{ video.diagramNodes[2].subtitle ?? '' }}
+                    </text>
+                  </svg>
+                }
               }
             </div>
           </div>

@@ -1,40 +1,44 @@
-<ol class="p-0 m-0 list-unstyled d-flex flex-column gap-4">
+<ol class="editorial-spotlight-group p-0 m-0 list-unstyled d-flex flex-column gap-3">
   @for (item of experience().items; track item.id; let idx = $index) {
-    <li class="bento-tile rounded-4 p-5 d-flex flex-column gap-3" [attr.data-accent]="item.highlightAccent">
-      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
-        <div>
-          <span class="font-monospace fs-xs fg-2">{{ item.period }}</span>
-          <h2 class="fs-xl fw-bold mb-1 mt-1">{{ item.company }}</h2>
-          <p class="fg-1 fw-medium fs-sm mb-0">{{ item.role }}</p>
+    <li class="editorial-row p-4 border-bottom" [attr.data-accent]="item.highlightAccent">
+      <div class="row g-4 align-items-baseline">
+        <div class="col-12 md:col-3 d-flex flex-column gap-1">
+          <span class="font-monospace fs-xs fw-bold fg-primary">{{ item.period }}</span>
+          <span class="font-monospace fs-xs fg-2">{{ item.impactHighlight }}</span>
         </div>
 
-        <span class="spec-pill is-highlight impact-label">{{ item.impactHighlight }}</span>
-      </div>
-
-      <p class="fg-1 fs-sm mb-0">{{ item.summary }}</p>
-
-      <div class="d-flex flex-wrap gap-2">
-        @for (tech of item.stackSummary.split(' · '); track $index) {
-          <span class="spec-pill">{{ tech }}</span>
-        }
-      </div>
-
-      <div class="accordion accordion-flush pt-2 border-top">
-        <details class="accordion-item tech-disclosure border-0 bg-transparent" [open]="idx === 0">
-          <summary class="accordion-header px-0 py-1 bg-transparent fg-primary fw-semibold fs-sm">
-            <span>{{ experience().detailsLabel }}</span>
-            <svg class="accordion-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </summary>
-          <div class="accordion-body px-0 pt-2 pb-0">
-            <ul class="clean-list">
-              @for (achievement of item.achievements; track $index) {
-                <li>{{ achievement }}</li>
-              }
-            </ul>
+        <div class="col-12 md:col-9 d-flex flex-column gap-3">
+          <div>
+            <h2 class="fs-xl fw-bold mb-1">{{ item.company }}</h2>
+            <p class="fg-2 fw-medium fs-sm mb-0">{{ item.role }}</p>
           </div>
-        </details>
+
+          <p class="fg-1 fs-sm mb-0">{{ item.summary }}</p>
+
+          <div class="d-flex flex-wrap gap-2">
+            @for (tech of item.stackSummary.split(' · '); track $index) {
+              <span class="spec-pill">{{ tech }}</span>
+            }
+          </div>
+
+          <div class="accordion accordion-flush pt-1">
+            <details class="accordion-item tech-disclosure border-0 bg-transparent" [open]="idx === 0">
+              <summary class="accordion-header px-0 py-1 bg-transparent fg-primary fw-semibold fs-sm">
+                <span>{{ experience().detailsLabel }}</span>
+                <svg class="accordion-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="accordion-body px-0 pt-2 pb-0">
+                <ul class="clean-list">
+                  @for (achievement of item.achievements; track $index) {
+                    <li>{{ achievement }}</li>
+                  }
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </li>
   }

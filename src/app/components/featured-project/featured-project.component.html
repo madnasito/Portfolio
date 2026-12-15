@@ -41,10 +41,10 @@
       </div>
     </header>
 
-    <!-- Visual Interactive 3-Node Architecture Strip -->
-    <div class="blueprint-panel rounded-4 p-4 mb-6" aria-hidden="true">
+    <!-- Visual Interactive 3-Node Architecture Strip (borderless) -->
+    <div class="pb-6 mb-6 border-bottom" aria-hidden="true">
       <svg viewBox="0 0 720 92" class="w-100 d-block" fill="none">
-        <path d="M220 46 H260 M460 46 H500" stroke="rgba(219, 84, 97, 0.55)" stroke-width="1.75" stroke-dasharray="5 5" />
+        <path d="M220 46 H260 M460 46 H500" stroke="rgba(110, 125, 171, 0.35)" stroke-width="1.35" stroke-dasharray="5 5" />
 
         @for (tab of project().tabs; track tab.id; let idx = $index) {
           @let x = idx === 0 ? 12 : idx === 1 ? 256 : 500;
@@ -53,7 +53,7 @@
             [class.is-active]="selectedTabId() === tab.id"
             (click)="selectTab(tab.id)"
           >
-            <rect [attr.x]="x" y="10" width="208" height="72" rx="12" />
+            <rect [attr.x]="x" y="10" width="208" height="72" rx="6" />
             <text [attr.x]="x + 16" y="34" class="flow-tag">{{ tab.shortBadge }}</text>
             <text [attr.x]="x + 16" y="56" class="flow-title">{{ tab.label }}</text>
             <text [attr.x]="x + 16" y="72" class="flow-kpi">{{ tab.architecturalMetric }}</text>
@@ -62,10 +62,10 @@
       </svg>
     </div>
 
-    <div class="bento-tile rounded-4 overflow-hidden">
+    <div>
       <div class="row g-0">
         <div
-          class="col-12 md:col-4 bg-2 rail-divider d-flex flex-row md:flex-column overflow-x-auto"
+          class="col-12 md:col-4 rail-divider d-flex flex-row md:flex-column overflow-x-auto"
           role="tablist"
           [attr.aria-label]="project().tablistLabel"
         >
@@ -91,7 +91,7 @@
         <div class="col-12 md:col-8">
           @for (tab of project().tabs; track tab.id) {
             <div
-              class="p-6 md:p-7"
+              class="pt-5 md:pt-0 md:ps-7"
               role="tabpanel"
               [attr.aria-labelledby]="'madnolia-tab-' + tab.id"
               [hidden]="selectedTabId() !== tab.id"

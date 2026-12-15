@@ -27,19 +27,19 @@
 }
 
 .topo-edge {
-  stroke: rgba(110, 125, 171, 0.26);
-  stroke-width: 1.5;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.35;
   stroke-dasharray: 5 5;
   transition: stroke 0.2s ease;
 }
 
 .topo-edge.is-active {
-  stroke: var(--palette-coral);
-  stroke-width: 2;
+  stroke: rgba(219, 84, 97, 0.72);
+  stroke-width: 1.75;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blueprint-panel:not(.is-paused) .topo-edge.is-active {
+  .hero-flow:not(.is-paused) .topo-edge.is-active {
     animation: packet-flow 1.4s linear infinite;
   }
 }
@@ -58,27 +58,28 @@
 }
 
 .topo-node rect {
-  fill: rgba(17, 17, 43, 0.85);
-  stroke: rgba(110, 125, 171, 0.34);
-  stroke-width: 1.25;
-  transition: stroke 0.16s ease, fill 0.16s ease;
+  fill: rgba(110, 125, 171, 0.06);
+  stroke: rgba(110, 125, 171, 0.24);
+  stroke-width: 1.15;
+  transition: stroke 0.18s ease, fill 0.18s ease;
 }
 
 .topo-node:hover rect {
-  stroke: rgba(87, 98, 213, 0.75);
+  fill: rgba(110, 125, 171, 0.12);
+  stroke: rgba(203, 210, 235, 0.42);
 }
 
 .topo-node.is-selected rect {
-  fill: rgba(99, 38, 74, 0.35);
-  stroke: var(--palette-coral);
-  stroke-width: 1.75;
+  fill: rgba(219, 84, 97, 0.12);
+  stroke: rgba(219, 84, 97, 0.56);
+  stroke-width: 1.35;
 }
 
 .node-idx {
-  fill: var(--primary-fg);
+  fill: var(--fg-2);
   font-family: var(--font-mono);
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .node-title {
@@ -90,24 +91,30 @@
 
 .topo-tab {
   position: relative;
-  border: 1px solid rgba(110, 125, 171, 0.24);
+  border: 0;
+  border-radius: 0.35rem;
   color: var(--fg-2);
+  padding-inline: 0.65rem;
+}
+
+.topo-tab:hover {
+  color: #ffffff;
+  background-color: rgba(110, 125, 171, 0.1);
 }
 
 .topo-tab[aria-selected='true'] {
-  background-color: var(--palette-indigo);
-  border-color: var(--palette-indigo);
+  background-color: rgba(110, 125, 171, 0.16);
   color: #ffffff;
 }
 
 .topo-tab[aria-selected='true']::after {
   content: '';
   position: absolute;
-  inset-inline: 0.6rem;
-  inset-block-end: -2px;
-  border-block-end: 3px solid var(--palette-coral);
+  inset-inline: 0.65rem;
+  inset-block-end: 0;
+  border-block-end: 2px solid var(--palette-coral);
 }
 
 .peek-panel {
-  border-inline-start: 4px solid var(--palette-coral);
+  border-inline-start: 2px solid var(--palette-coral);
 }
